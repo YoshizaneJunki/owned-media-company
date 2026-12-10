@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>サムネイル（#68 12/4 MTG のフィードバックを足した版）</title>
+<!--
+  #68 伴走支援とは？「納品して終わり」の外注と何が違うのか（articles/sme/068-accompanying-support.md）（本番は下書き ID 8131）
+  要するに：伴走支援は、納品して終わりにせず、経営者の隣で一緒に走り続ける支援
+  12/11 作成（release/20261211-drafts-mtg/make_thumbs.py）。11/24 に仮に入れた A 案（068-accompanying-support.html の accompanying-support-a）に、12/4（金）阿萬さんとの MTG のフィードバックのうち2つだけ足した
+    人の形のアイコンに顔（2人。#36・#20 と同じ形を、頭の大きさに合わせて縮めた）
+    大事な言葉の上に●（「隣で走る」。#36・#20 と同じ決まり）
+  言葉・色・絵の置き方は A 案のまま。元の3案の元データは変えていない
+  書き出し：node design/thumbs/render.mjs design/thumbs/v2/068-accompanying-support-mtg.html <出力フォルダ> --scale=1.0625 --with-1x --lossless
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.c-coral .t2 { font-size: 72px; gap: 10px; }
+.c-coral .box { font-size: 96px; padding: 2px 22px 8px; }
+.c-split .t2 { font-size: 70px; gap: 10px; }
+.c-split .box { font-size: 84px; }
+.c-split .box.before { color: #6d7789; }
+.c-split .box.after { color: #e8590c; }
+.c-teal .t2 { font-size: 72px; gap: 10px; }
+.c-teal .box { font-size: 100px; padding: 2px 22px 8px; }
+/* 12/4 MTG：大事な言葉の上に●（#36・#20 と同じ決まり：1文字ずつ、文字の 0.16 倍、上端から .06em） */
+.t2.has-dots { margin-top: 12px; }
+.t2.has-dots .box { padding-top: 14px; }
+.dots i { position: relative; font-style: normal; }
+.dots i::before { content: ''; position: absolute; left: 50%; top: .06em; width: .16em; height: .16em; transform: translateX(-50%); border-radius: 50%; background: currentColor; }
+</style>
+</head>
+<body>
+<div class="art c-coral" data-out="accompanying-support-mtg">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <!-- 道 -->
+      <path d="M0 640 C 300 600, 700 600, 1280 560 L1280 720 L0 720Z" fill="#ffb0a6"/>
+      <!-- 後ろの「納品」の旗 -->
+      <path d="M250 470 v150" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <path d="M254 470 h120 l-18 26 l18 26 h-120Z" fill="#fff"/>
+      <text x="306" y="506" font-size="28" fill="#d6402f">納品</text>
+      <!-- 走る2人（左：経営者、右：伴走者） -->
+      <g transform="translate(600 450)">
+        <circle r="44" fill="#f3d2bb"/>
+        <path d="M-44 -6 Q-40 -54 0 -54 Q40 -54 44 -6 Q18 -30 -44 -6Z" fill="#3a2a22"/><!-- 顔 --><g transform="scale(1.1)"><circle cx="-14" cy="4" r="4.8" fill="#2d2d2d"/><circle cx="14" cy="4" r="4.8" fill="#2d2d2d"/><path d="M-11 18 Q0 27 11 18" fill="none" stroke="#2d2d2d" stroke-width="4" stroke-linecap="round"/><circle cx="-24" cy="16" r="6" fill="#f2a493" opacity=".45"/><circle cx="24" cy="16" r="6" fill="#f2a493" opacity=".45"/></g>
+        <path d="M-30 52 h60 l10 100 h-80Z" fill="#2b3a67"/>
+        <path d="M-26 150 l-40 60 M26 150 l30 64" stroke="#2b3a67" stroke-width="26" stroke-linecap="round"/>
+        <path d="M-28 70 l-50 46 M28 70 l52 30" stroke="#f3d2bb" stroke-width="20" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(790 450)">
+        <circle r="44" fill="#f3d2bb"/>
+        <path d="M-44 -6 Q-40 -54 0 -54 Q40 -54 44 -6 Q18 -30 -44 -6Z" fill="#2d2d2d"/><!-- 顔 --><g transform="scale(1.1)"><circle cx="-14" cy="4" r="4.8" fill="#2d2d2d"/><circle cx="14" cy="4" r="4.8" fill="#2d2d2d"/><path d="M-11 18 Q0 27 11 18" fill="none" stroke="#2d2d2d" stroke-width="4" stroke-linecap="round"/><circle cx="-24" cy="16" r="6" fill="#f2a493" opacity=".45"/><circle cx="24" cy="16" r="6" fill="#f2a493" opacity=".45"/></g>
+        <path d="M-30 52 h60 l10 100 h-80Z" fill="#fff"/>
+        <path d="M-26 150 l-36 62 M26 150 l34 60" stroke="#fff" stroke-width="26" stroke-linecap="round"/>
+        <path d="M-28 70 l-46 40 M28 70 l52 36" stroke="#f3d2bb" stroke-width="20" stroke-linecap="round"/>
+      </g>
+      <!-- 進む向きの矢印 -->
+      <path d="M940 520 h80" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M1020 498 l32 22 l-32 22Z" fill="#fff"/>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">伴走支援とは？</p>
+    <p class="t2 has-dots"><span>納品のあとも、</span><span class="box dots"><i>隣</i><i>で</i><i>走</i><i>る</i></span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+</body>
+</html>

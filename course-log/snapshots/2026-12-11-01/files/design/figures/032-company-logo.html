@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>#32 会社のロゴ作成 記事内の図（11/24）</title>
+<!--
+  記事 #32「会社のロゴ作成｜理念から形にする進め方と、失敗しない頼み方」の本文に入れる図の元データ。サイトには載せない。
+  図の中の言葉は、記事の本文と表の言葉だけを使う（新しい事実を足さない）。
+  2 の図の絵は、モチーフの考え方を示す簡単な形。お客様の実際のロゴは描かない（掲載の許可がないため）。
+  色：サイトの黒・灰色＋サムネイル A の黄（#ffd23f）と赤（#e63946）を少しだけ。書体は Noto Sans JP。
+  キャラクター：1 の図に 1 鍵と？
+  書き出し：node design/thumbs/render.mjs design/figures/032-company-logo.html design/images/figures --scale=1.36 --with-1x --lossless
+  幅 1000px、いちばん小さい文字 22px
+  12/11 結論の帯の言葉に●を足した（12/4 MTG「大事な言葉の上に●」。release/20261211-drafts-mtg/add_fig_dots.py）
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root { --y: #ffd23f; --y-lt: #fff4c7; --r: #e63946; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #888; font-family: "Noto Sans JP", sans-serif; color: #1d1d1f; }
+p, h3, li { word-break: auto-phrase; text-wrap: pretty; }
+.nw { white-space: nowrap; }
+.art { position: relative; width: 1000px; background: #f6f6f4; margin-bottom: 40px; padding: 48px; }
+.num { font-family: "Inter", sans-serif; font-weight: 800; }
+.root { margin-top: 26px; padding: 22px 28px; border-radius: 16px; background: #1d1d1f; color: #fff; text-align: center; font-weight: 900; font-size: 28px; line-height: 1.5; }
+.root mark { background: none; color: var(--y); }
+.chara { width: 100%; height: auto; display: block; }
+
+/* ---------- 1. 5つのステップ（キャラクター 1） ---------- */
+.steps { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: center; }
+.slist { display: grid; gap: 12px; }
+.st { display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: center; background: #fff; border: 2px solid #e4e4e4; border-radius: 16px; padding: 14px 20px; }
+.st .n { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: #1d1d1f; color: #fff; font-size: 26px; }
+.st h3 { font-weight: 900; font-size: 27px; line-height: 1.35; }
+.st p { margin-top: 2px; font-weight: 700; font-size: 22px; line-height: 1.5; color: #4a4a4a; }
+.st.form { background: var(--y-lt); border-color: var(--y); }
+.st.form .n { background: var(--r); }
+.st .tag { display: inline-block; margin-left: 10px; padding: 2px 12px; border-radius: 999px; background: var(--r); color: #fff; font-size: 22px; font-weight: 900; vertical-align: 3px; white-space: nowrap; }
+
+/* ---------- 2. 想いとモチーフ ---------- */
+.motif { display: grid; gap: 14px; }
+.mrow { display: grid; grid-template-columns: 1fr 56px 320px; align-items: stretch; }
+.mfeel { padding: 18px 22px; border-radius: 16px; background: #fff; border: 2px solid #e4e4e4; }
+.mfeel .who { font-weight: 900; font-size: 22px; color: #6b6b6b; }
+.mfeel p { margin-top: 4px; font-weight: 700; font-size: 25px; line-height: 1.45; }
+.marrow { position: relative; }
+.marrow::after { content: ""; position: absolute; left: 50%; top: 50%; margin: -16px 0 0 -9px; border-left: 20px solid #1d1d1f; border-top: 16px solid transparent; border-bottom: 16px solid transparent; }
+.mform { display: flex; align-items: center; justify-content: center; padding: 14px 18px; border-radius: 16px; background: var(--y); text-align: center; }
+.mform p { font-weight: 900; font-size: 30px; line-height: 1.35; }
+
+/* ---------- 3. 役立つロゴと、役立たないロゴ ---------- */
+.chk { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+.ccol { border-radius: 18px; overflow: hidden; background: #fff; border: 2px solid #e4e4e4; }
+.chead { padding: 18px 24px; font-weight: 900; font-size: 29px; background: #ececea; }
+.good .chead { background: #1d1d1f; color: #fff; }
+.good .chead span { color: var(--y); }
+.ccol ul { list-style: none; padding: 18px 24px 20px; display: grid; gap: 12px; }
+.ccol li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; font-weight: 700; font-size: 25px; line-height: 1.4; }
+.ccol li i { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; font-style: normal; font-weight: 900; font-size: 22px; }
+.good li i { width: 18px; height: 18px; margin-left: 8px; background: var(--y); }
+.bad li i { background: #d6d6d6; color: #fff; }
+.bad li { color: #6b6b6b; }
+/* 12/4 MTG：大事な言葉の上に●（サムネイルと同じく1文字ずつ。図は本文の幅 680px に縮むので、サムネイルより少し大きく .24em。
+   帯は行の高さに余白があり、文字の上端が下がるので、上へ -.2em） */
+.dots i { position: relative; font-style: normal; }
+.dots i::before { content: ''; position: absolute; left: 50%; top: -.2em; width: .24em; height: .24em; transform: translateX(-50%); border-radius: 50%; background: currentColor; }
+</style>
+</head>
+<body>
+
+<!-- 1. 5つのステップ（本文「会社のロゴ作成の進め方」の見出しと本文から。キャラクターは 1 鍵と？） -->
+<div class="art" data-out="logo-steps">
+  <div class="steps">
+    <img class="chara" src="../images/characters/aman-1-key-question.png" alt="">
+    <div class="slist">
+      <div class="st"><span class="n num">1</span><div><h3>何のために作るかを決める</h3><p>新しく作る、作り直す理由</p></div></div>
+      <div class="st"><span class="n num">2</span><div><h3>込めたい想いを言葉にする</h3><p>理念、創業のきっかけ、お客様への約束</p></div></div>
+      <div class="st form"><span class="n num">3</span><div><h3>想いをモチーフに置き換える<span class="tag">形はここから</span></h3><p>輪、握手、夜明けなど</p></div></div>
+      <div class="st"><span class="n num">4</span><div><h3>いくつかの案を、意味と一緒に比べる</h3><p>どの想いを、どう表したか</p></div></div>
+      <div class="st"><span class="n num">5</span><div><h3>使う場所に広げる</h3><p>名刺、ホームページ、看板、ユニフォーム</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. 想いとモチーフ（本文ステップ3 の表から。絵は考え方を示す簡単な形で、実際のロゴではない） -->
+<div class="art" data-out="logo-motif">
+  <div class="motif">
+    <div class="mrow">
+      <div class="mfeel"><p class="who">ともいき</p><p>個人の健康から家族、地域、世界へと広がる</p></div>
+      <span class="marrow" aria-hidden="true"></span>
+      <div class="mform">
+        <p>輪</p>
+      </div>
+    </div>
+    <div class="mrow">
+      <div class="mfeel"><p class="who">おまかせ不動産</p><p>お客様と伴走する、安心して任せられる</p></div>
+      <span class="marrow" aria-hidden="true"></span>
+      <div class="mform">
+        <p>握手と、<br>やわらかな円</p>
+      </div>
+    </div>
+    <div class="mrow">
+      <div class="mfeel"><p class="who">アルバフォレスタ</p><p>経営者が事業課題に悩み、孤独に感じることがないように</p></div>
+      <span class="marrow" aria-hidden="true"></span>
+      <div class="mform">
+        <p>森の中に入る、<br>夜明けの光</p>
+      </div>
+    </div>
+  </div>
+  <p class="root"><mark><span class="dots"><i>想</i><i>い</i></span>が先</mark>、形はあと</p>
+</div>
+
+<!-- 3. 役立つロゴと、役立たないロゴ（本文「良いロゴの見分け方」の表から） -->
+<div class="art" data-out="logo-check">
+  <div class="chk">
+    <div class="ccol good">
+      <p class="chead">経営に<span>役立つ</span>ロゴ</p>
+      <ul>
+        <li><i></i>シンプルで印象に残る</li>
+        <li><i></i>会社の考えと一貫している</li>
+        <li><i></i>独自の物語がある</li>
+        <li><i></i>長く使え、変化に耐えられる</li>
+        <li><i></i>色・形・書体の調和がとれている</li>
+      </ul>
+    </div>
+    <div class="ccol bad">
+      <p class="chead">役立たないロゴ</p>
+      <ul>
+        <li><i>×</i>要素を詰め込みすぎている</li>
+        <li><i>×</i>流行を追いすぎている</li>
+        <li><i>×</i>共感できる物語がない</li>
+        <li><i>×</i>どこかで見たことがある</li>
+        <li><i>×</i>小さくすると見えない</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

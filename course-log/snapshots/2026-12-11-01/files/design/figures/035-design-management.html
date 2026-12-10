@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>#35 デザイン経営とは 記事内の図（11/24）</title>
+<!--
+  記事 #35「デザイン経営とは？デザインを経営の道具にする」の本文に入れる図の元データ。サイトには載せない。
+  色：サイトの黒・灰色＋サムネイル A の黄（#ffd23f・#fff4c7）と赤（#e63946）を少しだけ（#32 と同じ組み合わせ）。
+  キャラクター：3 の図に 2 ストライク（勝ちパターン）
+  書き出し：node design/thumbs/render.mjs design/figures/035-design-management.html design/images/figures --scale=1.36 --with-1x --lossless
+  12/11 結論の帯の言葉に●を足した（12/4 MTG「大事な言葉の上に●」。release/20261211-drafts-mtg/add_fig_dots.py）
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root { --y: #ffd23f; --y-lt: #fff4c7; --r: #e63946; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #888; font-family: "Noto Sans JP", sans-serif; color: #1d1d1f; }
+p, h3, li { word-break: auto-phrase; text-wrap: pretty; }
+.nw { white-space: nowrap; }
+.art { position: relative; width: 1000px; background: #f6f6f4; margin-bottom: 40px; padding: 48px; }
+.num { font-family: "Inter", sans-serif; font-weight: 800; }
+.root { margin-top: 26px; padding: 22px 28px; border-radius: 16px; background: #1d1d1f; color: #fff; text-align: center; font-weight: 900; font-size: 28px; line-height: 1.5; }
+.root mark { background: none; color: var(--y); }
+.chara { width: 100%; height: auto; display: block; }
+
+.cost { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cc { background: #fff; border: 2px solid #e4e4e4; border-radius: 16px; padding: 18px 22px; }
+.cc .lb { display: inline-block; padding: 4px 16px; border-radius: 999px; background: var(--y); font-weight: 900; font-size: 24px; }
+.cc p { margin-top: 10px; font-weight: 700; font-size: 24px; line-height: 1.5; }
+
+.roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.rc { background: #fff; border: 2px solid #e4e4e4; border-radius: 16px; padding: 18px 18px 20px; }
+.rc .head { display: flex; align-items: center; gap: 10px; }
+.rc .n { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: #1d1d1f; color: #fff; font-size: 24px; }
+.rc h3 { font-weight: 900; font-size: 26px; line-height: 1.3; }
+.rc p { margin-top: 10px; font-weight: 700; font-size: 22px; line-height: 1.5; color: #4a4a4a; }
+.rc.key { background: var(--y-lt); border-color: var(--y); }
+.rc.key .n { background: var(--r); }
+
+.steps { display: grid; grid-template-columns: 1fr 36px 1fr 36px 1fr; align-items: stretch; }
+.sc { background: #fff; border: 2px solid #e4e4e4; border-radius: 16px; padding: 20px 18px; }
+.sc .n { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--r); color: #fff; font-size: 26px; }
+.sc h3 { margin-top: 12px; font-weight: 900; font-size: 27px; line-height: 1.35; }
+.sc p { margin-top: 8px; font-weight: 700; font-size: 22px; line-height: 1.5; color: #4a4a4a; }
+.arrow { position: relative; }
+.arrow::after { content: ""; position: absolute; left: 50%; top: 50%; margin: -14px 0 0 -8px; border-left: 18px solid #1d1d1f; border-top: 14px solid transparent; border-bottom: 14px solid transparent; }
+.win { display: grid; grid-template-columns: 1fr 140px; align-items: end; gap: 16px; margin-top: 18px; padding: 20px 26px; border-radius: 16px; background: #1d1d1f; color: #fff; }
+.win p { font-weight: 900; font-size: 27px; line-height: 1.5; }
+.win p mark { background: none; color: var(--y); }
+.win .chara { width: 140px; margin-bottom: -6px; }
+/* 12/4 MTG：大事な言葉の上に●（サムネイルと同じく1文字ずつ。図は本文の幅 680px に縮むので、サムネイルより少し大きく .24em。
+   帯は行の高さに余白があり、文字の上端が下がるので、上へ -.2em） */
+.dots i { position: relative; font-style: normal; }
+.dots i::before { content: ''; position: absolute; left: 50%; top: -.2em; width: .24em; height: .24em; transform: translateX(-50%); border-radius: 50%; background: currentColor; }
+/* 2行の帯（勝ちパターン）は、●が1行目の文字の下に近づくので、行の間を広げて●を2行目に寄せる */
+.win p.has-dots { line-height: 1.75; }
+.win .dots i::before { top: -.12em; }
+</style>
+</head>
+<body>
+
+<div class="art" data-out="dm-cost">
+  <div class="cost">
+    <div class="cc"><span class="lb">営業</span><p>強みが資料やサイトで伝わると、同じ説明の繰り返しが減り、商談が短くなる</p></div>
+    <div class="cc"><span class="lb">採用</span><p>会社のことが伝わると、入社後のミスマッチが減る</p></div>
+    <div class="cc"><span class="lb">広告と集客</span><p>広告費を増やさなくても、<span class="nw">問い合わせ</span>につながる率が上がる</p></div>
+    <div class="cc"><span class="lb">社内</span><p>理念や行動指針が見える形になると、認識のずれが減る</p></div>
+  </div>
+  <p class="root">デザインは、足すための出費ではなく、<mark><span class="dots"><i>減</i><i>ら</i><i>す</i></span>ための仕組み</mark></p>
+</div>
+
+<div class="art" data-out="dm-roles">
+  <div class="roles">
+    <div class="rc key"><div class="head"><span class="n num">1</span><h3>共感をもたらす</h3></div><p>その未来を一緒に実現したいと思ってもらう</p></div>
+    <div class="rc"><div class="head"><span class="n num">2</span><h3>見える形にして説明できる</h3></div><p>語るのではなく、見せる</p></div>
+    <div class="rc"><div class="head"><span class="n num">3</span><h3>試作で確かめられる</h3></div><p>完成の前に、使う人の目で検証する</p></div>
+    <div class="rc"><div class="head"><span class="n num">4</span><h3>進め方をはっきりさせる</h3></div><p>事業の道のりを先に描く</p></div>
+    <div class="rc"><div class="head"><span class="n num">5</span><h3>行動につなげる</h3></div><p>見た人を、問い合わせや参加へ導く</p></div>
+    <div class="rc"><div class="head"><span class="n num">6</span><h3>協力を生む</h3></div><p>さまざまな専門の人が手を組む</p></div>
+  </div>
+</div>
+
+<div class="art" data-out="dm-steps">
+  <div class="steps">
+    <div class="sc"><span class="n num">1</span><h3>価値を見える形にする</h3><p>どんな価値がお客様に選ばれているかを言葉にする</p></div>
+    <span class="arrow" aria-hidden="true"></span>
+    <div class="sc"><span class="n num">2</span><h3>成果につながる仕組みにする</h3><p>その価値を安定して届ける手順、基準、役割分担を整える</p></div>
+    <span class="arrow" aria-hidden="true"></span>
+    <div class="sc"><span class="n num">3</span><h3>お客様に届く伝え方にする</h3><p>価値を正しく伝え、正しいお客様に届ける</p></div>
+  </div>
+  <div class="win">
+    <p class="has-dots">3つが線でつながると、迷わずに判断できる<br><mark>「<span class="dots"><i>勝</i><i>ち</i><i>パ</i><i>タ</i><i>ー</i><i>ン</i></span>」</mark>になる</p>
+    <img class="chara" src="../images/characters/aman-2-bowling-strike.png" alt="">
+  </div>
+</div>
+
+</body>
+</html>

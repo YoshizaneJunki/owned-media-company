@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>#44 BtoBブランディングの進め方 記事内の図（11/24）</title>
+<!--
+  記事 #44「BtoBブランディングの進め方｜指名される会社になる」の本文に入れる図の元データ。サイトには載せない。
+  色：サイトの黒・灰色＋サムネイル A の緑（#2fae7a・#145c3f）と薄い黄（#fff27a）を少しだけ。
+  キャラクター：3 の図に 1 鍵と？
+  書き出し：node design/thumbs/render.mjs design/figures/044-btob-branding.html design/images/figures --scale=1.36 --with-1x --lossless
+  12/11 結論の帯の言葉に●を足した（12/4 MTG「大事な言葉の上に●」。release/20261211-drafts-mtg/add_fig_dots.py）
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root { --ac: #2fae7a; --ac-dk: #145c3f; --ac-lt: #e6f6ee; --hl: #fff27a; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #888; font-family: "Noto Sans JP", sans-serif; color: #1d1d1f; }
+p, h3, li { word-break: auto-phrase; text-wrap: pretty; }
+.nw { white-space: nowrap; }
+.art { position: relative; width: 1000px; background: #f6f6f4; margin-bottom: 40px; padding: 48px; }
+.num { font-family: "Inter", sans-serif; font-weight: 800; }
+.root { margin-top: 22px; padding: 20px 28px; border-radius: 16px; background: #1d1d1f; color: #fff; text-align: center; font-weight: 900; font-size: 28px; line-height: 1.5; }
+.root mark { background: none; color: var(--hl); }
+.chara { width: 100%; height: auto; display: block; }
+
+.diff { display: grid; grid-template-columns: 150px 1fr 1fr; gap: 12px; }
+.diff .h { padding: 14px 18px; border-radius: 14px; font-weight: 900; font-size: 27px; text-align: center; }
+.diff .h.sub { background: #ececea; }
+.diff .h.main { background: var(--ac); color: #fff; }
+.diff .lb { display: flex; align-items: center; font-weight: 900; font-size: 23px; color: #6b6b6b; }
+.diff .c { padding: 14px 18px; border-radius: 14px; background: #fff; border: 2px solid #e4e4e4; font-weight: 700; font-size: 24px; line-height: 1.45; }
+.diff .c.main { background: var(--ac-lt); border-color: var(--ac-lt); }
+.honne { margin-top: 14px; padding: 16px 22px; border-radius: 14px; background: #fff; border: 2px dashed var(--ac); font-weight: 900; font-size: 25px; line-height: 1.5; }
+.honne span { color: var(--ac-dk); }
+
+.steps { display: grid; gap: 12px; }
+.sp { display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: center; background: #fff; border: 2px solid #e4e4e4; border-radius: 16px; padding: 14px 22px; }
+.sp .n { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: var(--ac); color: #fff; font-size: 28px; }
+.sp h3 { font-weight: 900; font-size: 27px; line-height: 1.35; }
+.sp p { margin-top: 2px; font-weight: 700; font-size: 22px; line-height: 1.5; color: #4a4a4a; }
+
+.three { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: center; }
+.tl { display: grid; gap: 12px; }
+.tc { display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: center; background: #fff; border: 2px solid #e4e4e4; border-radius: 16px; padding: 16px 20px; }
+.tc .n { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: #1d1d1f; color: #fff; font-size: 26px; }
+.tc h3 { font-weight: 900; font-size: 28px; }
+.tc p { margin-top: 2px; font-weight: 700; font-size: 22px; color: #4a4a4a; line-height: 1.45; }
+
+.sai { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sc { background: #fff; border: 2px solid #e4e4e4; border-radius: 14px; padding: 16px 20px; }
+.sc .lb { display: inline-block; padding: 3px 14px; border-radius: 999px; background: var(--ac); color: #fff; font-weight: 900; font-size: 22px; }
+.sc p { margin-top: 8px; font-weight: 700; font-size: 23px; line-height: 1.45; }
+.res { margin-top: 14px; padding: 20px 24px; border-radius: 16px; background: var(--ac-dk); color: #fff; }
+.res .rl { font-weight: 900; font-size: 22px; color: #bfe8d4; }
+.res .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+.res .row div { padding: 12px 16px; border-radius: 12px; background: rgba(255,255,255,.12); }
+.res .row span { display: block; font-weight: 700; font-size: 22px; color: #d9f5e8; }
+.res .row b { display: block; margin-top: 2px; font-weight: 900; font-size: 30px; color: var(--hl); }
+/* 12/4 MTG：大事な言葉の上に●（サムネイルと同じく1文字ずつ。図は本文の幅 680px に縮むので、サムネイルより少し大きく .24em。
+   帯は行の高さに余白があり、文字の上端が下がるので、上へ -.2em） */
+.dots i { position: relative; font-style: normal; }
+.dots i::before { content: ''; position: absolute; left: 50%; top: -.2em; width: .24em; height: .24em; transform: translateX(-50%); border-radius: 50%; background: currentColor; }
+</style>
+</head>
+<body>
+
+<div class="art" data-out="b2b-diff">
+  <div class="diff">
+    <span></span><p class="h sub">個人のお客様</p><p class="h main">BtoB</p>
+    <p class="lb">決める人</p><p class="c">本人</p><p class="c main">担当者・責任者・決裁する人など複数</p>
+    <p class="lb">決めるまで</p><p class="c">短いことが多い</p><p class="c main">比べて検討する期間が長い</p>
+    <p class="lb">決め手</p><p class="c">好みや気分も大きい</p><p class="c main">実績や裏付けと、社内に説明できるか</p>
+  </div>
+  <p class="honne">見落としがちな本音：<span>「失敗したくない」「社内で説明責任を果たしたい」</span></p>
+  <p class="root">BtoBでは、<mark>担当者が社内で<span class="dots"><i>説</i><i>明</i><i>で</i><i>き</i><i>る</i></span>材料</mark>が要る</p>
+</div>
+
+<div class="art" data-out="b2b-steps">
+  <div class="steps">
+    <div class="sp"><span class="n num">1</span><div><h3>経営の目標と時間を決める</h3><p>いつまでに、どこを目指すか</p></div></div>
+    <div class="sp"><span class="n num">2</span><div><h3>誰に選ばれる会社になるかを絞る</h3><p>業界、会社の大きさ、決める人</p></div></div>
+    <div class="sp"><span class="n num">3</span><div><h3>受注と失注の理由から、選ばれる理由を言葉にする</h3><p>営業の記録と、お客様の本音</p></div></div>
+    <div class="sp"><span class="n num">4</span><div><h3>すべての接点で同じ言葉を使う</h3><p>サイト、営業資料、展示会、営業の話し方</p></div></div>
+    <div class="sp"><span class="n num">5</span><div><h3>確かめて、直し続ける</h3><p>目標につながる数字で振り返る</p></div></div>
+  </div>
+</div>
+
+<div class="art" data-out="b2b-three">
+  <div class="three">
+    <img class="chara" src="../images/characters/aman-1-key-question.png" alt="">
+    <div class="tl">
+      <div class="tc"><span class="n num">1</span><div><h3>自社に近いと思える事例</h3><p>業種、会社の大きさ、期間、成果</p></div></div>
+      <div class="tc"><span class="n num">2</span><div><h3>社内で回せる資料</h3><p>会社の資料、サービスの資料、事例集</p></div></div>
+      <div class="tc"><span class="n num">3</span><div><h3>営業が見せやすい形</h3><p>同じ言葉のサイトと営業資料</p></div></div>
+    </div>
+  </div>
+  <p class="root">担当者が、<mark>社内で<span class="dots"><i>説</i><i>明</i><i>で</i><i>き</i><i>る</i></span>材料</mark>をそろえる</p>
+</div>
+
+<div class="art" data-out="b2b-saiseed">
+  <div class="sai">
+    <div class="sc"><span class="lb">ロゴとサイト</span><p>何を、誰に届けるかを形に</p></div>
+    <div class="sc"><span class="lb">営業の提案</span><p>関係者に参加してもらうライブデザインと、営業への同行</p></div>
+    <div class="sc"><span class="lb">展示会</span><p>ブースと、配るパンフレット</p></div>
+    <div class="sc"><span class="lb">資料</span><p>営業資料とダウンロード資料</p></div>
+  </div>
+  <div class="res">
+    <p class="rl">結果（ブログより）</p>
+    <div class="row">
+      <div><span>ランディングページの作り直しのあと、問い合わせ</span><b>約70倍</b></div>
+      <div><span>展示会で配るパンフレット</span><b>500部 → 約3,000部</b></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

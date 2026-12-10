@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>サムネイル（#35 12/4 MTG のフィードバックを足した版）</title>
+<!--
+  #35 デザイン経営とは？デザインを経営の道具にする（articles/sme/035-design-management.md）（本番は下書き ID 8209）
+  要するに：デザインは見た目を整える仕事ではなく、価値を伝えてコストを減らす経営の道具
+  12/11 作成（release/20261211-drafts-mtg/make_thumbs.py）。11/24 に仮に入れた A 案（035-design-management.html の design-management-a）に、12/4（金）阿萬さんとの MTG のフィードバックのうち2つだけ足した
+    人の形のアイコンはないので、顔はなし
+    大事な言葉の上に●（「経営の道具」。#36・#20 と同じ決まり）
+  言葉・色・絵の置き方は A 案のまま。元の3案の元データは変えていない
+  書き出し：node design/thumbs/render.mjs design/thumbs/v2/035-design-management-mtg.html <出力フォルダ> --scale=1.0625 --with-1x --lossless
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.c-yellow .t2 { font-size: 74px; gap: 10px; }
+.c-yellow .box { font-size: 96px; padding: 2px 22px 8px; }
+.c-split .t2 { font-size: 72px; gap: 10px; }
+.c-split .box { font-size: 92px; }
+.c-split .box.before { color: #6d7789; }
+.c-split .box.after { color: #e8590c; }
+.c-navy .t2 { font-size: 72px; gap: 10px; }
+.c-navy .box { font-size: 100px; padding: 2px 22px 8px; }
+/* 12/4 MTG：大事な言葉の上に●（#36・#20 と同じ決まり：1文字ずつ、文字の 0.16 倍、上端から .06em） */
+.t2.has-dots { margin-top: 12px; }
+.t2.has-dots .box { padding-top: 14px; }
+.dots i { position: relative; font-style: normal; }
+.dots i::before { content: ''; position: absolute; left: 50%; top: .06em; width: .16em; height: .16em; transform: translateX(-50%); border-radius: 50%; background: currentColor; }
+</style>
+</head>
+<body>
+<div class="art c-yellow" data-out="design-management-mtg">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <!-- 道具箱 -->
+      <rect x="220" y="500" width="340" height="150" rx="14" fill="#e63946"/>
+      <rect x="220" y="500" width="340" height="40" rx="10" fill="#c22f3b"/>
+      <path d="M330 500 v-30 h120 v30" fill="none" stroke="#1d1d1f" stroke-width="12" stroke-linejoin="round"/>
+      <!-- 鉛筆と定規 -->
+      <g transform="translate(270 360) rotate(-12)"><rect x="0" y="0" width="34" height="160" fill="#1d1d1f"/><path d="M0 160 L17 196 L34 160Z" fill="#f3d2bb"/></g>
+      <g transform="translate(410 350) rotate(10)"><rect x="0" y="0" width="44" height="190" rx="4" fill="#fff"/><g stroke="#1d1d1f" stroke-width="4"><path d="M0 30 h16 M0 60 h24 M0 90 h16 M0 120 h24 M0 150 h16"/></g></g>
+      <!-- 上がるグラフ -->
+      <g transform="translate(660 380)">
+        <rect x="0" y="150" width="54" height="90" rx="6" fill="#fff"/>
+        <rect x="80" y="100" width="54" height="140" rx="6" fill="#fff"/>
+        <rect x="160" y="40" width="54" height="200" rx="6" fill="#1d1d1f"/>
+        <path d="M10 120 L110 70 L190 10" fill="none" stroke="#e63946" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M168 4 L200 2 L192 32Z" fill="#e63946"/>
+      </g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">デザインは</p>
+    <p class="t2 has-dots"><span class="box dots"><i>経</i><i>営</i><i>の</i><i>道</i><i>具</i></span><span>になる</span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+</body>
+</html>

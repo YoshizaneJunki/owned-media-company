@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>#97 デザイン思考とは 記事内の図（11/24）</title>
+<!--
+  記事 #97「デザイン思考とは？中小企業の現場で使う方法」の本文に入れる図の元データ。サイトには載せない。
+  色：サイトの黒・灰色＋サムネイル A の青緑（#1b858c・#0d4d55）と黄（#ffd84d）を少しだけ。
+  キャラクター：1 の図に 5 望遠鏡（観察）
+  書き出し：node design/thumbs/render.mjs design/figures/097-design-thinking.html design/images/figures --scale=1.36 --with-1x --lossless
+  12/11 結論の帯の言葉に●を足した（12/4 MTG「大事な言葉の上に●」。release/20261211-drafts-mtg/add_fig_dots.py）
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root { --ac: #1b858c; --ac-dk: #0d4d55; --ac-lt: #dcf0ef; --hl: #ffd84d; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #888; font-family: "Noto Sans JP", sans-serif; color: #1d1d1f; }
+p, h3, li { word-break: auto-phrase; text-wrap: pretty; }
+.nw { white-space: nowrap; }
+.art { position: relative; width: 1000px; background: #f6f6f4; margin-bottom: 40px; padding: 48px; }
+.num { font-family: "Inter", sans-serif; font-weight: 800; }
+.root { margin-top: 22px; padding: 22px 28px; border-radius: 16px; background: #1d1d1f; color: #fff; text-align: center; font-weight: 900; font-size: 28px; line-height: 1.5; }
+.root mark { background: none; color: var(--hl); }
+.chara { width: 100%; height: auto; display: block; }
+
+.proc { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; position: relative; }
+.pc { background: #fff; border: 2px solid #e4e4e4; border-radius: 16px; padding: 18px 14px 20px; text-align: center; }
+.pc .n { display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 50%; background: var(--ac); color: #fff; font-size: 26px; }
+.pc h3 { margin-top: 10px; font-weight: 900; font-size: 25px; line-height: 1.3; }
+.pc p { margin-top: 8px; font-weight: 700; font-size: 22px; line-height: 1.45; color: #4a4a4a; text-align: left; }
+.back { display: grid; grid-template-columns: 170px 1fr; gap: 18px; align-items: center; margin-top: 16px; }
+.back .note { padding: 16px 22px; border-radius: 14px; background: var(--ac-lt); border: 2px dashed var(--ac); font-weight: 900; font-size: 25px; line-height: 1.5; color: var(--ac-dk); }
+
+.sme { display: grid; grid-template-columns: 230px 1fr; gap: 10px; }
+.sme .lb { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; background: #1d1d1f; color: #fff; font-weight: 900; font-size: 24px; }
+.sme .lb .n { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--hl); color: #1d1d1f; font-size: 20px; }
+.sme .c { padding: 14px 18px; border-radius: 12px; background: #fff; border: 2px solid #e4e4e4; font-weight: 700; font-size: 24px; line-height: 1.45; }
+
+.sai { display: grid; gap: 12px; }
+.sr { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: center; background: #fff; border: 2px solid #e4e4e4; border-radius: 14px; padding: 14px 20px; }
+.sr .lb { padding: 6px 0; border-radius: 999px; background: var(--ac); color: #fff; text-align: center; font-weight: 900; font-size: 23px; }
+.sr.first .lb { background: #9a9a9a; }
+.sr p { font-weight: 700; font-size: 25px; line-height: 1.45; }
+/* 12/4 MTG：大事な言葉の上に●（サムネイルと同じく1文字ずつ。図は本文の幅 680px に縮むので、サムネイルより少し大きく .24em。
+   帯は行の高さに余白があり、文字の上端が下がるので、上へ -.2em） */
+.dots i { position: relative; font-style: normal; }
+.dots i::before { content: ''; position: absolute; left: 50%; top: -.2em; width: .24em; height: .24em; transform: translateX(-50%); border-radius: 50%; background: currentColor; }
+</style>
+</head>
+<body>
+
+<div class="art" data-out="dt-process">
+  <div class="proc">
+    <div class="pc"><span class="n num">1</span><h3>観察・共感</h3><p>使う人のありのままを見て、気持ちに寄り添う</p></div>
+    <div class="pc"><span class="n num">2</span><h3>問題を決める</h3><p>本当に解くべき問題と、目指す姿を決める</p></div>
+    <div class="pc"><span class="n num">3</span><h3>アイデアを出す</h3><p>質より数を出す</p></div>
+    <div class="pc"><span class="n num">4</span><h3>試作する</h3><p>曖昧なところを形にしてみる</p></div>
+    <div class="pc"><span class="n num">5</span><h3>確かめる</h3><p>使う人に使ってもらう</p></div>
+  </div>
+  <div class="back">
+    <img class="chara" src="../images/characters/aman-5-telescope-memo.png" alt="">
+    <p class="note">うまくいかなければ、前のプロセスに戻る</p>
+  </div>
+  <p class="root">一方通行ではなく、<mark><span class="dots"><i>行</i><i>き</i><i>来</i></span>しながら</mark>進める</p>
+</div>
+
+<div class="art" data-out="dt-sme">
+  <div class="sme">
+    <p class="lb"><span class="n num">1</span>観察・共感</p><p class="c">お客様や現場の人に話を聞く、問い合わせの内容を読む</p>
+    <p class="lb"><span class="n num">2</span>問題を決める</p><p class="c">「サイトが古い」ではなく、なぜ問い合わせにつながらないのかを決める</p>
+    <p class="lb"><span class="n num">3</span>アイデアを出す</p><p class="c">直すところの案を、社内で出し合う</p>
+    <p class="lb"><span class="n num">4</span>試作する</p><p class="c">手書きの画面の設計図、仮のページを作る</p>
+    <p class="lb"><span class="n num">5</span>確かめる</p><p class="c">社員やお客様に見てもらい、迷うところを直す</p>
+  </div>
+</div>
+
+<div class="art" data-out="dt-saiseed">
+  <div class="sai">
+    <div class="sr first"><span class="lb">始まり</span><p>画面の考え方（UIの思想）がない状態</p></div>
+    <div class="sr"><span class="lb">試す</span><p>お客様向けのデザインを進めながら「こうではないか？」と仮の答えを置く</p></div>
+    <div class="sr"><span class="lb">描く</span><p>ざっくりとしたスケッチから、細かいところを描き込んでいく</p></div>
+    <div class="sr"><span class="lb">作る</span><p>サイトは、作れるページから1ページずつ</p></div>
+  </div>
+  <p class="root">決まっていないことは、<mark><span class="dots"><i>作</i><i>り</i><i>な</i><i>が</i><i>ら</i></span>決める</mark></p>
+</div>
+
+</body>
+</html>
