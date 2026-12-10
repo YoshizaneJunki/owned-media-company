@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>サムネイル A（夜明けの道）の人形の別パターン（#68 伴走支援）</title>
+<!--
+  #68 伴走支援とは？（本番 ID 8131・12/14 8:00 予約）。068-accompanying-support-hc.html の A（夜明けの道）を選んだあとの、人形だけの作り直し
+  12/11 吉實さん「Aが良いです。ただ、人形が微妙。人形だけ別パターン欲しい。首が繋がっていないのと積み木感があってチープに見える」
+    前の人形：丸い頭の下にすき間があり、台形の胴と太い棒の手足（ひじ・ひざが曲がらない）
+  背景・言葉・置き方は A のまま。人形だけ3パターン（大人の等身で頭が小さくなり、記事カードの大きさで顔が見えにくかったので、1.05 倍に）
+    1 フラットなイラスト：頭を小さめ（大人の等身）。首・袖のあるシャツ・短パン・靴。ひじとひざを曲げる。顔は進む向き
+    2 なめらかな一色：体と首がひと続き。手足は付け根が太く先が細い。服は描かない。顔は正面
+    3 1 と同じ体。伴走者が経営者のほうへ顔を向ける（隣で走る関係が見える）
+  人：左が経営者（青いシャツ）、右が伴走者（白いシャツ）
+  12/11 吉實さん（1〜3 を見て）「微妙。特に靴が。というより、二人とも同じポーズなのがチープに見える。顔を向け合ってるのがまだまし」
+    → 4：3 をもとに、2人の走りの瞬間を分けた（経営者は宙に浮いた瞬間・伴走者は片足をついた瞬間。腕の振りも逆）。
+      伴走者は少し背が高く、黄色い帽子、口を閉じた笑顔で経営者を見る。経営者は口を開けて笑い、伴走者を見返す。
+      靴は丸い四角をやめて、つま先・かかと・白い底のあるスニーカーの形に。後ろに蹴った足はつま先を下に向けた。胴は腰を細くした
+  書き出し（見比べ用）：node design/thumbs/render.mjs design/thumbs/v2/068-accompanying-support-hc-runners.html design/images/thumbs/variants --scale=1.0625
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.dots i { position: relative; font-style: normal; }
+.dots i::before { content: ''; position: absolute; left: 50%; top: .06em; width: .16em; height: .16em; transform: translateX(-50%); border-radius: 50%; background: currentColor; }
+.c-dawn { background: linear-gradient(180deg, #0a0f2c 0%, #18204c 46%, #43305f 64%, #f08a52 76%); color: #fff; }
+.c-dawn .t2 { font-size: 74px; gap: 6px; }
+.c-dawn .hl { font-size: 104px; color: #ffd84d; line-height: 1.1; }
+.c-dawn .t2.has-dots { margin-top: 30px; }
+
+/* 人形の色（use に --shirt などを渡す） */
+.sk { fill: #f3d2bb; }
+.sk2 { fill: #e3b89c; }
+.shirt { fill: var(--shirt); }
+.shorts { fill: var(--shorts); }
+.hair { fill: var(--hair); }
+.shoe { fill: var(--shoe); }
+.limb { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.l-sk { stroke: #f3d2bb; }
+.l-sk2 { stroke: #e3b89c; }
+.l-shirt { stroke: var(--shirt); }
+.l-shorts { stroke: var(--shorts); }
+.l-body { stroke: var(--shirt); }
+.l-body2 { stroke: var(--shirt2); }
+.eye { fill: #2d2d2d; }
+.mouth { fill: none; stroke: #2d2d2d; stroke-width: 3.4; stroke-linecap: round; }
+.cheek { fill: #f2a493; opacity: .5; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="sun-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe7a3" stop-opacity=".95"/>
+      <stop offset=".35" stop-color="#ffb760" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ff8a4d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="road-dawn" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#252c58"/>
+      <stop offset="1" stop-color="#8a5a6a"/>
+    </linearGradient>
+
+    <!-- 背景（A と同じ） -->
+    <g id="scene">
+      <g fill="#fff" opacity=".7"><circle cx="70" cy="60" r="3"/><circle cx="150" cy="330" r="2"/><circle cx="48" cy="400" r="2.5"/><circle cx="1215" cy="64" r="3"/><circle cx="1160" cy="320" r="2"/></g>
+      <circle cx="1060" cy="548" r="300" fill="url(#sun-glow)"/>
+      <circle cx="1060" cy="548" r="78" fill="#ffd36b"/>
+      <rect x="0" y="548" width="1280" height="172" fill="#0f1430"/>
+      <polygon points="150,720 1000,720 1074,548 1046,548" fill="url(#road-dawn)"/>
+      <path d="M575 720 L1060 548" stroke="#ffd84d" stroke-width="7" stroke-dasharray="30 26" opacity=".85"/>
+      <path d="M250 470 v170" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <path d="M254 470 h120 l-18 26 l18 26 h-120Z" fill="#fff"/>
+      <text x="306" y="506" font-family="Noto Sans JP" font-weight="900" text-anchor="middle" font-size="28" fill="#18204c">納品</text>
+    </g>
+
+    <!-- 1・3 の頭（3/4 の向き。進む向き＝右を見る）。頭の中心 (0,0)、半径 34 -->
+    <g id="head1">
+      <circle r="34" class="sk"/>
+      <path class="hair" d="M31 -10 C 28 -32 6 -42 -14 -36 C -32 -30 -40 -10 -33 12 C -27 8 -24 0 -22 -8 C -10 -18 12 -16 31 -10Z"/>
+      <circle cx="-25" cy="7" r="7.5" class="sk"/>
+      <circle cx="-25" cy="7" r="3.2" class="sk2"/>
+      <circle cx="9" cy="1" r="3.8" class="eye"/><circle cx="25" cy="1" r="3.8" class="eye"/>
+      <path class="mouth" d="M11 13 Q18 19 26 13"/>
+      <circle cx="31" cy="11" r="4.6" class="cheek"/><circle cx="3" cy="12" r="4.6" class="cheek"/>
+    </g>
+
+    <!-- 1・3 の体（頭は別）。少し前に傾け、ひじとひざを曲げて腕を大きく振る -->
+    <g id="body1">
+      <!-- 奥の腕（前へ振る。手は胸の高さ） -->
+      <path class="limb l-sk2" stroke-width="14" d="M14 66 L40 92 L62 70"/>
+      <path class="limb l-shirt" stroke-width="22" d="M14 66 L25 78"/>
+      <!-- 奥の脚（後ろへ蹴る）と靴 -->
+      <path class="limb l-sk2" stroke-width="18" d="M-8 160 L-30 204 L-66 220"/>
+      <g transform="translate(-74 218) rotate(-20)"><rect x="-16" y="-8" width="30" height="15" rx="7.5" class="shoe"/></g>
+      <!-- 首 -->
+      <path class="sk2" d="M-8 16 H8 L10 60 H-10Z"/>
+      <!-- 胴（シャツ。肩が広く、腰が細い） -->
+      <path class="shirt" d="M-26 56 C-12 47 20 47 32 54 C35 80 30 112 25 142 L-22 144 C-28 112 -33 82 -26 56Z"/>
+      <!-- 短パン -->
+      <path class="shorts" d="M-24 136 H27 L31 166 Q16 172 5 166 L1 156 L-3 168 Q-18 174 -28 166Z"/>
+      <!-- 手前の脚（前へ。ひざを上げる）と靴 -->
+      <path class="limb l-sk" stroke-width="19" d="M12 160 L54 190 L44 246"/>
+      <path class="limb l-shorts" stroke-width="30" d="M10 150 L26 162"/>
+      <g transform="translate(52 250) rotate(4)"><rect x="-14" y="-8" width="32" height="15" rx="7.5" class="shoe"/></g>
+      <!-- 手前の腕（後ろへ振る） -->
+      <path class="limb l-sk" stroke-width="15" d="M-4 66 L-36 90 L-50 116"/>
+      <path class="limb l-shirt" stroke-width="22" d="M-4 66 L-17 76"/>
+    </g>
+
+    <!-- 2 なめらかな一色（胴と手足がひと続き。手足は付け根が太く先が細い）。首は肌の色、顔は正面 -->
+    <g id="runner2">
+      <path class="limb l-body2" stroke-width="18" d="M10 62 L38 88"/><path class="limb l-body2" stroke-width="14" d="M38 88 L60 66"/>
+      <path class="limb l-body2" stroke-width="26" d="M-6 146 L-28 196"/><path class="limb l-body2" stroke-width="18" d="M-28 196 L-64 212"/>
+      <path class="sk" d="M-8 16 H8 L10 58 H-10Z"/>
+      <path class="shirt" d="M-24 54 C-10 46 18 46 30 52 C 32 84 24 122 14 148 C 6 158 -10 158 -16 148 C -24 120 -30 84 -24 54Z"/>
+      <path class="limb l-body" stroke-width="26" d="M8 144 L50 176"/><path class="limb l-body" stroke-width="18" d="M50 176 L42 234"/><path class="limb l-body" stroke-width="12" d="M42 238 L58 240"/>
+      <path class="limb l-body" stroke-width="18" d="M-4 62 L-34 86"/><path class="limb l-body" stroke-width="14" d="M-34 86 L-48 112"/>
+      <circle r="34" class="sk"/>
+      <path class="hair" d="M-34 -2 Q-32 -42 0 -42 Q32 -42 34 -2 Q16 -24 -34 -2Z"/>
+      <circle cx="-12" cy="4" r="4" class="eye"/><circle cx="12" cy="4" r="4" class="eye"/>
+      <path class="mouth" d="M-9 16 Q0 23 9 16"/>
+      <circle cx="-21" cy="14" r="5" class="cheek"/><circle cx="21" cy="14" r="5" class="cheek"/>
+    </g>
+
+    <!-- ===== 4（12/11 2回目）：2人の走りの瞬間・体つき・髪・表情を分ける。靴はスニーカーの形 ===== -->
+    <!-- スニーカー（足首が (0,0)、つま先が右）。--shoe の色に白い底 -->
+    <g id="sneaker">
+      <path class="shoe" d="M-9 -8 C -3 -10 5 -9 9 -5 L 22 -1 C 30 1 33 7 30 11 L -10 11 C -13 5 -13 -3 -9 -8 Z"/>
+      <path d="M-10 10 H30" stroke="var(--sole)" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- 経営者の頭（右＝伴走者のほうを見る。口を開けて笑う） -->
+    <g id="head-owner">
+      <circle r="34" class="sk"/>
+      <path class="hair" d="M32 -8 C 30 -30 10 -42 -12 -38 C -32 -33 -40 -12 -34 12 C -28 6 -24 -2 -22 -10 C -6 -22 16 -20 32 -8Z"/>
+      <path class="hair" d="M4 -36 C 14 -34 26 -26 30 -16 C 22 -24 12 -28 2 -28Z"/>
+      <circle cx="-25" cy="7" r="7.5" class="sk"/><circle cx="-25" cy="7" r="3.2" class="sk2"/>
+      <circle cx="9" cy="0" r="3.8" class="eye"/><circle cx="25" cy="0" r="3.8" class="eye"/>
+      <path d="M10 11 Q18 24 27 11 Z" fill="#7a2e2a"/>
+      <circle cx="31" cy="10" r="4.6" class="cheek"/><circle cx="3" cy="11" r="4.6" class="cheek"/>
+    </g>
+
+    <!-- 伴走者の頭（右向きに描いて、使うときに左右を返す＝経営者のほうを見る。帽子と、口を閉じた笑顔） -->
+    <g id="head-pacer">
+      <circle r="34" class="sk"/>
+      <path class="hair" d="M-34 10 C -38 -6 -34 -18 -26 -24 L -18 -6 C -24 -2 -28 4 -30 12Z"/>
+      <circle cx="-25" cy="7" r="7.5" class="sk"/><circle cx="-25" cy="7" r="3.2" class="sk2"/>
+      <path d="M-34 -10 C -34 -36 -12 -44 6 -42 C 24 -40 34 -28 34 -14 Z" fill="var(--cap)"/>
+      <path d="M20 -16 C 32 -18 44 -16 52 -11 C 46 -7 32 -8 20 -10 Z" fill="var(--cap2)"/>
+      <circle cx="9" cy="2" r="3.8" class="eye"/><circle cx="25" cy="2" r="3.8" class="eye"/>
+      <path class="mouth" d="M11 14 Q18 20 26 14"/>
+      <circle cx="31" cy="12" r="4.6" class="cheek"/><circle cx="3" cy="13" r="4.6" class="cheek"/>
+    </g>
+
+    <!-- 経営者の体：宙に浮いた瞬間（手前の脚はひざを上げて前、奥の脚は後ろへ伸びる。手前の腕は後ろ、奥の腕は前） -->
+    <g id="body-owner">
+      <path class="limb l-sk2" stroke-width="14" d="M14 66 L40 92 L62 70"/>
+      <path class="limb l-shirt" stroke-width="22" d="M14 66 L25 78"/>
+      <path class="limb l-sk2" stroke-width="18" d="M-8 160 L-32 204 L-68 214"/>
+      <g transform="translate(-70 216) rotate(80)"><use href="#sneaker"/></g>
+      <path class="sk2" d="M-8 16 H8 L10 60 H-10Z"/>
+      <path class="shirt" d="M-26 56 C-12 47 20 47 32 54 C36 74 30 92 26 110 C 24 122 23 132 23 142 L-20 144 C-20 132 -22 120 -25 108 C -31 90 -33 74 -26 56Z"/>
+      <path class="shorts" d="M-24 136 H27 L31 166 Q16 172 5 166 L1 156 L-3 168 Q-18 174 -28 166Z"/>
+      <path class="limb l-sk" stroke-width="19" d="M12 160 L54 188 L46 240"/>
+      <path class="limb l-shorts" stroke-width="30" d="M10 150 L26 162"/>
+      <g transform="translate(46 242) rotate(-8)"><use href="#sneaker"/></g>
+      <path class="limb l-sk" stroke-width="15" d="M-4 66 L-36 90 L-50 116"/>
+      <path class="limb l-shirt" stroke-width="22" d="M-4 66 L-17 76"/>
+    </g>
+
+    <!-- 伴走者の体：片足をついた瞬間（手前の脚は体の下について、奥の脚はかかとを後ろに上げる。手前の腕は前、奥の腕は後ろ）。経営者より少し背が高い -->
+    <g id="body-pacer">
+      <path class="limb l-sk2" stroke-width="14" d="M6 66 L-28 88 L-46 112"/>
+      <path class="limb l-shirt" stroke-width="22" d="M6 66 L-8 76"/>
+      <path class="limb l-sk2" stroke-width="18" d="M0 160 L-14 206 L-52 186"/>
+      <g transform="translate(-54 186) rotate(72)"><use href="#sneaker"/></g>
+      <path class="sk2" d="M-8 16 H8 L10 60 H-10Z"/>
+      <path class="shirt" d="M-27 56 C-12 47 20 47 32 54 C37 76 31 96 27 114 C 25 126 24 136 24 146 L-21 148 C-21 136 -23 124 -26 112 C -32 92 -34 76 -27 56Z"/>
+      <path class="shorts" d="M-25 140 H28 L32 170 Q17 176 6 170 L2 160 L-2 172 Q-18 178 -29 170Z"/>
+      <path class="limb l-sk" stroke-width="19" d="M10 162 L26 210 L16 252"/>
+      <path class="limb l-shorts" stroke-width="30" d="M8 152 L14 168"/>
+      <g transform="translate(18 254)"><use href="#sneaker"/></g>
+      <path class="limb l-sk" stroke-width="15" d="M2 66 L30 98 L56 82"/>
+      <path class="limb l-shirt" stroke-width="22" d="M2 66 L13 79"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- 1 フラットなイラスト -->
+<div class="art c-dawn" data-out="accompanying-support-hc-a1">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <use href="#scene"/>
+    <g transform="translate(572 404) scale(1.05)" style="--shirt:#4a6fd6;--shorts:#1f2a5c;--hair:#3a2a22;--shoe:#fff">
+      <g transform="rotate(6 0 150)"><use href="#body1"/><use href="#head1"/></g>
+    </g>
+    <g transform="translate(778 404) scale(1.05)" style="--shirt:#fff;--shorts:#3d4a7a;--hair:#2d2d2d;--shoe:#ffd84d">
+      <g transform="rotate(6 0 150)"><use href="#body1"/><use href="#head1"/></g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">伴走支援とは？</p>
+    <p class="t2 has-dots"><span>納品のあとも、</span><span class="hl dots"><i>隣</i><i>で</i><i>走</i><i>る</i></span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+
+<!-- 2 なめらかな一色 -->
+<div class="art c-dawn" data-out="accompanying-support-hc-a2">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <use href="#scene"/>
+    <g transform="translate(572 404) scale(1.05)" style="--shirt:#4a6fd6;--shirt2:#3a5bbf;--hair:#3a2a22">
+      <g transform="rotate(6 0 150)"><use href="#runner2"/></g>
+    </g>
+    <g transform="translate(778 404) scale(1.05)" style="--shirt:#fff;--shirt2:#d9dcea;--hair:#2d2d2d">
+      <g transform="rotate(6 0 150)"><use href="#runner2"/></g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">伴走支援とは？</p>
+    <p class="t2 has-dots"><span>納品のあとも、</span><span class="hl dots"><i>隣</i><i>で</i><i>走</i><i>る</i></span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+
+<!-- 3 1 と同じ体。伴走者が経営者のほうを見る -->
+<div class="art c-dawn" data-out="accompanying-support-hc-a3">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <use href="#scene"/>
+    <g transform="translate(572 404) scale(1.05)" style="--shirt:#4a6fd6;--shorts:#1f2a5c;--hair:#3a2a22;--shoe:#fff">
+      <g transform="rotate(6 0 150)"><use href="#body1"/><use href="#head1"/></g>
+    </g>
+    <g transform="translate(778 404) scale(1.05)" style="--shirt:#fff;--shorts:#3d4a7a;--hair:#2d2d2d;--shoe:#ffd84d">
+      <g transform="rotate(6 0 150)"><use href="#body1"/><g transform="translate(2 0) scale(-1 1)"><use href="#head1"/></g></g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">伴走支援とは？</p>
+    <p class="t2 has-dots"><span>納品のあとも、</span><span class="hl dots"><i>隣</i><i>で</i><i>走</i><i>る</i></span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+
+<!-- 4（12/11 2回目）：3 をもとに、2人の走りの瞬間・体つき・髪・表情を分けた。靴はスニーカーの形 -->
+<div class="art c-dawn" data-out="accompanying-support-hc-a4">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <use href="#scene"/>
+    <g transform="translate(566 420) scale(1.02)" style="--shirt:#4a6fd6;--shorts:#1f2a5c;--hair:#3a2a22;--shoe:#eef1f8;--sole:#9aa6c8">
+      <g transform="rotate(7 0 150)"><use href="#body-owner"/><use href="#head-owner"/></g>
+    </g>
+    <g transform="translate(786 392) scale(1.1)" style="--shirt:#fff;--shorts:#3d4a7a;--hair:#2d2d2d;--shoe:#ff8a3d;--sole:#fff;--cap:#ffd84d;--cap2:#f2b81f">
+      <g transform="rotate(3 0 150)"><use href="#body-pacer"/><g transform="scale(-1 1)"><use href="#head-pacer"/></g></g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">伴走支援とは？</p>
+    <p class="t2 has-dots"><span>納品のあとも、</span><span class="hl dots"><i>隣</i><i>で</i><i>走</i><i>る</i></span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+</body>
+</html>

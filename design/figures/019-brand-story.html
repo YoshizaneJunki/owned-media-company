@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>#19 ブランドストーリーの作り方 記事内の図（11/24）</title>
+<!--
+  記事 #19「ブランドストーリーの作り方｜創業の物語を選ばれる理由にする」の本文に入れる図の元データ。サイトには載せない。
+  色：サイトの黒・灰色＋サムネイル A の緑（#2fae7a・#145c3f）と薄い黄（#fff27a）を少しだけ。
+  キャラクター：2 の図に 1 鍵と？
+  書き出し：node design/thumbs/render.mjs design/figures/019-brand-story.html design/images/figures --scale=1.36 --with-1x --lossless
+  12/11 結論の帯の言葉に●を足した（12/4 MTG「大事な言葉の上に●」。release/20261211-drafts-mtg/add_fig_dots.py）
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root { --ac: #2fae7a; --ac-dk: #145c3f; --ac-lt: #e6f6ee; --hl: #fff27a; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #888; font-family: "Noto Sans JP", sans-serif; color: #1d1d1f; }
+p, h3, li { word-break: auto-phrase; text-wrap: pretty; }
+.nw { white-space: nowrap; }
+.art { position: relative; width: 1000px; background: #f6f6f4; margin-bottom: 40px; padding: 48px; }
+.num { font-family: "Inter", sans-serif; font-weight: 800; }
+.root { margin-top: 26px; padding: 22px 28px; border-radius: 16px; background: #1d1d1f; color: #fff; text-align: center; font-weight: 900; font-size: 28px; line-height: 1.5; }
+.root mark { background: none; color: var(--hl); }
+.chara { width: 100%; height: auto; display: block; }
+
+.arc { display: grid; grid-template-columns: 1fr 40px 1fr 40px 1fr; align-items: stretch; }
+.ac { background: #fff; border: 2px solid #e4e4e4; border-radius: 18px; padding: 22px 20px; }
+.ac .when { display: inline-block; padding: 4px 16px; border-radius: 999px; background: #1d1d1f; color: #fff; font-weight: 900; font-size: 24px; }
+.ac h3 { margin-top: 14px; font-weight: 900; font-size: 28px; line-height: 1.35; }
+.ac p { margin-top: 10px; font-weight: 700; font-size: 23px; line-height: 1.5; color: #4a4a4a; }
+.ac.now { background: var(--ac); border-color: var(--ac); color: #fff; }
+.ac.now .when { background: var(--hl); color: var(--ac-dk); }
+.ac.now p { color: #fff; }
+.arrow { position: relative; }
+.arrow::after { content: ""; position: absolute; left: 50%; top: 50%; margin: -16px 0 0 -9px; border-left: 20px solid #1d1d1f; border-top: 16px solid transparent; border-bottom: 16px solid transparent; }
+
+.steps { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: center; }
+.slist { display: grid; gap: 12px; }
+.st { display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: center; background: #fff; border: 2px solid #e4e4e4; border-radius: 16px; padding: 14px 20px; }
+.st .n { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: var(--ac); color: #fff; font-size: 26px; }
+.st h3 { font-weight: 900; font-size: 27px; line-height: 1.35; }
+.st p { margin-top: 2px; font-weight: 700; font-size: 22px; line-height: 1.5; color: #4a4a4a; }
+
+.pv { display: grid; gap: 10px; }
+.pr { display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: center; background: #fff; border: 2px solid #e4e4e4; border-radius: 14px; padding: 14px 20px; }
+.pr .n { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: #1d1d1f; color: #fff; font-size: 26px; }
+.pr p { font-weight: 700; font-size: 25px; line-height: 1.45; }
+.pr p b { font-weight: 900; }
+.pr.end { background: var(--ac-dk); border-color: var(--ac-dk); color: #fff; }
+.pr.end .n { background: var(--hl); color: var(--ac-dk); }
+.pr.end p b { color: var(--hl); font-size: 30px; }
+/* 12/4 MTG：大事な言葉の上に●（サムネイルと同じく1文字ずつ。図は本文の幅 680px に縮むので、サムネイルより少し大きく .24em。
+   帯は行の高さに余白があり、文字の上端が下がるので、上へ -.2em） */
+.dots i { position: relative; font-style: normal; }
+.dots i::before { content: ''; position: absolute; left: 50%; top: -.2em; width: .24em; height: .24em; transform: translateX(-50%); border-radius: 50%; background: currentColor; }
+</style>
+</head>
+<body>
+
+<div class="art" data-out="story-arc">
+  <div class="arc">
+    <div class="ac"><span class="when">過去</span><h3>なぜ始めたのか</h3><p>創業のきっかけ、心が動いた場面</p></div>
+    <span class="arrow" aria-hidden="true"></span>
+    <div class="ac now"><span class="when">今</span><h3>何を大切にしているのか</h3><p>変えずに守ってきたこと、乗り越えたこと</p></div>
+    <span class="arrow" aria-hidden="true"></span>
+    <div class="ac"><span class="when">未来</span><h3>どこへ向かうのか</h3><p>これから届けたいこと、目指す姿</p></div>
+  </div>
+  <p class="root">出来事ではなく、<mark>その裏にある<span class="dots"><i>想</i><i>い</i></span></mark>をつなぐ</p>
+</div>
+
+<div class="art" data-out="story-steps">
+  <div class="steps">
+    <img class="chara" src="../images/characters/aman-1-key-question.png" alt="">
+    <div class="slist">
+      <div class="st"><span class="n num">1</span><div><h3>年表で、歩みを書き出す</h3><p>うれしかった時期、うまくいったこと、つらかった時期</p></div></div>
+      <div class="st"><span class="n num">2</span><div><h3>心が動いた場面を掘る</h3><p>そのとき何を見て、何を感じたか</p></div></div>
+      <div class="st"><span class="n num">3</span><div><h3>外の目で聞いてもらう</h3><p>話す相手がいると、言葉が出てくる</p></div></div>
+      <div class="st"><span class="n num">4</span><div><h3>過去・今・未来の一本の筋にまとめる</h3><p>理念やミッションの言葉へ</p></div></div>
+      <div class="st"><span class="n num">5</span><div><h3>置く場所に合わせて長さを変える</h3><p>代表挨拶、会社案内、採用のページ</p></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="art" data-out="story-pv">
+  <div class="pv">
+    <div class="pr"><span class="n num">1</span><p>依頼は<b>「コーポレートサイトをつくりたい」</b></p></div>
+    <div class="pr"><span class="n num">2</span><p>ロサンゼルスまで取材に行き、一緒に街を歩く</p></div>
+    <div class="pr"><span class="n num">3</span><p>心が動いた場面：洗車場で<b>「人は違っていて当たり前」</b></p></div>
+    <div class="pr"><span class="n num">4</span><p>強みの言葉：ただの通訳ではなく、最適なコミュニケーションをカスタマイズできること</p></div>
+    <div class="pr end"><span class="n num">5</span><p>理念 <b>We are all unique.</b><br>ミッション「違いを繋ぎ、可能性を切り開く」</p></div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>サムネイルの作り直し 3案（#36 採用ブランディング。12/4 MTG のフィードバック）</title>
+<!--
+  #36 採用ブランディングとは？理念から採用サイトまで一続きで作る（公開中。今の画像は 11/20 の A 案＝036-recruit-branding.html）
+  12/9 A 案に決定（吉實さん）。同じ日に本番の #36 のアイキャッチを A に差し替えた（release/20261209-thumb-mtg/apply.py）
+  12/9 吉實さん「Aが良さそうです。理念の上にある点ですが、もう少しテキストに近づけて」→ ●を文字に近づけた（top -.1em → .06em。文字との空きは約10px）
+  12/9 作成。12/4（金）の阿萬さんとの MTG のフィードバックを試す版。本番には入れていない
+    ハイコントラスト／目を引くもの（スポットライト・行列・バーゲンセール）／人の形のアイコンに顔／大事な言葉の上に●（傍点）／インパクト・感動・余韻
+  案ごとに、MTG で出た「目を引くもの」を1つずつ使う
+    A スポットライト × 今の言葉のまま（会社の理念から始める）。暗い舞台で、小さな会社の「理念」だけに光が当たる。大きな会社は暗がり
+    B 行列 × 合う人（記事の定義「合う人に選ばれる状態をつくること」）。ピンクのまま濃くした地。同じ色の服の人が並ぶ＝合う人
+    C バーゲンセールの札 × 5つの手順。黒地に赤い札の「5つ」。手順は値札の形
+  公開中の今の版（ピンク）と別のファイルにしたのは、今の版の元データを書き出し直さないため
+  書き出し：node design/thumbs/render.mjs design/thumbs/v2/036-recruit-branding-mtg.html design/images/thumbs/variants --scale=1.0625
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+/* 大事な言葉の上に●（傍点）。12/4 MTG */
+/* ブラウザーの傍点（text-emphasis）は文字の半分の大きさで固定され、大きすぎて目のように見えたので、1文字ずつ ● を描く */
+.dots i { position: relative; font-style: normal; }
+.dots i::before { content: ''; position: absolute; left: 50%; top: .06em; width: .16em; height: .16em; transform: translateX(-50%); border-radius: 50%; background: currentColor; }
+.t2.has-dots { margin-top: 34px; }
+
+/* A スポットライト */
+.c-spot { background: linear-gradient(170deg, #1d2236 0%, #0a0c15 100%); color: #fff; }
+.c-spot .t2 { font-size: 76px; gap: 6px; }
+.c-spot .hl { font-size: 104px; color: #ffd84d; line-height: 1.1; }
+
+/* B 行列（ピンクのまま、濃く） */
+.c-hotpink { background: #ec2d6b; color: #fff; }
+.c-hotpink .t2 { font-size: 76px; gap: 10px; }
+.c-hotpink .box { background: #1d2240; color: #ffe14d; font-size: 100px; padding: 18px 24px 8px; }
+.c-hotpink .t2.has-dots { margin-top: 20px; }
+
+/* C バーゲンセールの札 */
+.c-sale { background: #161616; color: #fff; }
+.c-sale .t2 { font-size: 68px; gap: 6px; }
+.c-sale .hl { color: #ffe14d; }
+.burst { display: inline-flex; align-items: center; justify-content: center; width: 184px; height: 184px; margin: -46px 0; background: #ff3b30; color: #ffe14d; font-size: 92px; letter-spacing: 0;
+  clip-path: polygon(50.0% 0.0%, 57.1% 9.6%, 67.1% 3.0%, 70.5% 14.5%, 82.1% 11.7%, 81.4% 23.6%, 93.3% 25.0%, 88.5% 36.0%, 99.2% 41.3%, 91.0% 50.0%, 99.2% 58.7%, 88.5% 64.0%, 93.3% 75.0%, 81.4% 76.4%, 82.1% 88.3%, 70.5% 85.5%, 67.1% 97.0%, 57.1% 90.4%, 50.0% 100.0%, 42.9% 90.4%, 32.9% 97.0%, 29.5% 85.5%, 17.9% 88.3%, 18.6% 76.4%, 6.7% 75.0%, 11.5% 64.0%, 0.8% 58.7%, 9.0% 50.0%, 0.8% 41.3%, 11.5% 36.0%, 6.7% 25.0%, 18.6% 23.6%, 17.9% 11.7%, 29.5% 14.5%, 32.9% 3.0%, 42.9% 9.6%);
+  transform: rotate(-8deg); }
+</style>
+</head>
+<body>
+<!-- 顔（目・口）。人の形のアイコンに使い回す。頭の中心が (0,0)、半径 40 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="face">
+      <circle cx="-14" cy="4" r="4.8" fill="#2d2d2d"/>
+      <circle cx="14" cy="4" r="4.8" fill="#2d2d2d"/>
+      <path d="M-11 18 Q0 27 11 18" fill="none" stroke="#2d2d2d" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="-24" cy="16" r="6" fill="#f2a493" opacity=".45"/>
+      <circle cx="24" cy="16" r="6" fill="#f2a493" opacity=".45"/>
+    </g>
+    <path id="hair-short" d="M-40 -2 Q-38 -48 0 -48 Q38 -48 40 -2 Q20 -26 -40 -2Z"/>
+    <path id="hair-side" d="M-42 10 Q-44 -48 0 -48 Q44 -48 42 10 L34 10 Q32 -18 0 -22 Q-32 -18 -34 10Z"/>
+    <path id="hair-long" d="M-44 40 Q-48 -48 0 -48 Q48 -48 44 40 L32 40 Q34 -16 0 -22 Q-34 -16 -32 40Z"/>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff6cf" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#fff6cf" stop-opacity=".12"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="softer"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+</svg>
+
+<!-- A スポットライト：会社の理念から始める（今の言葉のまま） -->
+<div class="art c-spot" data-out="recruit-branding-mtg-a">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <!-- 暗がりの大きな会社 -->
+      <g fill="#252b42">
+        <rect x="60" y="320" width="160" height="400"/><rect x="232" y="400" width="120" height="320"/>
+        <rect x="960" y="300" width="150" height="420"/><rect x="1122" y="390" width="120" height="330"/>
+      </g>
+      <g fill="#323a58">
+        <rect x="86" y="350" width="34" height="26"/><rect x="160" y="350" width="34" height="26"/><rect x="86" y="410" width="34" height="26"/><rect x="160" y="410" width="34" height="26"/><rect x="86" y="470" width="34" height="26"/><rect x="160" y="470" width="34" height="26"/>
+        <rect x="256" y="430" width="30" height="24"/><rect x="300" y="430" width="30" height="24"/><rect x="256" y="486" width="30" height="24"/><rect x="300" y="486" width="30" height="24"/>
+        <rect x="986" y="330" width="34" height="26"/><rect x="1052" y="330" width="34" height="26"/><rect x="986" y="390" width="34" height="26"/><rect x="1052" y="390" width="34" height="26"/><rect x="986" y="450" width="34" height="26"/><rect x="1052" y="450" width="34" height="26"/>
+        <rect x="1146" y="420" width="30" height="24"/><rect x="1192" y="420" width="30" height="24"/>
+      </g>
+      <!-- 光 -->
+      <polygon points="40,-60 190,-60 930,720 330,720" fill="url(#beam)" filter="url(#soft)"/>
+      <ellipse cx="620" cy="700" rx="330" ry="46" fill="#ffe9a0" opacity=".45" filter="url(#softer)"/>
+      <!-- 光の中の小さな会社 -->
+      <rect x="470" y="450" width="230" height="270" rx="6" fill="#fff"/>
+      <rect x="452" y="430" width="266" height="32" rx="6" fill="#e63946"/>
+      <rect x="505" y="482" width="160" height="78" rx="10" fill="#e63946"/>
+      <text x="585" y="536" font-size="42" fill="#fff">理念</text>
+      <g fill="#ffd2cb"><rect x="500" y="590" width="46" height="40" rx="4"/><rect x="624" y="590" width="46" height="40" rx="4"/></g>
+      <rect x="560" y="640" width="50" height="80" rx="4" fill="#2b3a67"/>
+      <!-- 光る印 -->
+      <g fill="#ffd84d">
+        <path d="M430 400 l8 22 22 8 -22 8 -8 22 -8 -22 -22 -8 22 -8z"/>
+        <path d="M748 372 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z"/>
+      </g>
+      <!-- 会社を見つけた人 -->
+      <g transform="translate(800 520)">
+        <rect x="-44" y="44" width="88" height="130" rx="40" fill="#ff7a6b"/>
+        <circle r="40" fill="#f3d2bb"/>
+        <use href="#hair-short" fill="#3b2a20"/>
+        <use href="#face"/>
+      </g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">採用ブランディングは</p>
+    <p class="t2 has-dots"><span>会社の</span><span class="hl dots"><i>理</i><i>念</i></span><span>から始める</span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+
+<!-- B 行列：合う人に選ばれること（記事の定義から） -->
+<div class="art c-hotpink" data-out="recruit-branding-mtg-b">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <!-- 会社（左） -->
+      <rect x="70" y="360" width="260" height="360" rx="6" fill="#fff"/>
+      <rect x="52" y="340" width="296" height="32" rx="6" fill="#1d2240"/>
+      <rect x="110" y="396" width="180" height="80" rx="10" fill="#1d2240"/>
+      <text x="200" y="452" font-size="42" fill="#ffe14d">理念</text>
+      <g fill="#ffc4d6"><rect x="104" y="510" width="50" height="42" rx="4"/><rect x="104" y="580" width="50" height="42" rx="4"/><rect x="180" y="510" width="50" height="42" rx="4"/><rect x="180" y="580" width="50" height="42" rx="4"/></g>
+      <rect x="252" y="560" width="62" height="160" rx="4" fill="#1d2240"/>
+      <circle cx="302" cy="642" r="5" fill="#ffe14d"/>
+      <!-- 並ぶ人（同じ色の服＝合う人） -->
+      <g fill="#c41f55" opacity=".5"><ellipse cx="430" cy="690" rx="56" ry="10"/><ellipse cx="560" cy="690" rx="56" ry="10"/><ellipse cx="690" cy="690" rx="56" ry="10"/><ellipse cx="820" cy="690" rx="56" ry="10"/></g>
+      <g transform="translate(430 504)">
+        <rect x="-44" y="44" width="88" height="140" rx="40" fill="#1d2240"/><circle cy="96" r="10" fill="#ffe14d"/>
+        <circle r="40" fill="#f3d2bb"/><use href="#hair-short" fill="#2d2d2d"/><use href="#face"/>
+      </g>
+      <g transform="translate(560 514)">
+        <rect x="-44" y="44" width="88" height="130" rx="40" fill="#1d2240"/><circle cy="92" r="10" fill="#ffe14d"/>
+        <use href="#hair-long" fill="#5a3b2a"/><circle r="40" fill="#f3d2bb"/><use href="#hair-side" fill="#5a3b2a"/><use href="#face"/>
+      </g>
+      <g transform="translate(690 498)">
+        <rect x="-44" y="44" width="88" height="146" rx="40" fill="#1d2240"/><circle cy="98" r="10" fill="#ffe14d"/>
+        <circle r="40" fill="#f3d2bb"/><use href="#hair-side" fill="#2d2d2d"/><use href="#face"/>
+      </g>
+      <g transform="translate(820 510)">
+        <rect x="-44" y="44" width="88" height="134" rx="40" fill="#1d2240"/><circle cy="94" r="10" fill="#ffe14d"/>
+        <circle r="40" fill="#f3d2bb"/><use href="#hair-short" fill="#7a5230"/><use href="#face"/>
+      </g>
+      <!-- 会社へ向かう矢印 -->
+      <path d="M380 440 L340 440" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <path d="M352 426 L336 440 L352 454" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">採用ブランディングとは</p>
+    <p class="t2 has-dots"><span class="box dots"><i>合</i><i>う</i><i>人</i></span><span>に選ばれること</span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+
+<!-- C バーゲンセールの札：合う人に選ばれる5つの手順 -->
+<div class="art c-sale" data-out="recruit-branding-mtg-c">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <!-- 値札の形の手順 -->
+      <path d="M40 330 L1060 330" stroke="#555" stroke-width="4"/>
+      <g id="tags">
+        <g transform="translate(60 0)">
+          <path d="M90 330 L90 370" stroke="#999" stroke-width="3"/>
+          <path d="M0 400 L60 370 L120 370 L180 400 L180 590 L0 590Z" fill="#fff"/><circle cx="90" cy="392" r="8" fill="#161616"/>
+          <circle cx="90" cy="446" r="26" fill="#ffe14d"/><text x="90" y="457" font-size="30" fill="#161616">1</text>
+          <text x="90" y="516" font-size="23" fill="#161616">大切なことを</text><text x="90" y="550" font-size="23" fill="#161616">確かめる</text>
+        </g>
+        <g transform="translate(260 0)">
+          <path d="M90 330 L90 370" stroke="#999" stroke-width="3"/>
+          <path d="M0 400 L60 370 L120 370 L180 400 L180 590 L0 590Z" fill="#fff"/><circle cx="90" cy="392" r="8" fill="#161616"/>
+          <circle cx="90" cy="446" r="26" fill="#ffe14d"/><text x="90" y="457" font-size="30" fill="#161616">2</text>
+          <text x="90" y="516" font-size="23" fill="#161616">社員に</text><text x="90" y="550" font-size="23" fill="#161616">理由を聞く</text>
+        </g>
+        <g transform="translate(460 0)">
+          <path d="M90 330 L90 370" stroke="#999" stroke-width="3"/>
+          <path d="M0 400 L60 370 L120 370 L180 400 L180 590 L0 590Z" fill="#fff"/><circle cx="90" cy="392" r="8" fill="#161616"/>
+          <circle cx="90" cy="446" r="26" fill="#ffe14d"/><text x="90" y="457" font-size="30" fill="#161616">3</text>
+          <text x="90" y="516" font-size="23" fill="#161616">採用の言葉を</text><text x="90" y="550" font-size="23" fill="#161616">一文にする</text>
+        </g>
+        <g transform="translate(660 0)">
+          <path d="M90 330 L90 370" stroke="#999" stroke-width="3"/>
+          <path d="M0 400 L60 370 L120 370 L180 400 L180 590 L0 590Z" fill="#fff"/><circle cx="90" cy="392" r="8" fill="#161616"/>
+          <circle cx="90" cy="446" r="26" fill="#ffe14d"/><text x="90" y="457" font-size="30" fill="#161616">4</text>
+          <text x="90" y="516" font-size="23" fill="#161616">今ある接点</text><text x="90" y="550" font-size="23" fill="#161616">から直す</text>
+        </g>
+        <g transform="translate(860 0)">
+          <path d="M90 330 L90 370" stroke="#999" stroke-width="3"/>
+          <path d="M0 400 L60 370 L120 370 L180 400 L180 590 L0 590Z" fill="#ff3b30"/><circle cx="90" cy="392" r="8" fill="#161616"/>
+          <circle cx="90" cy="446" r="26" fill="#ffe14d"/><text x="90" y="457" font-size="30" fill="#161616">5</text>
+          <text x="90" y="516" font-size="23" fill="#fff">応募と面接で</text><text x="90" y="550" font-size="23" fill="#fff">確かめる</text>
+        </g>
+      </g>
+      <!-- 選んでくれた人（喜ぶ） -->
+      <g transform="translate(1160 446)">
+        <path d="M30 70 Q66 30 70 -10" fill="none" stroke="#ffe14d" stroke-width="20" stroke-linecap="round"/>
+        <rect x="-44" y="44" width="88" height="130" rx="40" fill="#ffe14d"/>
+        <circle r="40" fill="#f3d2bb"/><use href="#hair-short" fill="#2d2d2d"/><use href="#face"/>
+      </g>
+      <g fill="#ffe14d">
+        <path d="M1086 380 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z"/>
+        <path d="M1250 410 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5z"/>
+      </g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">採用ブランディング</p>
+    <p class="t2 has-dots"><span><span class="hl dots"><i>合</i><i>う</i><i>人</i></span>に選ばれる</span><span class="burst">5つ</span><span>の手順</span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+</body>
+</html>

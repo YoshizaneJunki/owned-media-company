@@ -1,0 +1,78 @@
+/*
+ * 本文の飾り（ブロックの「スタイル」）。公開ページと、管理画面の編集画面の両方で読み込む。
+ * 試作 design/ の .answer / .box-learn / .check / .steps / .summary / .faq-item / .h3-num と同じ見た目。
+ *
+ * 書く人は、ブロックを選んで右側の「スタイル」から選ぶだけ。HTMLは書かない。
+ *   段落     … 先に答え／リード文
+ *   見出し   … ステップ（上に STEP 01 と自動で番号が付く）
+ *   リスト   … 手順の番号／まとめ
+ *   グループ … 囲み（この記事で分かること・チェックリスト）／ラベル付きの枠（1つ目の段落がラベル）／よくある質問（1つ目の段落が質問、2つ目が答え）
+ */
+
+/* 編集画面でも同じ色になるように（公開ページでは style.css の :root の値が効く） */
+.editor-styles-wrapper {
+  --bg: #f5f5f5; --line: #e4e4e4; --line-2: #cccccc; --ink: #1c1c1c; --ink-2: #4a4a4a; --ink-3: #6b6b6b;
+  --primary: #4a4a4a; --primary-tint: #efefef; --radius: 14px; --radius-sm: 8px;
+  --font-en: "Inter", "Noto Sans JP", sans-serif;
+  counter-reset: asm-step;
+}
+.prose { counter-reset: asm-step; }
+
+/* 段落：リード文 */
+p.is-style-lead { color: var(--ink-2); }
+
+/* 段落：先に答え（見出しのすぐ下で、問いへの答えを言い切る） */
+p.is-style-answer { margin-bottom: 1.6em; padding: 18px 22px; background: var(--primary-tint); border-left: 3px solid var(--primary); border-radius: 0 8px 8px 0; font-size: 16.5px; font-weight: 700; line-height: 1.85; }
+
+/* 見出し（h3）：ステップ。上に「STEP 01」と自動で番号が付く（目次には入らない） */
+h3.is-style-step { counter-increment: asm-step; }
+h3.is-style-step::before { content: "STEP " counter(asm-step, decimal-leading-zero); display: block; margin-bottom: 2px; font-family: var(--font-en); font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--primary); }
+
+/* リスト：手順の番号 */
+ol.is-style-steps { margin: 0 0 1.6em; padding: 0; list-style: none; counter-reset: asm-steps; }
+ol.is-style-steps > li { position: relative; margin: 0; padding: 10px 0 10px 44px; border-bottom: 1px solid var(--line); line-height: 1.8; list-style: none; counter-increment: asm-steps; }
+ol.is-style-steps > li::before { content: counter(asm-steps); position: absolute; left: 0; top: 11px; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--font-en); font-size: 13px; font-weight: 700; }
+
+/* リスト：まとめ */
+ol.is-style-summary { margin: 0 0 1.6em; padding: 22px 28px; background: var(--bg); border-radius: var(--radius); list-style: none; counter-reset: asm-sum; }
+ol.is-style-summary > li { position: relative; margin: 0; padding: 8px 0 8px 36px; font-size: 15px; font-weight: 700; line-height: 1.8; list-style: none; counter-increment: asm-sum; }
+ol.is-style-summary > li::before { content: counter(asm-sum); position: absolute; left: 0; top: 11px; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--primary); color: #fff; font-family: var(--font-en); font-size: 12px; }
+
+/* グループ：囲み（この記事で分かること・チェックリスト）。1つ目が段落なら見出しになる。リストにはチェックの印 */
+.wp-block-group.is-style-box { margin: 8px 0 32px; padding: 24px 28px; background: var(--bg); border-radius: var(--radius); }
+.wp-block-group.is-style-box p { margin: 0 0 8px; font-size: 14px; font-weight: 700; letter-spacing: .06em; }
+.wp-block-group.is-style-box ul { margin: 0; padding: 0; list-style: none; }
+.wp-block-group.is-style-box ul > li { position: relative; margin: 4px 0; padding-left: 24px; font-size: 15px; line-height: 1.8; list-style: none; }
+.wp-block-group.is-style-box ul > li:last-child { margin-bottom: 0; } /* 囲みの上下の余白をそろえる（下だけ 4px 広かった。11/22） */
+.wp-block-group.is-style-box ul > li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 10px; height: 6px; background: none; border-radius: 0; border-left: 2px solid var(--primary); border-bottom: 2px solid var(--primary); transform: rotate(-45deg); }
+
+/* グループ：ラベル付きの枠（よくあるつまずき・書き出しの型など）。1つ目の段落がラベル */
+.wp-block-group.is-style-note { margin: 0 0 1.6em; padding: 18px 22px; background: var(--bg); border-radius: var(--radius-sm); }
+.wp-block-group.is-style-note p { margin: 0; font-size: 15px; line-height: 1.85; }
+.wp-block-group.is-style-note p:first-child { margin-bottom: 2px; font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--primary); }
+
+/* グループ：よくある質問（1問ずつ）。1つ目の段落が質問（Q）、2つ目が答え（A） */
+.wp-block-group.is-style-faq { margin: 0; padding: 20px 0; border-top: 1px solid var(--line); }
+.wp-block-group.is-style-faq:not(:has(+ .is-style-faq)) { margin-bottom: 1.6em; border-bottom: 1px solid var(--line); }
+.wp-block-group.is-style-faq p { position: relative; margin: 0; padding-left: 1.9em; }
+.wp-block-group.is-style-faq p::before { position: absolute; left: 0; top: 0; font-family: var(--font-en); font-weight: 700; }
+.wp-block-group.is-style-faq p:first-child { margin-bottom: 8px; font-size: 16px; font-weight: 700; line-height: 1.7; }
+.wp-block-group.is-style-faq p:first-child::before { content: "Q"; color: var(--primary); }
+.wp-block-group.is-style-faq p:nth-child(2) { font-size: 15px; color: var(--ink-2); line-height: 1.9; }
+.wp-block-group.is-style-faq p:nth-child(2)::before { content: "A"; color: var(--ink-3); }
+
+@media (max-width: 860px) {
+  .wp-block-group.is-style-box, ol.is-style-summary { padding: 20px 18px; }
+  .wp-block-group.is-style-note { padding: 16px 18px; }
+}
+
+/* 表：1列目は行の見出しとして太字に（試作の th scope="row" と同じ見た目） */
+.wp-block-table tbody td:first-child { font-weight: 700; }
+
+/* 引用（お客様の言葉など） */
+.wp-block-quote { margin: 0 0 1.6em; padding: 6px 0 6px 20px; border-left: 3px solid var(--ink); font-weight: 700; line-height: 1.85; }
+.wp-block-quote p { margin: 0; }
+
+/* 編集画面だけ：書体を公開ページと同じゴシック体に、枠の幅を本文の幅にそろえる */
+.editor-styles-wrapper { font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; }
+.editor-styles-wrapper .wp-block-group[class*="is-style-"] { max-width: 840px; margin-left: auto; margin-right: auto; }

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>サムネイル 3案（#42 ホームページリニューアルの進め方）</title>
+<!--
+  #42 ホームページリニューアルの進め方｜作る前に決めること、作った後にやること（articles/sme/042-homepage-renewal.md）
+  11月24日 A案を仮に入れた（本人は就寝中。AI のおすすめ A。朝に本人が選び直す）
+  要するに：リニューアルは、作る前の決めごとと、作った後の手入れで決まる
+  A 考え方：作る前と作った後で決まる（左：決めごとのメモ → 真ん中：サイト → 右：育つ芽とグラフ）
+  B 対比：作って終わりから育てるへ（左：公開日の旗が立ったまま／右：芽が伸びて事例が増える）
+  C 手順・数字：決める4つと育てる4つ（左に4枚・右に4枚のカード、真ん中にサイト）
+  色：#1 黄、#28 緑、#36 コーラル、#14 青緑なので、A は navy、B は split、C は yellow
+  書き出し：node design/thumbs/render.mjs design/thumbs/v2/042-homepage-renewal.html design/images/thumbs/variants --scale=1.0625
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.c-navy .t2 { font-size: 72px; gap: 10px; }
+.c-navy .box { font-size: 92px; padding: 2px 20px 8px; }
+.c-split .t2 { font-size: 72px; gap: 10px; }
+.c-split .box { font-size: 88px; }
+.c-split .box.before { color: #6d7789; }
+.c-split .box.after { color: #e8590c; }
+.c-yellow .t2 { font-size: 72px; gap: 10px; }
+.c-yellow .box { font-size: 92px; padding: 2px 20px 8px; }
+</style>
+</head>
+<body>
+<!-- A 考え方：作る前と作った後で決まる -->
+<div class="art c-navy" data-out="homepage-renewal-a">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <!-- 左：作る前の決めごと（メモ） -->
+      <g transform="translate(150 380) rotate(-4)">
+        <rect x="0" y="0" width="230" height="270" rx="14" fill="#fff"/>
+        <rect x="80" y="-14" width="70" height="28" rx="7" fill="#4cc9ff"/>
+        <g fill="none" stroke="#22327a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M30 62 l12 12 l22 -24"/><path d="M30 122 l12 12 l22 -24"/><path d="M30 182 l12 12 l22 -24"/>
+        </g>
+        <rect x="80" y="60" width="120" height="14" rx="7" fill="#c9d2f0"/>
+        <rect x="80" y="120" width="104" height="14" rx="7" fill="#c9d2f0"/>
+        <rect x="80" y="180" width="116" height="14" rx="7" fill="#c9d2f0"/>
+        <rect x="30" y="226" width="110" height="14" rx="7" fill="#4cc9ff"/>
+      </g>
+      <!-- 矢印 -->
+      <path d="M410 520 h52" stroke="#4cc9ff" stroke-width="12" stroke-linecap="round"/><path d="M462 500 l28 20 l-28 20Z" fill="#4cc9ff"/>
+      <!-- 真ん中：サイト（ブラウザの窓） -->
+      <g transform="translate(510 380)">
+        <rect x="0" y="0" width="300" height="250" rx="16" fill="#fff"/>
+        <rect x="0" y="0" width="300" height="44" rx="16" fill="#c9d2f0"/><rect x="0" y="28" width="300" height="16" fill="#c9d2f0"/>
+        <circle cx="26" cy="22" r="8" fill="#22327a"/><circle cx="50" cy="22" r="8" fill="#22327a"/><circle cx="74" cy="22" r="8" fill="#22327a"/>
+        <rect x="26" y="70" width="248" height="72" rx="10" fill="#22327a"/>
+        <rect x="26" y="160" width="116" height="66" rx="10" fill="#e4e9f8"/><rect x="158" y="160" width="116" height="66" rx="10" fill="#e4e9f8"/>
+      </g>
+      <!-- 矢印 -->
+      <path d="M830 520 h52" stroke="#4cc9ff" stroke-width="12" stroke-linecap="round"/><path d="M882 500 l28 20 l-28 20Z" fill="#4cc9ff"/>
+      <!-- 右：作った後に育つ（芽と、上がるグラフ） -->
+      <g transform="translate(920 380)">
+        <rect x="0" y="150" width="20" height="90" rx="6" fill="#4cc9ff" opacity=".55"/>
+        <rect x="34" y="110" width="20" height="130" rx="6" fill="#4cc9ff" opacity=".75"/>
+        <rect x="68" y="64" width="20" height="176" rx="6" fill="#4cc9ff"/>
+        <path d="M150 240 v-120" stroke="#7fe0a6" stroke-width="10" stroke-linecap="round"/>
+        <path d="M150 170 q-60 -10 -64 -66 q56 4 64 66Z" fill="#7fe0a6"/>
+        <path d="M150 140 q50 -14 58 -70 q-52 8 -58 70Z" fill="#7fe0a6"/>
+        <rect x="102" y="196" width="96" height="20" rx="6" fill="#fff"/>
+        <path d="M110 214 h80 l-10 36 h-60Z" fill="#fff"/>
+      </g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">ホームページリニューアルは</p>
+    <p class="t2"><span class="box" style="background:#4cc9ff;color:#0e1640">作る前</span><span>と</span><span class="box" style="background:#4cc9ff;color:#0e1640">作った後</span><span>で決まる</span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+
+<!-- B 対比：作って終わりから育てるへ -->
+<div class="art c-split" data-out="homepage-renewal-b">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <!-- 左：作って終わり（公開日の旗が立ったまま、ほこり） -->
+      <g transform="translate(160 400)">
+        <rect x="0" y="0" width="320" height="230" rx="16" fill="#fff"/>
+        <rect x="0" y="0" width="320" height="42" rx="16" fill="#d5d9e0"/><rect x="0" y="26" width="320" height="16" fill="#d5d9e0"/>
+        <rect x="26" y="66" width="268" height="64" rx="10" fill="#c3c8d2"/>
+        <rect x="26" y="148" width="124" height="56" rx="10" fill="#e6e8ec"/><rect x="170" y="148" width="124" height="56" rx="10" fill="#e6e8ec"/>
+      </g>
+      <!-- 右：育てる（芽が伸び、カードが増える） -->
+      <g transform="translate(800 400)">
+        <rect x="0" y="0" width="320" height="230" rx="16" fill="#fff"/>
+        <rect x="0" y="0" width="320" height="42" rx="16" fill="#ffd7b8"/><rect x="0" y="26" width="320" height="16" fill="#ffd7b8"/>
+        <rect x="26" y="66" width="268" height="64" rx="10" fill="#ff8a3d"/>
+        <rect x="26" y="148" width="80" height="56" rx="10" fill="#ffe3cf"/><rect x="120" y="148" width="80" height="56" rx="10" fill="#ffe3cf"/><rect x="214" y="148" width="80" height="56" rx="10" fill="#ffe3cf"/>
+        <path d="M-40 230 v-100" stroke="#2fae7a" stroke-width="10" stroke-linecap="round"/>
+        <path d="M-40 170 q-54 -8 -58 -60 q50 4 58 60Z" fill="#2fae7a"/>
+        <path d="M-40 140 q46 -12 52 -62 q-46 6 -52 62Z" fill="#2fae7a"/>
+        <circle cx="330" cy="-10" r="30" fill="#fff"/><path d="M330 -24 v28 M316 -10 h28" stroke="#ff8a3d" stroke-width="8" stroke-linecap="round"/>
+      </g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">ホームページリニューアル</p>
+    <p class="t2"><span class="box before">作って終わり</span><span>から</span><span class="box after">育てる</span><span>へ</span></p>
+  </div>
+  <p class="cap" style="left:0;top:300px;width:640px"><span>公開して終わり</span></p>
+  <p class="cap" style="left:640px;top:300px;width:640px"><span>公開してから育てる</span></p>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+
+<!-- C 手順・数字：決める4つと育てる4つ -->
+<div class="art c-yellow" data-out="homepage-renewal-c">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <!-- 左：作る前に決める4つ -->
+      <g transform="translate(92 370)">
+        <rect x="0" y="0" width="160" height="110" rx="14" fill="#fff"/><text x="80" y="70" font-size="28" fill="#1d1d1f">目的</text>
+        <rect x="176" y="0" width="160" height="110" rx="14" fill="#fff"/><text x="256" y="70" font-size="28" fill="#1d1d1f">残すもの</text>
+        <rect x="0" y="126" width="160" height="110" rx="14" fill="#fff"/><text x="80" y="196" font-size="28" fill="#1d1d1f">伝えること</text>
+        <rect x="176" y="126" width="160" height="110" rx="14" fill="#fff"/><text x="256" y="196" font-size="28" fill="#1d1d1f">決める人</text>
+      </g>
+      <!-- 真ん中：サイト -->
+      <path d="M450 488 h30" stroke="#1d1d1f" stroke-width="10" stroke-linecap="round"/><path d="M478 472 l22 16 l-22 16Z" fill="#1d1d1f"/>
+      <g transform="translate(520 390)">
+        <rect x="0" y="0" width="240" height="200" rx="14" fill="#1d1d1f"/>
+        <circle cx="22" cy="20" r="7" fill="#ffd23f"/><circle cx="42" cy="20" r="7" fill="#ffd23f"/><circle cx="62" cy="20" r="7" fill="#ffd23f"/>
+        <rect x="20" y="44" width="200" height="60" rx="8" fill="#e63946"/>
+        <rect x="20" y="118" width="94" height="62" rx="8" fill="#4a4a4f"/><rect x="126" y="118" width="94" height="62" rx="8" fill="#4a4a4f"/>
+      </g>
+      <path d="M780 488 h34" stroke="#1d1d1f" stroke-width="10" stroke-linecap="round"/><path d="M812 472 l22 16 l-22 16Z" fill="#1d1d1f"/>
+      <!-- 右：作った後に育てる4つ -->
+      <g transform="translate(852 370)">
+        <rect x="0" y="0" width="160" height="110" rx="14" fill="#e63946"/><text x="80" y="70" font-size="28" fill="#fff">確認</text>
+        <rect x="176" y="0" width="160" height="110" rx="14" fill="#e63946"/><text x="256" y="70" font-size="28" fill="#fff">事例</text>
+        <rect x="0" y="126" width="160" height="110" rx="14" fill="#e63946"/><text x="80" y="196" font-size="28" fill="#fff">数字</text>
+        <rect x="176" y="126" width="160" height="110" rx="14" fill="#e63946"/><text x="256" y="196" font-size="28" fill="#fff">見直す日</text>
+      </g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">ホームページリニューアルの進め方</p>
+    <p class="t2"><span class="box">決める4つ</span><span>と</span><span class="box">育てる4つ</span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+</body>
+</html>

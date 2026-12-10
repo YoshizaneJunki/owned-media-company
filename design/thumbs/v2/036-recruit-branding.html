@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>サムネイル 3案（#36 採用ブランディングとは）</title>
+<!--
+  #36 採用ブランディングとは？理念から採用サイトまで一続きで作る（articles/sme/036-recruit-branding.md）
+  12/9 本番のアイキャッチは 036-recruit-branding-mtg.html の A（スポットライト）に差し替えた。この元データの画像は使っていない
+  11月20日 A案に決定（本人「サムネはA」。AI のおすすめも A）
+  要するに：採用の言葉は新しく作らず、会社の理念と同じ根っこから作る
+  A 考え方：会社の理念から始める（会社の理念のカード → 求人原稿・採用サイト・面接 → 応募する人）
+  B 対比：ばらばらから一続きへ（会社のサイトと採用ページで印が違う／同じ印でつながる）
+  C 手順・数字：選ばれる5つのステップ（本文の5ステップを短く）
+  色：#1 黄、#28 緑なので、A は coral、B は split、C は navy
+  書き出し：node design/thumbs/render.mjs design/thumbs/v2/036-recruit-branding.html design/images/thumbs/variants
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.c-coral .t2 { font-size: 72px; gap: 10px; }
+.c-coral .box { font-size: 100px; padding: 2px 22px 8px; }
+.c-split .t2 { font-size: 66px; gap: 10px; }
+.c-split .box { font-size: 92px; }
+.c-split .box.before { color: #6d7789; }
+.c-split .box.after { color: #e8590c; }
+.c-navy .t2 { font-size: 72px; gap: 8px; }
+.c-navy .box { font-size: 100px; padding: 2px 20px 8px; }
+</style>
+</head>
+<body>
+<!-- A 考え方：会社の理念から始める -->
+<div class="art c-coral" data-out="recruit-branding-a">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <!-- 会社 -->
+      <rect x="110" y="380" width="200" height="300" rx="6" fill="#fff"/>
+      <rect x="90" y="360" width="240" height="30" rx="6" fill="#c9473a"/>
+      <g fill="#ffd2cb"><rect x="140" y="520" width="46" height="40" rx="4"/><rect x="234" y="520" width="46" height="40" rx="4"/><rect x="140" y="590" width="46" height="40" rx="4"/><rect x="234" y="590" width="46" height="40" rx="4"/></g>
+      <rect x="135" y="410" width="150" height="74" rx="10" fill="#c9473a"/>
+      <text x="210" y="460" font-size="38" fill="#fff">理念</text>
+      <!-- 同じ言葉の線 -->
+      <path d="M330 447 L930 447" stroke="#fff" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round"/>
+      <g>
+        <rect x="380" y="410" width="150" height="74" rx="37" fill="#fff"/><text x="455" y="458" font-size="28" fill="#d6402f">求人原稿</text>
+        <rect x="570" y="410" width="160" height="74" rx="37" fill="#fff"/><text x="650" y="458" font-size="28" fill="#d6402f">採用サイト</text>
+        <rect x="770" y="410" width="130" height="74" rx="37" fill="#fff"/><text x="835" y="458" font-size="28" fill="#d6402f">面接</text>
+      </g>
+      <!-- 応募する人 -->
+      <g transform="translate(1040 446)">
+        <rect x="-44" y="44" width="88" height="130" rx="40" fill="#2b3a67"/>
+        <circle r="40" fill="#f3d2bb"/>
+        <path d="M-40 -6 Q-36 -48 0 -48 Q36 -48 40 -6 Q16 -28 -40 -6Z" fill="#2d2d2d"/>
+      </g>
+      <g transform="translate(1110 336)"><circle r="34" fill="#fff"/><path d="M-12 0 L-2 12 L16 -12" fill="none" stroke="#d6402f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">採用ブランディングは</p>
+    <p class="t2"><span>会社の</span><span class="box">理念</span><span>から始める</span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+
+<!-- B 対比：ばらばらから一続きへ -->
+<div class="art c-split" data-out="recruit-branding-b">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <!-- 左：会社のサイトと採用ページで印が違う -->
+      <g>
+        <rect x="90" y="400" width="190" height="230" rx="12" fill="#fff"/><rect x="90" y="400" width="190" height="40" rx="12" fill="#5f6878"/><rect x="90" y="425" width="190" height="15" fill="#5f6878"/>
+        <text x="185" y="428" font-size="22" fill="#fff">会社</text>
+        <circle cx="185" cy="520" r="42" fill="#8d97a8"/>
+        <rect x="340" y="400" width="190" height="230" rx="12" fill="#fff"/><rect x="340" y="400" width="190" height="40" rx="12" fill="#5f6878"/><rect x="340" y="425" width="190" height="15" fill="#5f6878"/>
+        <text x="435" y="428" font-size="22" fill="#fff">採用</text>
+        <path d="M435 474 L480 562 L390 562Z" fill="#8d97a8"/>
+        <text x="310" y="540" font-size="60" fill="#fff">≠</text>
+      </g>
+      <!-- 右：同じ印でつながる -->
+      <g>
+        <rect x="750" y="400" width="190" height="230" rx="12" fill="#fff"/><rect x="750" y="400" width="190" height="40" rx="12" fill="#c2410c"/><rect x="750" y="425" width="190" height="15" fill="#c2410c"/>
+        <text x="845" y="428" font-size="22" fill="#fff">会社</text>
+        <circle cx="845" cy="520" r="42" fill="#ff8a3d"/>
+        <rect x="1010" y="400" width="190" height="230" rx="12" fill="#fff"/><rect x="1010" y="400" width="190" height="40" rx="12" fill="#c2410c"/><rect x="1010" y="425" width="190" height="15" fill="#c2410c"/>
+        <text x="1105" y="428" font-size="22" fill="#fff">採用</text>
+        <circle cx="1105" cy="520" r="42" fill="#ff8a3d"/>
+        <path d="M940 520 L1010 520" stroke="#fff" stroke-width="10"/>
+      </g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">採用ブランディングは</p>
+    <p class="t2"><span class="box before">ばらばら</span><span>から</span><span class="box after">一続き</span><span>へ</span></p>
+  </div>
+  <p class="cap" style="left:0;top:300px;width:640px"><span>採用だけ別の言葉</span></p>
+  <p class="cap" style="left:640px;top:300px;width:640px"><span>会社と同じ言葉</span></p>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+
+<!-- C 手順・数字：選ばれる5つのステップ -->
+<div class="art c-navy" data-out="recruit-branding-c">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <g transform="translate(70 0)">
+        <g><rect x="0" y="360" width="200" height="200" rx="16" fill="#fff"/><circle cx="100" cy="410" r="28" fill="#4cc9ff"/><text x="100" y="420" font-size="30" fill="#0e1640">1</text><text x="100" y="480" font-size="26" fill="#0e1640">会社の</text><text x="100" y="514" font-size="26" fill="#0e1640">言葉を確かめる</text></g>
+        <g><rect x="230" y="360" width="200" height="200" rx="16" fill="#fff"/><circle cx="330" cy="410" r="28" fill="#4cc9ff"/><text x="330" y="420" font-size="30" fill="#0e1640">2</text><text x="330" y="480" font-size="26" fill="#0e1640">社員に</text><text x="330" y="514" font-size="26" fill="#0e1640">聞く</text></g>
+        <g><rect x="460" y="360" width="200" height="200" rx="16" fill="#fff"/><circle cx="560" cy="410" r="28" fill="#4cc9ff"/><text x="560" y="420" font-size="30" fill="#0e1640">3</text><text x="560" y="480" font-size="26" fill="#0e1640">一文に</text><text x="560" y="514" font-size="26" fill="#0e1640">する</text></g>
+        <g><rect x="690" y="360" width="200" height="200" rx="16" fill="#fff"/><circle cx="790" cy="410" r="28" fill="#4cc9ff"/><text x="790" y="420" font-size="30" fill="#0e1640">4</text><text x="790" y="480" font-size="26" fill="#0e1640">今ある所</text><text x="790" y="514" font-size="26" fill="#0e1640">から直す</text></g>
+        <g><rect x="920" y="360" width="200" height="200" rx="16" fill="#4cc9ff"/><circle cx="1020" cy="410" r="28" fill="#0e1640"/><text x="1020" y="420" font-size="30" fill="#4cc9ff">5</text><text x="1020" y="480" font-size="26" fill="#0e1640">中身で</text><text x="1020" y="514" font-size="26" fill="#0e1640">確かめる</text></g>
+      </g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">採用ブランディング</p>
+    <p class="t2"><span>合う人に選ばれる</span><span class="box">5つ</span><span>の手順</span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+</body>
+</html>

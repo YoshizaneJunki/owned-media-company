@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>サムネイル 3案（#28 リブランディングとは）</title>
+<!--
+  #28 リブランディングとは？変えていいもの・変えてはいけないもの（articles/sme/028-rebranding.md）
+  11月19日 A案に決定（本人「Aが良いかも」。AIのおすすめは C だった）
+  要するに：リブランディングは、変えるものより先に「残すもの」を決めることから始まる
+  A 考え方：まず残すものを決める（木：幹は残し、葉は変える。「ブランドの幹」はエニィのブログの言葉）
+  B 対比：作り直すより生かす（古いロゴを捨てる／原型を残して同じ曲線でつなぐ。ともいきの事例を形だけで）
+  C 仕分け：残すもの・変えるもの（本文の表の言葉。手順の数が主役の記事ではないので、C は「仕分け」にした）
+  書き出し：node design/thumbs/render.mjs design/thumbs/v2/028-rebranding.html design/images/thumbs/variants
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.c-green .t2 { font-size: 72px; gap: 10px; }
+.c-green .box { font-size: 96px; padding: 2px 20px 8px; }
+.c-split .t2 { font-size: 66px; gap: 10px; }
+.c-split .box { font-size: 92px; }
+.c-split .box.before { color: #6d7789; }
+.c-split .box.after { color: #e8590c; }
+.c-navy .t2 { font-size: 72px; gap: 8px; }
+.c-navy .box { font-size: 96px; padding: 2px 20px 8px; }
+</style>
+</head>
+<body>
+<!-- A 考え方：幹（理念）は残し、葉は変える -->
+<div class="art c-green" data-out="rebranding-a">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <ellipse cx="640" cy="716" rx="360" ry="38" fill="#24995f"/>
+    <!-- 幹と枝 -->
+    <g fill="#6b4a2f">
+      <rect x="604" y="500" width="72" height="220" rx="8"/>
+      <path d="M612 520 Q580 480 540 462 L552 446 Q596 466 628 506Z"/>
+      <path d="M668 520 Q700 476 744 458 L734 442 Q688 462 652 506Z"/>
+    </g>
+    <g font-family="Noto Sans JP" font-weight="900" font-size="32" fill="#fff" text-anchor="middle"><text x="640" y="596">理</text><text x="640" y="634">念</text></g>
+    <!-- 葉：左は今の色、右は新しい色（変えていい） -->
+    <g>
+      <circle cx="530" cy="430" r="72" fill="#1c7a52"/>
+      <circle cx="590" cy="360" r="80" fill="#1c7a52"/>
+      <circle cx="640" cy="440" r="78" fill="#1f8a5c"/>
+      <circle cx="694" cy="356" r="82" fill="#fff27a"/>
+      <circle cx="756" cy="428" r="74" fill="#fff27a"/>
+      <circle cx="700" cy="460" r="58" fill="#ffe14d"/>
+    </g>
+    <g fill="#fff" opacity=".9"><path d="M820 330 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z"/><path d="M846 392 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/></g>
+    <!-- ラベル -->
+    <g font-family="Noto Sans JP" font-weight="900" font-size="32" text-anchor="middle">
+      <line x1="430" y1="610" x2="596" y2="610" stroke="#fff" stroke-width="4" stroke-dasharray="10 8"/>
+      <rect x="230" y="580" width="200" height="60" rx="30" fill="#fff"/>
+      <text x="330" y="622" fill="#145c3f">幹は残す</text>
+      <line x1="834" y1="440" x2="900" y2="440" stroke="#fff" stroke-width="4" stroke-dasharray="10 8"/>
+      <rect x="900" y="410" width="250" height="60" rx="30" fill="#fff"/>
+      <text x="1025" y="452" fill="#145c3f">葉は変えていい</text>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">リブランディングは</p>
+    <p class="t2"><span>まず</span><span class="box">残すもの</span><span>を決める</span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+
+<!-- B 対比：左＝古いロゴを捨てて一から（灰色）、右＝原型を残して同じ曲線でつなぐ（色） -->
+<div class="art c-split" data-out="rebranding-b">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <!-- 左：ごみ箱に入った古いロゴと、白紙 -->
+    <g>
+      <rect x="110" y="430" width="150" height="190" rx="10" fill="#fff"/>
+      <text x="185" y="560" text-anchor="middle" font-family="Noto Sans JP" font-weight="900" font-size="110" fill="#c3c9d4">？</text>
+      <g transform="translate(330 0)">
+        <circle cx="40" cy="486" r="36" fill="#d5dae3" stroke="#5f6878" stroke-width="5" transform="rotate(-14 40 486)"/>
+        <path d="M100 520 L140 450 L180 520Z" fill="#d5dae3" stroke="#5f6878" stroke-width="5" transform="rotate(18 140 490)"/>
+        <rect x="170" y="470" width="62" height="62" rx="6" fill="#d5dae3" stroke="#5f6878" stroke-width="5" transform="rotate(12 201 501)"/>
+        <path d="M-6 520 L250 520 L226 690 L18 690Z" fill="#5f6878"/>
+        <rect x="-20" y="504" width="284" height="26" rx="8" fill="#4a5262"/>
+        <g stroke="#7d8697" stroke-width="6" stroke-linecap="round"><line x1="70" y1="560" x2="78" y2="660"/><line x1="122" y1="560" x2="122" y2="660"/><line x1="174" y1="560" x2="166" y2="660"/></g>
+      </g>
+    </g>
+    <!-- 右：同じ形のロゴを残し、共通の曲線を足してつなぐ -->
+    <g>
+      <path d="M740 452 Q950 360 1160 452" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 18"/>
+      <g transform="translate(790 530)">
+        <circle r="62" fill="#fff"/>
+        <path d="M-40 18 Q0 -34 40 18" fill="none" stroke="#e8590c" stroke-width="12" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(950 530)">
+        <path d="M0 -64 L66 50 L-66 50Z" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+        <path d="M-34 30 Q0 -20 34 30" fill="none" stroke="#e8590c" stroke-width="12" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(1110 530)">
+        <rect x="-58" y="-58" width="116" height="116" rx="12" fill="#fff"/>
+        <path d="M-38 22 Q0 -30 38 22" fill="none" stroke="#e8590c" stroke-width="12" stroke-linecap="round"/>
+      </g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">リブランディングは</p>
+    <p class="t2"><span class="box before">作り直す</span><span>より</span><span class="box after">生かす</span></p>
+  </div>
+  <p class="cap" style="left:0;top:300px;width:640px"><span>ゼロから作り直す</span></p>
+  <p class="cap" style="left:640px;top:300px;width:640px"><span>今あるものを生かす</span></p>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+
+<!-- C 仕分け：本文の表の言葉を、残す／変えるの2つの箱に -->
+<div class="art c-navy" data-out="rebranding-c">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900">
+      <!-- 残す -->
+      <rect x="170" y="290" width="440" height="330" rx="18" fill="#fff"/>
+      <rect x="170" y="290" width="440" height="78" rx="18" fill="#4cc9ff"/>
+      <rect x="170" y="340" width="440" height="28" fill="#4cc9ff"/>
+      <g transform="translate(250 329)"><rect x="-17" y="-6" width="34" height="28" rx="4" fill="#0e1640"/><path d="M-10 -6 V-14 A10 10 0 0 1 10 -14 V-6" fill="none" stroke="#0e1640" stroke-width="6"/></g>
+      <text x="410" y="344" text-anchor="middle" font-size="40" fill="#0e1640">残す</text>
+      <g font-size="32" fill="#0e1640">
+        <circle cx="216" cy="428" r="9" fill="#4cc9ff"/><text x="240" y="439">理念・創業の想い</text>
+        <circle cx="216" cy="500" r="9" fill="#4cc9ff"/><text x="240" y="511">お客様との約束</text>
+        <circle cx="216" cy="572" r="9" fill="#4cc9ff"/><text x="240" y="583">ロゴの原型</text>
+      </g>
+      <!-- 変える -->
+      <rect x="670" y="290" width="440" height="330" rx="18" fill="#fff"/>
+      <rect x="670" y="290" width="440" height="78" rx="18" fill="#ffd23f"/>
+      <rect x="670" y="340" width="440" height="28" fill="#ffd23f"/>
+      <g transform="translate(750 329)" fill="none" stroke="#0e1640" stroke-width="6" stroke-linecap="round"><path d="M-14 -4 A15 15 0 0 1 12 -10"/><path d="M14 4 A15 15 0 0 1 -12 10"/><path d="M6 -16 L13 -9 L4 -4" stroke-linejoin="round"/><path d="M-6 16 L-13 9 L-4 4" stroke-linejoin="round"/></g>
+      <text x="910" y="344" text-anchor="middle" font-size="40" fill="#0e1640">変える</text>
+      <g font-size="32" fill="#0e1640">
+        <circle cx="716" cy="428" r="9" fill="#ffd23f"/><text x="740" y="439">色・書体</text>
+        <circle cx="716" cy="500" r="9" fill="#ffd23f"/><text x="740" y="511">説明・言い回し</text>
+        <circle cx="716" cy="572" r="9" fill="#ffd23f"/><text x="740" y="583">サイト・名刺</text>
+      </g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">リブランディングとは？</p>
+    <p class="t2"><span class="box">残す</span><span>もの・</span><span class="box">変える</span><span>もの</span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+</body>
+</html>

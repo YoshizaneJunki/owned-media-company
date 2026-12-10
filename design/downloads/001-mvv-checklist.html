@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>MVVづくりのチェックリスト｜中小企業のための集客・採用ノート</title>
+<!--
+  記事 #1「ミッション・ビジョン・バリューの作り方」のダウンロード資料（A4・2ページ）。12/3 阿萬さん「MVVづくりのチェックリストのダウンロードコンテンツって生成できないかな？」
+  言葉は記事の本文だけを使う（チェックの9項目は、記事の「MVVづくりのチェックリスト」と同じ言葉・同じ数）。新しい事実・数字・例は足さない。
+  1ページ目：5つのステップごとのチェック（記事のチェックリスト）と、ステップのやり方の要点
+  2ページ目：書き込み欄（ミッションの一文・ビジョン・バリュー・4つの問い・使う場面）
+  色：#1 と同じ。サイトの黒・灰色＋サムネイル C の黄色（#ffd23f）と赤（#e63946）。印刷しても読めるよう、地の色は薄く
+  書き出し：node tools/html_to_pdf.mjs design/downloads/001-mvv-checklist.html design/downloads/mvv-checklist.pdf
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { background: #888; font-family: "Noto Sans JP", sans-serif; color: #1d1d1f; font-size: 9.5pt; line-height: 1.6; }
+/* text-wrap: pretty（一括の指定）は、nowrap を打ち消す（「は／い」と折れた）。折り返し方だけを変える text-wrap-style を使う */
+p, h1, h2, h3, li, td, th, .row > div { word-break: auto-phrase; text-wrap-style: pretty; }
+.nw { white-space: nowrap; }
+.page { position: relative; width: 210mm; height: 297mm; margin: 0 auto 10mm; padding: 11mm 15mm 9mm; background: #fff; overflow: hidden; display: flex; flex-direction: column; }
+@media print { body { background: none; } .page { margin: 0; break-after: page; } .page:last-child { break-after: auto; } }
+
+/* 上の帯と下の帯 */
+.top { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 3mm; border-bottom: 0.6mm solid #1d1d1f; font-size: 8pt; font-weight: 700; color: #6b6b6b; }
+.top .no { font-family: Inter, sans-serif; font-weight: 800; color: #1d1d1f; }
+.foot { margin-top: auto; padding-top: 3mm; border-top: 0.3mm solid #d9d9d9; display: flex; justify-content: space-between; align-items: center; gap: 6mm; font-size: 7.5pt; color: #6b6b6b; }
+.foot b { color: #1d1d1f; }
+.foot .url { font-family: Inter, sans-serif; font-weight: 700; color: #1d1d1f; white-space: nowrap; }
+
+h1 { margin-top: 4.5mm; font-size: 24pt; font-weight: 900; line-height: 1.3; letter-spacing: 0.02em; }
+h1 .mark { background: linear-gradient(transparent 62%, #ffd23f 62%); }
+.lead { margin-top: 2.5mm; font-size: 10pt; font-weight: 500; }
+
+/* 3つの言葉 */
+.words { margin-top: 4mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+.word { background: #f6f6f4; border-radius: 2.5mm; padding: 2.5mm 4mm; }
+.word .tag { display: inline-block; padding: 0.3mm 2.5mm; border-radius: 10mm; background: #1d1d1f; color: #fff; font-size: 8pt; font-weight: 700; }
+.word .q { margin-top: 1.5mm; font-size: 13pt; font-weight: 900; line-height: 1.35; }
+.word .q span { background: linear-gradient(transparent 60%, #ffd23f 60%); }
+.word p { margin-top: 1mm; font-size: 8.5pt; color: #444; line-height: 1.55; }
+
+/* ステップ */
+.steps { margin-top: 4mm; display: flex; flex-direction: column; gap: 2.2mm; }
+.step { display: grid; grid-template-columns: 10mm 1fr; column-gap: 3.5mm; padding: 2.6mm 4mm 2.6mm 3.5mm; border: 0.35mm solid #e0e0e0; border-radius: 2.5mm; }
+.step .num { width: 10mm; height: 10mm; border-radius: 50%; background: #1d1d1f; color: #fff; font-family: Inter, sans-serif; font-weight: 800; font-size: 14pt; display: flex; align-items: center; justify-content: center; }
+.step h2 { font-size: 12.5pt; font-weight: 900; line-height: 1.4; }
+.step h2 small { margin-left: 2mm; font-size: 8pt; font-weight: 700; color: #6b6b6b; }
+.check { list-style: none; margin-top: 1mm; }
+.check li { position: relative; padding-left: 7mm; font-size: 10pt; font-weight: 700; line-height: 1.55; }
+.check li + li { margin-top: 0.6mm; }
+.check li::before { content: ""; position: absolute; left: 0; top: 0.6mm; width: 4.2mm; height: 4.2mm; border: 0.45mm solid #1d1d1f; border-radius: 0.8mm; background: #fff; }
+.how { margin-top: 1mm; font-size: 8.5pt; color: #444; line-height: 1.6; }
+.trip { margin-top: 1.2mm; font-size: 8.5pt; line-height: 1.6; }
+.trip b { color: #e63946; }
+.form { margin-top: 1.2mm; padding: 1.8mm 3mm; background: #fff6d1; border-radius: 1.5mm; font-size: 9pt; font-weight: 700; }
+.form .lbl { display: inline-block; margin-right: 2mm; padding: 0 2mm; background: #1d1d1f; color: #fff; border-radius: 1mm; font-size: 7.5pt; }
+
+/* 2ページ目：書き込み欄 */
+.sec { margin-top: 3.4mm; }
+.sec h2 { display: flex; align-items: baseline; gap: 2.5mm; font-size: 11.5pt; font-weight: 900; line-height: 1.4; }
+.sec h2 .tag { padding: 0.3mm 2.5mm; border-radius: 10mm; background: #ffd23f; font-size: 8pt; font-weight: 700; }
+.sec h2 small { font-size: 8pt; font-weight: 700; color: #6b6b6b; }
+.hint { margin-top: 1mm; font-size: 8.5pt; color: #444; }
+.lines { margin-top: 1.5mm; }
+.lines div { height: 8.5mm; border-bottom: 0.3mm solid #bdbdbd; }
+.box { margin-top: 1.5mm; border: 0.35mm solid #e0e0e0; border-radius: 2mm; }
+.row { display: grid; align-items: stretch; border-top: 0.3mm solid #e6e6e6; }
+.row:first-child { border-top: 0; }
+.row > div { padding: 1.6mm 3mm; font-size: 8.5pt; line-height: 1.5; }
+.row > div + div { border-left: 0.3mm solid #e6e6e6; }
+.row.head { min-height: 0 !important; }
+.row.head > div { background: #f6f6f4; font-size: 7.5pt; font-weight: 700; color: #6b6b6b; padding-top: 1mm; padding-bottom: 1mm; }
+.row .k { font-weight: 700; display: flex; flex-direction: column; justify-content: center; }
+.row .k small { font-size: 7.5pt; font-weight: 500; color: #6b6b6b; line-height: 1.45; }
+.vis .row { grid-template-columns: 56mm 1fr; min-height: 11mm; }
+.val .row { grid-template-columns: 7mm 38mm 1fr; min-height: 8mm; }
+.val .row > div:first-child { font-family: Inter, sans-serif; font-weight: 800; text-align: center; display: flex; align-items: center; justify-content: center; }
+.val .ex > div { color: #6b6b6b; }
+.q4 .row { grid-template-columns: 1fr 1fr 31mm; }
+.q4 .row > div:first-child { font-weight: 700; }
+.yn { display: flex; align-items: center; justify-content: center; gap: 2.5mm; font-weight: 700; white-space: nowrap; }
+.yn i { display: inline-block; width: 3.6mm; height: 3.6mm; border: 0.4mm solid #1d1d1f; border-radius: 0.6mm; margin-right: 0.8mm; vertical-align: -0.6mm; }
+.use .row { grid-template-columns: 30mm 1fr; min-height: 10.2mm; }
+.use .ex { font-size: 7.5pt; color: #9a9a9a; }
+.note { margin-top: 1.2mm; font-size: 8pt; color: #444; }
+.note b { color: #e63946; }
+</style>
+</head>
+<body>
+
+<!-- 1ページ目 -->
+<section class="page">
+  <div class="top"><span>中小企業のための集客・採用ノート｜ダウンロード資料</span><span class="no">1 / 2</span></div>
+  <h1><span class="mark">MVVづくり</span>のチェックリスト</h1>
+  <p class="lead">ミッション・ビジョン・バリューを、5つのステップで決めるためのチェックリストです。いきなり言葉を考え始めず、上から順に進めます。2ページ目は書き込み欄です。</p>
+
+  <div class="words">
+    <div class="word"><span class="tag">ミッション</span><p class="q"><span>なぜ</span></p><p>私たちは、誰の、どんな役に立つために存在するのか</p></div>
+    <div class="word"><span class="tag">ビジョン</span><p class="q"><span>どこへ</span></p><p>数年後、どんな会社になっていたいか</p></div>
+    <div class="word"><span class="tag">バリュー</span><p class="q"><span>何を大事に</span></p><p>迷ったとき、何を大事にして判断するのか</p></div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h2>材料を集める</h2>
+        <ul class="check">
+          <li>過去・現在・未来の材料（自分史・日記・好きなこと）を書き出した</li>
+          <li>「どうして？」と問い、思い込みを外した</li>
+        </ul>
+        <p class="how">お客様に感謝されてうれしかった場面や、利益が出ても断った仕事とその理由も書き留めます。何を大事にしているかは、何を選ばなかったかに表れます。</p>
+        <p class="trip"><b>よくあるつまずき</b>　最初から「理念らしい言葉」を探してしまう</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h2>社員とお客様に聞く</h2>
+        <ul class="check">
+          <li>社員に「この会社を選んだ理由」を聞いた</li>
+          <li>お客様に「ここを選んだ理由」を聞いた</li>
+        </ul>
+        <p class="how">社員には「この会社らしいと感じる瞬間」も聞きます。聞いた話は材料として扱い、最後は社長が決めます。</p>
+        <p class="trip"><b>よくあるつまずき</b>　全員の意見を平均してしまう</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h2>ミッションを決める</h2>
+        <ul class="check">
+          <li>ミッションを「誰の、どんな役に立つか」の一文にした</li>
+        </ul>
+        <p class="form"><span class="lbl">書き出しの型</span>（誰）が（どんな状態）になるように、（自社ならではの方法）で支える</p>
+        <p class="trip"><b>よくあるつまずき</b>　事業の説明・ポエム・精神論のどれかに寄ってしまう</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">4</div>
+      <div>
+        <h2>ビジョンとバリューを決める</h2>
+        <ul class="check">
+          <li>ビジョンに、目に浮かぶ姿と、数字の目標や節目を入れた</li>
+          <li>バリューを3〜5つに絞り、それぞれに一文の説明を添えた</li>
+        </ul>
+        <p class="trip"><b>よくあるつまずき</b>　バリューを増やしすぎる。迷ったら「これがなくなったら、うちの会社ではなくなる」ものだけを残す</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">5</div>
+      <div>
+        <h2>使う場面を決めて、言葉を仕上げる</h2>
+        <ul class="check">
+          <li>4つの問いで確かめた<span class="how">（2ページ目）</span></li>
+          <li>採用・評価・会議など、使う場面を決めた</li>
+        </ul>
+        <p class="trip"><b>よくあるつまずき</b>　額に入れて飾って終わる</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><span><b>詳しいやり方と事例</b>　記事「ミッション・ビジョン・バリューの作り方」</span><span class="url">any-inc.jp/selected/sme/mission-vision-value/</span></div>
+</section>
+
+<!-- 2ページ目 -->
+<section class="page">
+  <div class="top"><span>MVVづくりのチェックリスト｜書き込み欄</span><span class="no">2 / 2</span></div>
+
+  <div class="sec" style="margin-top:3mm">
+    <h2><span class="tag">ミッション</span>誰の、どんな役に立つか<small>最初は長くて構いません。何度も削り、短くします</small></h2>
+    <p class="hint">（誰）が（どんな状態）になるように、（自社ならではの方法）で支える</p>
+    <div class="lines"><div></div><div></div></div>
+  </div>
+
+  <div class="sec">
+    <h2><span class="tag">ビジョン</span>数年後、どうなっていたいか</h2>
+    <div class="box vis">
+      <div class="row"><div class="k">目に浮かぶ姿<small>お客様や社員がどんな顔をしているか</small></div><div></div></div>
+      <div class="row"><div class="k">数字の目標<small>売上や人数など</small></div><div></div></div>
+      <div class="row"><div class="k">節目<small>いつまでに何をするか</small></div><div></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2><span class="tag">バリュー</span>3〜5つに絞り、一文の説明を添える</h2>
+    <p class="hint">例　<b>誠実</b>：嘘をつかない。分からないことは、分からないと言う</p>
+    <div class="box val">
+      <div class="row head"><div></div><div>一語</div><div>一文の説明</div></div>
+      <div class="row"><div>1</div><div></div><div></div></div>
+      <div class="row"><div>2</div><div></div><div></div></div>
+      <div class="row"><div>3</div><div></div><div></div></div>
+      <div class="row"><div>4</div><div></div><div></div></div>
+      <div class="row"><div>5</div><div></div><div></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>決めたMVVを確かめる4つの問い</h2>
+    <div class="box q4">
+      <div class="row head"><div>問い</div><div>確かめること</div><div style="text-align:center">答え</div></div>
+      <div class="row"><div>会社の名前を消しても、自社の言葉だと分かるか</div><div>どの会社にも当てはまる言葉になっていないか</div><div class="yn"><span><i></i>はい</span><span><i></i>いいえ</span></div></div>
+      <div class="row"><div>迷った場面で、判断の助けになるか</div><div>飾りの言葉になっていないか</div><div class="yn"><span><i></i>はい</span><span><i></i>いいえ</span></div></div>
+      <div class="row"><div>社員が自分の言葉で説明できるか</div><div>難しい言葉やカタカナ語に頼っていないか</div><div class="yn"><span><i></i>はい</span><span><i></i>いいえ</span></div></div>
+      <div class="row"><div>お客様が聞いて「たしかに」と思うか</div><div>実態とずれた理想になっていないか</div><div class="yn"><span><i></i>はい</span><span><i></i>いいえ</span></div></div>
+    </div>
+    <p class="note"><b>1つでも「いいえ」があれば、ステップ1の材料に戻ります。</b>最初の問いは、「ただの〜ではなく」と言える部分を探すと見つけやすくなります。</p>
+  </div>
+
+  <div class="sec">
+    <h2>使う場面</h2>
+    <div class="box use">
+      <div class="row head"><div>場面</div><div>自社では、どこで・どう使うか</div></div>
+      <div class="row"><div class="k">採用</div><div><span class="ex">例：求人原稿と面接で、バリューに合う人かを確かめる</span></div></div>
+      <div class="row"><div class="k">評価</div><div><span class="ex">例：振り返りの面談で、バリューに沿った行動を言葉にしてほめる</span></div></div>
+      <div class="row"><div class="k">日々の判断</div><div><span class="ex">例：会議で迷ったとき、「バリューに照らすとどうか」と問いかける</span></div></div>
+      <div class="row"><div class="k">お客様への説明</div><div><span class="ex">例：会社案内やホームページで、ミッションを最初に伝える</span></div></div>
+    </div>
+  </div>
+
+  <div class="foot"><span><b>中小企業のための集客・採用ノート</b>（株式会社エニィ）</span><span class="url">any-inc.jp/selected/sme/</span></div>
+</section>
+
+</body>
+</html>

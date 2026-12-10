@@ -1,0 +1,50 @@
+公開中の4本の記事の計測（GA4）の確かめ（2026-12-04）
+吉實さん「今公開されてる4つの記事ですが、analyticsと連携されてる？お問い合わせのクリックとかのイベントとかも取得できてるかな？」
+
+道具：node tools/ga_check.mjs（URL を書かなければ公開中の記事を全部）
+　本番のページを Chrome で開き、相談のボタン・本文のリンク・PDF を1つずつ押して、GA4 へ送ろうとした記録を読む。送る直前で止める。
+　最後に「止め漏れ なし」と出れば、GA4・広告には何も届いていない
+
+■ 結果（4本とも同じ）
+| 何をしたとき | このメディアの GA4（G-9MH87M99QS、GTM-MDPL6Z5J） | 会社全体の GA4（G-5RPGNPC596、GTM-T98NJPWJ ほか） |
+| 記事を開く | page_view ○ | page_view ○ |
+| ヘッダーの「集客・採用について相談する」 | cta_click ○（cta_place=header） | generate_lead・ads_conversion___1 |
+| 記事の終わりの相談ボタン | cta_click ○（cta_place=article-end） | 同上 |
+| 右の欄の「相談する →」 | cta_click ○（cta_place=sidebar） | 同上 |
+| スマホのメニューの相談ボタン | cta_click ○（cta_place=menu） | 同上 |
+| 本文の「30分の無料相談」（各記事2か所） | × 何も出ない（data-cta が付いていない） | generate_lead・ads_conversion___1 |
+| #1 の PDF のカード | file_download ○（file_name=/wp-content/uploads/2026/11/mvv-checklist.pdf。GA4 の自動の計測） | file_download ○ |
+- 相談の送信：GTM-MDPL6Z5J はサイト全体に入っていて、/contact/ と完了ページ /contact/thanks/ にもある（12/4 再確認）。送信の数は /contact/thanks/ の page_view で数えられる（テストの送信はしていない）
+- 会社全体の GA4 では、相談のページへのリンクを「押しただけ」で generate_lead（見込み客の獲得）と広告のコンバージョン ads_conversion___1 が出る（相談のページを開かせない状態でも出た）。会社側の設定で、送信の数ではない。持ち主が分からないので触っていない
+- GA4 はイベントをまとめて送る。PDF は押してから2.5秒では何も出ず、8秒待つと出た（最初の確かめで「出ない」と見誤りかけた）
+
+■ 足りないところと案（12/4 本人「0.6.8も作って」→ 下の「■ 0.6.8」）
+- 本文の「30分の無料相談」は cta_click にならない。どの記事の本文から相談に来たかが分からない
+　案：プラグインで、本文の中の /contact/ へのリンクに data-cta="article-body" を自動で付ける（記事は書き換えない。GTM の設定も変えない。今の cta_click の仕組みにそのまま乗る）
+　選ばなかった案：GTM の発火条件に「/contact/ へのリンク」を足す（本人の GTM を変える。cta_place が空になり、どこのリンクか分からない）／記事の HTML に1つずつ data-cta を書く（4本とこれからの記事全部で手間。書き忘れる）
+
+■ 確かめの途中の失敗
+- 最初の確かめ（12/4 7:20〜7:30 ごろ）で、Google の送り先のうち www.google.com/g/collect と www.google.com/measurement/conversion を止め漏れた。
+　GA4 の本体の送り先（google-analytics.com・analytics.google.com）は止めていた。記事を開いたのは 24回ほど、相談のページへ移ったのは 18回ほど（送信はしていない）。
+　広告のコンバージョンは広告を押した人にだけ数えるので、広告を押していない今回のブラウザーは数えられないはず。GA4 の数字に入るかは、Google が仕組みを公開しておらず言い切れない
+- 直し方：*.google.com/* ごと止め、最後に「止めたはずの送り先から返事が来たか」を数える（tools/ga_check.mjs）。直したあと「止め漏れ なし」を確かめた
+- それまでの本番の確かめ（release/*/shot.mjs）は GTM の読み込みごと止めていたので、この問題はない
+
+■ 0.6.8（12/4 本人「0.6.8も作って」）
+変える前の控え：course-log/snapshots/2026-12-04-before-cta-body/files/（本体の php・inc/frontend.php）
+したこと
+- inc/frontend.php に asm_mark_body_cta を足した：記事の本文（the_content。メディアの記事のページだけ）の中の、相談のページ（config の contact_url＝https://any-inc.jp/contact/）へのリンクに data-cta="article-body" を付ける
+　付けない：もう data-cta があるリンク／/contact/thanks/ などほかのページ／会社のサイトの homepage-order-support/contact/／ほかのサイト
+- 見た目は変わらない（data-cta を使う CSS・JS はない）。記事も GTM の設定も変えていない。cta_place のカスタムディメンションに article-body が新しい値として出る
+確かめたこと
+- mark_cta.php test：付く5例（スラッシュなし・/contact/ だけ・www と ? と #・改行と ' の書き方）、付かない7例、すべて OK
+- 本番の4本のページの HTML の本文にかけた（pages/）：付いたのは各記事の「30分の無料相談」2か所だけ。ほかは本番と同じ
+- check_068.mjs：その HTML を本番の URL で開き（GTM は本番のもの）、本文のリンクを押すと cta_click（G-9MH87M99QS、cta_place=article-body、link_text=30分の無料相談）。4本 × PC・スマホすべて OK、止め漏れなし
+- zip：python tools/build_plugin_zip.py release/20261204-linkcard/any-selected-media-0.6.7.zip 0.6.8 release/20261204-analytics/any-selected-media-0.6.8.zip any-selected-media.php inc/frontend.php（0.6.7 から2つのファイルだけ）
+本番へ
+1. 吉實さん：any-selected-media-0.6.8.zip を入れる
+2. node release/20261204-analytics/check_068.mjs --live（本番のページそのままで、目印2か所と cta_click を確かめる）と node tools/ga_check.mjs
+戻すとき：release/20261204-linkcard/any-selected-media-0.6.7.zip を入れ直す
+- 12/4 本番に入った（吉實さん「入れました」）。check_068.mjs --live：4本 × PC・スマホすべて OK（目印は本文の2か所だけ、押すと cta_click cta_place=article-body）。
+　ga_check.mjs：header・article-body・article-end・sidebar・menu すべて cta_click、PDF は file_download
+- このとき止め漏れ2件：GTM 自身の動作の知らせ（www.googletagmanager.com/a?v=3…）。GA4・広告のデータではない。止める指定が「/a?id=」で始まる形だけだったので「/a?」に広げ、止め漏れなしを確かめ直した

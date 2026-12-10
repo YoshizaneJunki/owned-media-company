@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ホバーの見本（選ぶためのページ）｜Web集客ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* ===== このページの組み方 ===== */
+.hv-page { padding: 56px 0 96px; }
+.hv-intro { max-width: 760px; margin-bottom: 48px; }
+.hv-intro h1 { font-family: var(--font-serif); font-size: 30px; font-weight: 600; letter-spacing: .06em; margin-bottom: 12px; }
+.hv-intro p { font-size: 15px; color: var(--ink-2); line-height: 1.9; }
+.hv-type { margin-bottom: 56px; }
+.hv-type-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 16px; }
+.hv-type-head h2 { font-size: 19px; font-weight: 700; }
+.hv-type-head p { font-size: 13px; color: var(--ink-3); }
+.hv-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.hv-cell { display: flex; flex-direction: column; gap: 14px; padding: 20px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+.hv-label { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+.hv-label b { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--font-en); font-size: 13px; }
+.hv-now { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 4px; background: var(--bg-2); color: var(--ink-2); }
+.hv-rec { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 4px; border: 1px solid var(--ink); }
+.hv-desc { font-size: 12.5px; color: var(--ink-2); line-height: 1.7; min-height: 3.4em; }
+.hv-stage { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 84px; padding: 16px; border-radius: var(--radius-sm); background: var(--bg); }
+.hv-stage.is-dark { background: var(--ink); }
+.hv-stage .btn { font-size: 14px; }
+@media (max-width: 1080px) { .hv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .hv-grid { grid-template-columns: 1fr; } }
+
+/* ===== 見本の動き（クラス名を2回重ねて、styles.css のホバーより優先させる） ===== */
+.hv-t { transition: color .25s var(--ease), background-color .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease), transform .25s var(--ease), background-size .35s var(--ease-out, var(--ease)); }
+
+/* 1. 黒い塗り */
+.hv-1b { border: 1px solid var(--ink); }
+.hv-1b.hv-1b:hover { background: #fff; color: var(--ink); }
+.hv-1d.hv-1d:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 10px 20px -6px rgba(0, 0, 0, .35); }
+
+/* 矢印が丸の中で動く（1C・2C） */
+.hv-icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-right: -12px; border-radius: 50%; overflow: hidden; transition: transform .25s var(--ease); }
+.hv-icon .arrow { transition: none; }
+.hv-1c .hv-icon { background: #fff; color: var(--ink); }
+.hv-2c .hv-icon { background: var(--ink); color: #fff; }
+.hv-1c.hv-1c:hover, .hv-2c.hv-2c:hover { background: inherit; }
+.hv-1c.hv-1c:hover { background: var(--accent); }
+.hv-2c.hv-2c:hover { background: #fff; }
+.hv-1c:hover .hv-icon, .hv-2c:hover .hv-icon { transform: scale(1.1); }
+.hv-1c.hv-1c:hover .arrow, .hv-2c.hv-2c:hover .arrow { animation: hv-arrow .5s var(--ease) both; }
+@keyframes hv-arrow { 0% { transform: translateX(0); } 45% { transform: translateX(160%); } 46% { transform: translateX(-160%); } 100% { transform: translateX(0); } }
+
+/* 2. 白い塗り（黒い背景の上） */
+.hv-2b { border: 1px solid #fff; }
+.hv-2b.hv-2b:hover { background: transparent; color: #fff; }
+.hv-2d.hv-2d:hover { background: #fff; box-shadow: 0 0 0 5px rgba(255, 255, 255, .22); }
+
+/* 3. 枠線 */
+.hv-3b.hv-3b:hover { border-color: var(--ink); color: var(--ink); }
+.hv-3c.hv-3c:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.hv-3d { background: var(--paper) linear-gradient(var(--ink), var(--ink)) no-repeat left / 0 100%; }
+.hv-3d.hv-3d:hover { background-size: 100% 100%; border-color: var(--ink); color: #fff; }
+.filter-btn.hv-3b.hv-3b:hover { border-color: var(--ink); color: var(--ink); }
+.filter-btn.hv-3c.hv-3c:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.filter-btn.hv-3d.hv-3d:hover { background-size: 100% 100%; border-color: var(--ink); color: #fff; }
+
+/* 4. 丸いアイコン */
+.hv-4b.hv-4b:hover { background: var(--paper); border-color: var(--ink); color: var(--ink); }
+.hv-4c.hv-4c:hover { background: var(--paper); border-color: var(--ink); color: var(--ink); transform: scale(1.1); }
+
+/* 5. チップ */
+.hv-5b { border: 1px solid transparent; }
+.hv-5b.hv-5b:hover { background: var(--bg-2); border-color: var(--ink); }
+.hv-5c.hv-5c:hover { background: var(--bg-2); text-decoration: underline; text-underline-offset: 4px; }
+
+/* 6. 文字のリンク */
+.hv-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; font-size: 14px; color: var(--ink-2); }
+.hv-links .hv-nav { position: relative; padding: 4px 0; }
+.hv-links .hv-nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease); }
+/* A：今（文字がグレー＋メニューは下線が伸びる） */
+.hv-6a .hv-nav:hover, .hv-6a .text-link:hover { color: var(--primary); }
+.hv-6a .hv-nav:hover::after { transform: scaleX(1); }
+/* B：文字はそのまま、下線が伸びる・濃くなる */
+.hv-6b .hv-nav:hover { color: var(--ink); }
+.hv-6b .hv-nav:hover::after { transform: scaleX(1); }
+.hv-6b .text-link.text-link:hover { color: var(--ink); text-decoration-color: var(--ink); }
+/* C：文字はそのまま、うしろに薄いマーカー */
+.hv-6c .hv-nav, .hv-6c .text-link { background: linear-gradient(transparent 62%, var(--bg-2) 62%) no-repeat left / 0 100%; transition: background-size .3s var(--ease), color .25s var(--ease); }
+.hv-6c .hv-nav:hover, .hv-6c .text-link.text-link:hover { color: var(--ink); background-size: 100% 100%; }
+/* D：文字が濃くなる（今の逆） */
+.hv-6d .hv-nav:hover, .hv-6d .text-link.text-link:hover { color: var(--ink); }
+.hv-6d .text-link.text-link:hover { text-decoration-color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hv-1c.hv-1c:hover .arrow, .hv-2c.hv-2c:hover .arrow { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<main class="hv-page">
+  <div class="container">
+    <div class="hv-intro">
+      <h1>ホバーの見本</h1>
+      <p>ボタンとリンクの6つの型ごとに、カーソルを乗せたときの動きを並べました。実際に乗せてみて、型ごとに A〜D のどれがよいか教えてください（例：「1はC、3はB」）。迷う型は「今のまま」でも大丈夫です。このページはサイトには載せません。</p>
+    </div>
+
+    <!-- 1. 黒い塗り -->
+    <section class="hv-type">
+      <div class="hv-type-head"><h2>1. 黒い塗り</h2><p>ヘッダーの相談ボタン、検索の虫めがね</p></div>
+      <div class="hv-grid">
+        <div class="hv-cell">
+          <p class="hv-label"><b>A</b>色が少し明るくなる<span class="hv-now">今</span></p>
+          <p class="hv-desc">黒が少しだけ明るくなり、矢印が右へ動く。</p>
+          <div class="hv-stage"><a class="btn btn-accent" href="#">相談する <span class="arrow" aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="hv-cell">
+          <p class="hv-label"><b>B</b>白黒が反転する</p>
+          <p class="hv-desc">白い地に黒い文字と枠線に変わる。はっきり反応する。</p>
+          <div class="hv-stage"><a class="btn btn-accent hv-t hv-1b" href="#">相談する <span class="arrow" aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="hv-cell">
+          <p class="hv-label"><b>C</b>矢印が丸の中で動く</p>
+          <p class="hv-desc">右端の白い丸の中で、矢印が右に抜けて左から戻ってくる。</p>
+          <div class="hv-stage"><a class="btn btn-accent hv-t hv-1c" href="#">相談する <span class="hv-icon" aria-hidden="true"><span class="arrow">→</span></span></a></div>
+        </div>
+        <div class="hv-cell">
+          <p class="hv-label"><b>D</b>少し浮く</p>
+          <p class="hv-desc">色は変えずに、2pxほど持ち上がって影が付く。</p>
+          <div class="hv-stage"><a class="btn btn-accent hv-t hv-1d" href="#">相談する <span class="arrow" aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 白い塗り -->
+    <section class="hv-type">
+      <div class="hv-type-head"><h2>2. 白い塗り（黒い背景の上）</h2><p>相談の案内、記事の最後、サイドバーの相談ボタン</p></div>
+      <div class="hv-grid">
+        <div class="hv-cell">
+          <p class="hv-label"><b>A</b>少し灰色になる<span class="hv-now">今</span></p>
+          <p class="hv-desc">白が少しだけ灰色になり、矢印が右へ動く。</p>
+          <div class="hv-stage is-dark"><a class="btn btn-inverse" href="#">相談する <span class="arrow" aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="hv-cell">
+          <p class="hv-label"><b>B</b>白黒が反転する</p>
+          <p class="hv-desc">白い枠線だけ残り、中が黒い背景と同じになる。</p>
+          <div class="hv-stage is-dark"><a class="btn btn-inverse hv-t hv-2b" href="#">相談する <span class="arrow" aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="hv-cell">
+          <p class="hv-label"><b>C</b>矢印が丸の中で動く</p>
+          <p class="hv-desc">右端の黒い丸の中で、矢印が右に抜けて左から戻ってくる。</p>
+          <div class="hv-stage is-dark"><a class="btn btn-inverse hv-t hv-2c" href="#">相談する <span class="hv-icon" aria-hidden="true"><span class="arrow">→</span></span></a></div>
+        </div>
+        <div class="hv-cell">
+          <p class="hv-label"><b>D</b>外側に光の輪</p>
+          <p class="hv-desc">色は変えずに、ボタンのまわりに薄い白い輪が出る。</p>
+          <div class="hv-stage is-dark"><a class="btn btn-inverse hv-t hv-2d" href="#">相談する <span class="arrow" aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 枠線 -->
+    <section class="hv-type">
+      <div class="hv-type-head"><h2>3. 枠線</h2><p>「記事を探す」「記事一覧を見る」、カテゴリーのボタン、ページ送り</p></div>
+      <div class="hv-grid">
+        <div class="hv-cell">
+          <p class="hv-label"><b>A</b>枠線と文字がグレー<span class="hv-now">今</span></p>
+          <p class="hv-desc">枠線は濃くなるが、文字は薄くなる。</p>
+          <div class="hv-stage"><a class="btn btn-outline" href="#">記事一覧を見る <span class="arrow" aria-hidden="true">→</span></a><button type="button" class="filter-btn"><span class="dot dot-site" aria-hidden="true"></span>サイト改善</button></div>
+        </div>
+        <div class="hv-cell">
+          <p class="hv-label"><b>B</b>枠線だけ濃くなる<span class="hv-rec">おすすめ</span></p>
+          <p class="hv-desc">文字はそのまま、枠線がほぼ黒になる。記事カードと同じ考え方。</p>
+          <div class="hv-stage"><a class="btn btn-outline hv-t hv-3b" href="#">記事一覧を見る <span class="arrow" aria-hidden="true">→</span></a><button type="button" class="filter-btn hv-t hv-3b"><span class="dot dot-site" aria-hidden="true"></span>サイト改善</button></div>
+        </div>
+        <div class="hv-cell">
+          <p class="hv-label"><b>C</b>黒く塗られる</p>
+          <p class="hv-desc">黒い地に白い文字に変わる。選ばれた状態と見分けにくい点に注意。</p>
+          <div class="hv-stage"><a class="btn btn-outline hv-t hv-3c" href="#">記事一覧を見る <span class="arrow" aria-hidden="true">→</span></a><button type="button" class="filter-btn hv-t hv-3c"><span class="dot dot-site" aria-hidden="true"></span>サイト改善</button></div>
+        </div>
+        <div class="hv-cell">
+          <p class="hv-label"><b>D</b>左から黒が広がる</p>
+          <p class="hv-desc">左から黒い塗りが広がり、文字が白に変わる。</p>
+          <div class="hv-stage"><a class="btn btn-outline hv-t hv-3d" href="#">記事一覧を見る <span class="arrow" aria-hidden="true">→</span></a><button type="button" class="filter-btn hv-t hv-3d"><span class="dot dot-site" aria-hidden="true"></span>サイト改善</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 丸いアイコン -->
+    <section class="hv-type">
+      <div class="hv-type-head"><h2>4. 丸いアイコン</h2><p>記事の共有ボタン</p></div>
+      <div class="hv-grid">
+        <div class="hv-cell">
+          <p class="hv-label"><b>A</b>白黒が反転する<span class="hv-now">今</span></p>
+          <p class="hv-desc">黒い丸に白いアイコンに変わる。</p>
+          <div class="hv-stage"><span class="share">
+            <a class="share-btn" href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a class="share-btn" href="#" aria-label="URLをコピー"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></a>
+          </span></div>
+        </div>
+        <div class="hv-cell">
+          <p class="hv-label"><b>B</b>枠線だけ濃くなる</p>
+          <p class="hv-desc">白い丸のまま、枠線がほぼ黒になる。枠線の型Bと同じ考え方。</p>
+          <div class="hv-stage"><span class="share">
+            <a class="share-btn hv-t hv-4b" href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a class="share-btn hv-t hv-4b" href="#" aria-label="URLをコピー"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></a>
+          </span></div>
+        </div>
+        <div class="hv-cell">
+          <p class="hv-label"><b>C</b>少し大きくなる</p>
+          <p class="hv-desc">枠線が濃くなり、丸が1割ほど大きくなる。</p>
+          <div class="hv-stage"><span class="share">
+            <a class="share-btn hv-t hv-4c" href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a class="share-btn hv-t hv-4c" href="#" aria-label="URLをコピー"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></a>
+          </span></div>
+        </div>
+        <div class="hv-cell">
+          <p class="hv-label"><b>－</b>（候補は3つ）</p>
+          <p class="hv-desc">共有ボタンは目立たせすぎない方がよいので、3つにしています。</p>
+          <div class="hv-stage"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. チップ -->
+    <section class="hv-type">
+      <div class="hv-type-head"><h2>5. チップ</h2><p>キーワード・タグ</p></div>
+      <div class="hv-grid">
+        <div class="hv-cell">
+          <p class="hv-label"><b>A</b>灰色が濃くなる<span class="hv-now">今</span></p>
+          <p class="hv-desc">灰色の地が一段濃くなる。</p>
+          <div class="hv-stage"><a class="search-chip" href="#">フォーム</a><a class="search-chip" href="#">アクセス解析</a></div>
+        </div>
+        <div class="hv-cell">
+          <p class="hv-label"><b>B</b>枠線が出る</p>
+          <p class="hv-desc">地の色はそのまま、黒い枠線が出る。</p>
+          <div class="hv-stage"><a class="search-chip hv-t hv-5b" href="#">フォーム</a><a class="search-chip hv-t hv-5b" href="#">アクセス解析</a></div>
+        </div>
+        <div class="hv-cell">
+          <p class="hv-label"><b>C</b>文字に下線</p>
+          <p class="hv-desc">地の色はそのまま、文字に下線が付く。</p>
+          <div class="hv-stage"><a class="search-chip hv-t hv-5c" href="#">フォーム</a><a class="search-chip hv-t hv-5c" href="#">アクセス解析</a></div>
+        </div>
+        <div class="hv-cell">
+          <p class="hv-label"><b>－</b>（候補は3つ）</p>
+          <p class="hv-desc">黒く塗る動きは「選ばれている状態」と同じになるので外しています。</p>
+          <div class="hv-stage"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 文字のリンク -->
+    <section class="hv-type">
+      <div class="hv-type-head"><h2>6. 文字のリンク</h2><p>メニュー、パンくず、目次、「プロフィールと記事一覧」など</p></div>
+      <div class="hv-grid">
+        <div class="hv-cell">
+          <p class="hv-label"><b>A</b>文字がグレーになる<span class="hv-now">今</span></p>
+          <p class="hv-desc">文字が薄くなる。メニューは下線が伸びる。</p>
+          <div class="hv-stage hv-links hv-6a"><a class="hv-nav" href="#">サイト改善</a><a class="hv-nav" href="#">情報発信</a><a class="text-link" href="#">プロフィールと記事一覧</a></div>
+        </div>
+        <div class="hv-cell">
+          <p class="hv-label"><b>B</b>下線だけ動く<span class="hv-rec">おすすめ</span></p>
+          <p class="hv-desc">文字は濃くなり、メニューは下線が伸び、下線付きのリンクは下線が黒くなる。</p>
+          <div class="hv-stage hv-links hv-6b"><a class="hv-nav" href="#">サイト改善</a><a class="hv-nav" href="#">情報発信</a><a class="text-link" href="#">プロフィールと記事一覧</a></div>
+        </div>
+        <div class="hv-cell">
+          <p class="hv-label"><b>C</b>うしろに薄いマーカー</p>
+          <p class="hv-desc">文字の下半分に、左から薄い灰色のマーカーが引かれる。</p>
+          <div class="hv-stage hv-links hv-6c"><a class="hv-nav" href="#">サイト改善</a><a class="hv-nav" href="#">情報発信</a><a class="text-link" href="#">プロフィールと記事一覧</a></div>
+        </div>
+        <div class="hv-cell">
+          <p class="hv-label"><b>D</b>文字が濃くなるだけ</p>
+          <p class="hv-desc">いちばん控えめ。文字が濃くなり、下線付きのリンクは下線も黒くなる。</p>
+          <div class="hv-stage hv-links hv-6d"><a class="hv-nav" href="#">サイト改善</a><a class="hv-nav" href="#">情報発信</a><a class="text-link" href="#">プロフィールと記事一覧</a></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script>
+  // 見本なので、押してもページは移らない
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('a[href="#"]')) e.preventDefault();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+[
+  {"slug": "learn-box", "title": "この記事で分かること", "blocks": [
+    {"name": "core/group", "attributes": {"className": "is-style-box"}, "innerBlocks": [
+      {"name": "core/paragraph", "attributes": {"content": "この記事で分かること"}},
+      {"name": "core/list", "attributes": {}, "innerBlocks": [
+        {"name": "core/list-item", "attributes": {"content": "（分かること1）"}},
+        {"name": "core/list-item", "attributes": {"content": "（分かること2）"}},
+        {"name": "core/list-item", "attributes": {"content": "（分かること3）"}}]}]}]},
+  {"slug": "stumble", "title": "よくあるつまずき", "blocks": [
+    {"name": "core/group", "attributes": {"className": "is-style-note"}, "innerBlocks": [
+      {"name": "core/paragraph", "attributes": {"content": "よくあるつまずき"}},
+      {"name": "core/paragraph", "attributes": {"content": "（つまずきやすい点と、その理由を書く）"}}]}]},
+  {"slug": "note", "title": "ラベル付きの枠（書き出しの型など）", "blocks": [
+    {"name": "core/group", "attributes": {"className": "is-style-note"}, "innerBlocks": [
+      {"name": "core/paragraph", "attributes": {"content": "（ラベル：書き出しの型、ポイント など）"}},
+      {"name": "core/paragraph", "attributes": {"content": "（本文）"}}]}]},
+  {"slug": "faq", "title": "よくある質問（1問）", "blocks": [
+    {"name": "core/group", "attributes": {"className": "is-style-faq"}, "innerBlocks": [
+      {"name": "core/paragraph", "attributes": {"content": "（読者が検索しそうな言い方で、質問を書く）"}},
+      {"name": "core/paragraph", "attributes": {"content": "（答えを1文で言い切る。必要なら2〜3文で補足）"}}]}]},
+  {"slug": "step", "title": "ステップ（見出し＋本文＋つまずき）", "blocks": [
+    {"name": "core/heading", "attributes": {"level": 3, "className": "is-style-step", "content": "ステップ1：（やること）"}},
+    {"name": "core/paragraph", "attributes": {"content": "（何を、どう進めるか）"}},
+    {"name": "core/group", "attributes": {"className": "is-style-note"}, "innerBlocks": [
+      {"name": "core/paragraph", "attributes": {"content": "よくあるつまずき"}},
+      {"name": "core/paragraph", "attributes": {"content": "（つまずきやすい点）"}}]}]},
+  {"slug": "voice", "title": "お客様の言葉（引用）", "blocks": [
+    {"name": "core/quote", "attributes": {}, "innerBlocks": [
+      {"name": "core/paragraph", "attributes": {"content": "（お客様の言葉をそのまま。掲載の許可を取ってから）"}}]}]},
+  {"slug": "summary", "title": "まとめ＋相談の案内", "blocks": [
+    {"name": "core/heading", "attributes": {"level": 2, "content": "まとめ"}},
+    {"name": "core/list", "attributes": {"ordered": true, "className": "is-style-summary"}, "innerBlocks": [
+      {"name": "core/list-item", "attributes": {"content": "（要点1）"}},
+      {"name": "core/list-item", "attributes": {"content": "（要点2）"}},
+      {"name": "core/list-item", "attributes": {"content": "（要点3）"}}]},
+    {"name": "core/paragraph", "attributes": {"content": "（関連する記事への案内）"}},
+    {"name": "core/paragraph", "attributes": {"content": "（一緒に考えたいときは、<a href=\"https://any-inc.jp/contact/\">30分の無料相談</a>をご利用ください。）"}}]}
+]

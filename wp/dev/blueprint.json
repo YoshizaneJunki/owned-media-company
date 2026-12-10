@@ -1,0 +1,12 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/selected/sme/",
+  "preferredVersions": { "php": "8.2", "wp": "latest" },
+  "steps": [
+    { "step": "defineWpConfigConsts", "consts": { "WP_ENVIRONMENT_TYPE": "local" } },
+    { "step": "setSiteOptions", "options": { "blogname": "株式会社エニィ（ローカル確認用）", "permalink_structure": "/%postname%/" } },
+    { "step": "activatePlugin", "pluginPath": "any-selected-media/any-selected-media.php" },
+    { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; require '/wordpress/asm-dev/sample-content.php';" },
+    { "step": "login" }
+  ]
+}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>#28 リブランディングとは 記事内の図（11/19）</title>
+<!--
+  記事 #28「リブランディングとは？変えていいもの・変えてはいけないもの」の本文に入れる図の元データ。サイトには載せない。
+  図の中の言葉は、記事の本文と表の言葉だけを使う（新しい事実を足さない）。
+  色：サイトの黒・灰色＋サムネイル A の緑（#2fae7a・#145c3f）と薄い黄色（#fff27a）を少しだけ。書体は Noto Sans JP。
+  書き出し：node design/thumbs/render.mjs design/figures/028-rebranding.html design/images/figures
+  幅 1000px、いちばん小さい文字 22px（#1 と同じ）
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #888; font-family: "Noto Sans JP", sans-serif; color: #1d1d1f; }
+p, h3, dd, li { word-break: auto-phrase; text-wrap: pretty; }
+.art { position: relative; width: 1000px; background: #f6f6f4; margin-bottom: 40px; padding: 48px; }
+.num { font-family: "Inter", sans-serif; font-weight: 800; }
+.pill { justify-self: start; display: inline-block; padding: 4px 18px; border-radius: 999px; background: #1d1d1f; color: #fff; font-weight: 900; font-size: 26px; letter-spacing: .04em; }
+.nw { white-space: nowrap; }
+mark { background: linear-gradient(transparent 58%, #fff27a 58%); color: inherit; padding: 0 2px; }
+.root { margin-top: 26px; padding: 22px 28px; border-radius: 16px; background: #1d1d1f; color: #fff; text-align: center; font-weight: 900; font-size: 28px; line-height: 1.5; }
+.root mark { background: none; color: #fff27a; padding: 0; }
+
+/* ---------- 1. ブランディング・リブランディング・リニューアルの違い（行の高さを3列でそろえる） ---------- */
+.diff { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(7, auto); column-gap: 20px; }
+.dcol { display: grid; grid-row: span 7; grid-template-rows: subgrid; background: #fff; border: 2px solid #e4e4e4; border-radius: 18px; padding: 26px 22px 24px; }
+.dcol dt { margin-top: 18px; padding-top: 14px; border-top: 2px dashed #d6d6d6; font-weight: 900; font-size: 22px; color: #6b6b6b; letter-spacing: .06em; }
+.dcol dt:first-of-type { border-top: 0; padding-top: 0; }
+.dcol dd { margin-top: 6px; font-weight: 700; font-size: 25px; line-height: 1.5; }
+.dcol.main { background: #2fae7a; border-color: #2fae7a; color: #fff; }
+.dcol.main .pill { background: #fff; color: #145c3f; }
+.dcol.main dt { color: #d9f5e8; border-top-color: rgba(255, 255, 255, .45); }
+.dcol.main dd { color: #fff; }
+.dcol.main mark { background: #fff27a; color: #145c3f; padding: 0 6px; border-radius: 4px; }
+
+/* ---------- 2. 残すもの・変えてよいもの ---------- */
+.kc { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto; column-gap: 20px; }
+.kcol { display: grid; grid-row: span 3; grid-template-rows: subgrid; border-radius: 18px; overflow: hidden; background: #fff; border: 2px solid #e4e4e4; }
+.khead { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; padding: 20px 26px; font-weight: 900; font-size: 32px; line-height: 1.3; }
+.khead small { flex-shrink: 0; padding: 4px 14px; border-radius: 999px; font-size: 22px; letter-spacing: .04em; }
+.keep .khead { background: #2fae7a; color: #fff; }
+.keep .khead small { background: #fff27a; color: #145c3f; }
+.change .khead { background: #ececea; }
+.kcol ul { list-style: none; padding: 22px 26px 6px; }
+.kcol li { position: relative; padding: 0 0 14px 34px; font-weight: 700; font-size: 26px; line-height: 1.5; }
+.kcol li::before { content: ""; position: absolute; left: 4px; top: 13px; width: 16px; height: 16px; border-radius: 50%; }
+.keep li::before { background: #2fae7a; }
+.change li::before { background: #b5b5b5; }
+.judge { margin: 0 26px 24px; padding: 16px 20px; border-radius: 12px; background: #f6f6f4; font-weight: 700; font-size: 24px; line-height: 1.5; }
+.judge span { display: block; font-weight: 900; font-size: 22px; color: #6b6b6b; letter-spacing: .06em; }
+.keep .judge { background: #e6f6ee; }
+.keep .judge span { color: #145c3f; }
+
+/* ---------- 3. ともいきで手を付けた順番と、3年半のあと ---------- */
+.order { display: grid; grid-template-columns: 1fr 44px 1fr 44px 1fr; align-items: stretch; }
+.ostep { background: #fff; border: 2px solid #e4e4e4; border-radius: 16px; padding: 22px 20px 22px; }
+.ostep .head { display: flex; align-items: center; gap: 12px; }
+.ostep .n { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; background: #1d1d1f; color: #fff; font-size: 26px; }
+.ostep .when { font-weight: 900; font-size: 22px; color: #6b6b6b; letter-spacing: .04em; }
+.ostep h3 { margin-top: 14px; font-weight: 900; font-size: 32px; line-height: 1.3; }
+.ostep p.what { margin-top: 10px; font-weight: 700; font-size: 23px; line-height: 1.55; color: #4a4a4a; }
+.ostep.first { background: #2fae7a; border-color: #2fae7a; color: #fff; }
+.ostep.first .n { background: #fff27a; color: #145c3f; }
+.ostep.first .when, .ostep.first p.what { color: #fff; }
+.arrow { position: relative; }
+.arrow::after { content: ""; position: absolute; left: 50%; top: 50%; margin: -16px 0 0 -9px; border-left: 20px solid #1d1d1f; border-top: 16px solid transparent; border-bottom: 16px solid transparent; }
+.why { margin-top: 18px; padding: 16px 22px; border-left: 6px solid #2fae7a; background: #fff; border-radius: 0 12px 12px 0; font-weight: 700; font-size: 24px; line-height: 1.6; }
+.why b { font-weight: 900; }
+.result { margin-top: 22px; padding: 22px 26px 24px; border-radius: 16px; background: #1d1d1f; color: #fff; }
+.result .rl { font-weight: 900; font-size: 24px; color: #d6d6d6; }
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 14px; }
+.nums div { padding: 14px 16px; border-radius: 12px; background: #2c2c2e; }
+.nums span { display: block; font-weight: 700; font-size: 22px; color: #d6d6d6; }
+.nums b { display: block; margin-top: 4px; font-weight: 900; font-size: 30px; color: #fff27a; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<!-- 1. 違い（本文「リブランディングとは？」の表と、その下の一文から） -->
+<div class="art" data-out="rebranding-diff">
+  <div class="diff">
+    <dl class="dcol"><dd class="pill">ブランディング</dd>
+      <dt>出発点</dt><dd>選ばれる理由が、まだ言葉や形になっていない</dd>
+      <dt>決めること</dt><dd>選ばれる理由と、その伝え方</dd>
+      <dt>主に変わるもの</dt><dd>理念の言葉、ロゴ、サイトなど全体</dd></dl>
+    <dl class="dcol main"><dd class="pill">リブランディング</dd>
+      <dt>出発点</dt><dd>すでにある名前・ロゴ・評判</dd>
+      <dt>決めること</dt><dd><mark>何を残し、</mark><br><mark>何を変えるか</mark></dd>
+      <dt>主に変わるもの</dt><dd>伝え方。会社の軸は残すことが多い</dd></dl>
+    <dl class="dcol"><dd class="pill">リニューアル</dd>
+      <dt>出発点</dt><dd>今ある<span class="nw">見た目</span>や仕組み</dd>
+      <dt>決めること</dt><dd>新しいデザインや機能</dd>
+      <dt>主に変わるもの</dt><dd>見た目・使い勝手</dd></dl>
+  </div>
+  <p class="root">リニューアルとの境目は、<mark>「何を残すか」</mark>を決め直すかどうか</p>
+</div>
+
+<!-- 2. 残すもの・変えてよいもの（本文「変えていいもの・変えてはいけないもの」の表と、その上の一文から） -->
+<div class="art" data-out="rebranding-keep-change">
+  <div class="kc">
+    <div class="kcol keep">
+      <p class="khead"><small>先に決める</small>残すことが多いもの</p>
+      <ul><li>理念・創業の想い</li><li>お客様との約束</li><li>長く親しまれてきた名前・ロゴの原型・キャラクター</li></ul>
+      <p class="judge"><span>判断の目安</span>お客様と社員が、会社を思い出す手がかりになっているか</p>
+    </div>
+    <div class="kcol change">
+      <p class="khead">変えてよいことが多いもの</p>
+      <ul><li>ばらばらになった色・書体・ロゴの細部</li><li>今の事業に合わなくなった説明や言い回し</li><li>Webサイト・名刺・看板</li></ul>
+      <p class="judge"><span>判断の目安</span>今の会社の実際と、ずれていないか</p>
+    </div>
+  </div>
+  <p class="root">残すものが決まれば、<mark>変えてよいもの</mark>は自然に見えてくる</p>
+</div>
+
+<!-- 3. ともいきで手を付けた順番と、3年半のあと（本文「エニィの現場から」の「手を付けた順番」「何が変わったか」と、「失敗しないための4つのこと」の 2・3 から）
+     2 の「社内向けのポータルサイト」を 3 より前に置いたのは、エニィのブログに挙がっている順番から（【要確認】） -->
+<div class="art" data-out="rebranding-order">
+  <div class="order">
+    <div class="ostep first"><div class="head"><span class="n num">1</span><p class="when">最初に</p></div><h3>土台を整える</h3><p class="what">2021年。グループと事業のロゴ（計8つ）と、グループのサイト</p></div>
+    <span class="arrow" aria-hidden="true"></span>
+    <div class="ostep"><div class="head"><span class="n num">2</span><p class="when">次に</p></div><h3>社内へ</h3><p class="what">社内向けのポータルサイト。理念や行動指針が少しずつ浸透</p></div>
+    <span class="arrow" aria-hidden="true"></span>
+    <div class="ostep"><div class="head"><span class="n num">3</span><p class="when">それから</p></div><h3>お客様へ</h3><p class="what">広報誌と、<span class="nw">口コミの対策</span><span class="nw">（Googleマップ）</span></p></div>
+  </div>
+  <p class="why">口コミや公式LINEの改善より、<b>土台が先</b>。<span class="nw">「穴の空いたバケツに水を入れる」</span>ことにしないため</p>
+  <div class="result">
+    <p class="rl">ロゴとサイトから始めた、3年半の取り組みのあと<span class="nw">（Googleマップの対策や広報誌も含む）</span></p>
+    <div class="nums">
+      <div><span>新患数</span><b>月60人 → 90人</b></div>
+      <div><span>Googleの口コミ数</span><b>21件 → 43件</b></div>
+      <div><span>口コミの評価</span><b>3.8 → 4.7</b></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

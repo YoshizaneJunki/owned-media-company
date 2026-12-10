@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>#68 伴走支援とは 記事内の図（11/24）</title>
+<!--
+  記事 #68「伴走支援とは？「納品して終わり」の外注と何が違うのか」の本文に入れる図の元データ。サイトには載せない。
+  図の中の言葉は、記事の本文と表の言葉だけを使う（新しい事実を足さない）。
+  色：サイトの黒・灰色＋サムネイル A のコーラル（濃いめ #d6402f・薄い #ffe5e1）を少しだけ。書体は Noto Sans JP。
+  キャラクター：2 の図に 1 鍵と？（困りごとを分けずに話す）、3 の図に 2 ストライク（8年のあと）
+  書き出し：node design/thumbs/render.mjs design/figures/068-accompanying-support.html design/images/figures --scale=1.36 --with-1x --lossless
+  幅 1000px、いちばん小さい文字 22px
+  12/11 結論の帯の言葉に●を足した（12/4 MTG「大事な言葉の上に●」。release/20261211-drafts-mtg/add_fig_dots.py）
+  12/11 1 の図の見出し「伴走支援」を赤い枠の上下の真ん中に（吉実さん）。このときは別のフォルダに書き出し、bansou-diff だけを差し替えた（release/20261211-068/fix_fig.py）
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root { --ac: #d6402f; --ac-dk: #8f2417; --ac-lt: #ffe5e1; --hl: #ffb3a8; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #888; font-family: "Noto Sans JP", sans-serif; color: #1d1d1f; }
+p, h3, li, dd { word-break: auto-phrase; text-wrap: pretty; }
+.nw { white-space: nowrap; }
+.art { position: relative; width: 1000px; background: #f6f6f4; margin-bottom: 40px; padding: 48px; }
+.num { font-family: "Inter", sans-serif; font-weight: 800; }
+.root { margin-top: 26px; padding: 22px 28px; border-radius: 16px; background: #1d1d1f; color: #fff; text-align: center; font-weight: 900; font-size: 28px; line-height: 1.5; }
+.root mark { background: none; color: var(--hl); }
+.chara { width: 100%; height: auto; display: block; }
+
+/* ---------- 1. 外注と伴走支援の違い ---------- */
+.diff { display: grid; grid-template-columns: 170px 1fr 1fr; gap: 12px; }
+.diff .h { display: flex; align-items: center; justify-content: center; padding: 16px 20px; border-radius: 14px; font-weight: 900; font-size: 28px; text-align: center; line-height: 1.3; }
+/* 12/11 吉實さん「「伴走支援」のテキストをこの赤枠の中央に」：左の見出しが2行で行の高さが伸び、右の1行の文字が上に寄っていた → 枠の中で上下の真ん中に */
+.diff .h.sub { background: #ececea; }
+.diff .h.main { background: var(--ac); color: #fff; }
+.diff .lb { display: flex; align-items: center; font-weight: 900; font-size: 24px; color: #6b6b6b; }
+.diff .c { padding: 16px 22px; border-radius: 14px; background: #fff; border: 2px solid #e4e4e4; font-weight: 700; font-size: 25px; line-height: 1.45; }
+.diff .c.main { background: var(--ac-lt); border-color: var(--ac-lt); }
+
+/* ---------- 2. 頼むときの進め方（キャラクター 1） ---------- */
+.steps { display: grid; grid-template-columns: 220px 1fr; gap: 26px; align-items: center; }
+.slist { display: grid; gap: 14px; }
+.st { display: grid; grid-template-columns: 52px 1fr; gap: 18px; align-items: center; background: #fff; border: 2px solid #e4e4e4; border-radius: 16px; padding: 16px 22px; }
+.st .n { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: var(--ac); color: #fff; font-size: 26px; }
+.st h3 { font-weight: 900; font-size: 28px; line-height: 1.35; }
+.st p { margin-top: 4px; font-weight: 700; font-size: 22px; line-height: 1.5; color: #4a4a4a; }
+
+/* ---------- 3. サイシードとの8年（キャラクター 2） ---------- */
+.start { display: flex; align-items: center; gap: 16px; padding: 18px 24px; border-radius: 16px; background: #fff; border: 2px solid #e4e4e4; }
+.start .lb { flex-shrink: 0; padding: 4px 16px; border-radius: 999px; background: #1d1d1f; color: #fff; font-weight: 900; font-size: 22px; }
+.start p { font-weight: 900; font-size: 27px; line-height: 1.4; }
+.phases { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; position: relative; }
+.ph { background: #fff; border: 2px solid #e4e4e4; border-radius: 16px; padding: 18px 16px 20px; border-top: 8px solid var(--ac); }
+.ph .head { display: flex; align-items: center; gap: 10px; }
+.ph .n { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%; background: var(--ac); color: #fff; font-size: 22px; }
+.ph h3 { font-weight: 900; font-size: 26px; line-height: 1.3; }
+.ph p { margin-top: 10px; font-weight: 700; font-size: 22px; line-height: 1.5; color: #4a4a4a; }
+.result { display: grid; grid-template-columns: 1fr 150px; column-gap: 18px; align-items: end; margin-top: 18px; padding: 22px 26px 24px; border-radius: 16px; background: #1d1d1f; color: #fff; }
+.result .rl { font-weight: 900; font-size: 24px; color: #d6d6d6; }
+.result .big { margin-top: 6px; font-weight: 900; font-size: 36px; line-height: 1.3; }
+.result .big mark { background: none; color: var(--hl); }
+.result .note { margin-top: 6px; font-weight: 700; font-size: 22px; color: #bdbdbd; }
+.result .chara { grid-column: 2; grid-row: 1 / span 3; width: 150px; margin-bottom: -6px; }
+/* 12/4 MTG：大事な言葉の上に●（サムネイルと同じく1文字ずつ。図は本文の幅 680px に縮むので、サムネイルより少し大きく .24em。
+   帯は行の高さに余白があり、文字の上端が下がるので、上へ -.2em） */
+.dots i { position: relative; font-style: normal; }
+.dots i::before { content: ''; position: absolute; left: 50%; top: -.2em; width: .24em; height: .24em; transform: translateX(-50%); border-radius: 50%; background: currentColor; }
+</style>
+</head>
+<body>
+
+<!-- 1. 外注と伴走支援の違い（本文 H2-1 の表と、マラソンの伴走者のたとえから） -->
+<div class="art" data-out="bansou-diff">
+  <div class="diff">
+    <span></span><p class="h sub">「納品して終わり」の外注</p><p class="h main">伴走支援</p>
+    <p class="lb">始まり</p><p class="c">頼まれたものを作る</p><p class="c main">何が課題かから、一緒に考える</p>
+    <p class="lb">関わる期間</p><p class="c">納品まで</p><p class="c main">納品したあとも</p>
+    <p class="lb">決めること</p><p class="c">仕様と納期</p><p class="c main">目的と優先順位</p>
+    <p class="lb">成果の見方</p><p class="c">約束どおりに納めたか</p><p class="c main">事業が前に進んだか</p>
+    <p class="lb">社内に<br>残るもの</p><p class="c">成果物</p><p class="c main">成果物と、考え方や判断の基準</p>
+  </div>
+  <p class="root">走るのは経営者。<mark><span class="dots"><i>隣</i><i>で</i><i>一</i><i>緒</i><i>に</i><i>走</i><i>る</i></span></mark>のが伴走支援</p>
+</div>
+
+<!-- 2. 頼むときの進め方（本文 H2-4 の番号付きリストと、各ステップの本文から。キャラクターは 1 鍵と？） -->
+<div class="art" data-out="bansou-steps">
+  <div class="steps">
+    <img class="chara" src="../images/characters/aman-1-key-question.png" alt="">
+    <div class="slist">
+      <div class="st"><span class="n num">1</span><div><h3>困りごとを、分けずに話す</h3><p>デザイン、採用、営業と分ける前に、気になっていることを全部</p></div></div>
+      <div class="st"><span class="n num">2</span><div><h3>最初の仕事で、一緒に走れる相手かを見る</h3><p>提案の出し方、話の聞き方、手の動かし方</p></div></div>
+      <div class="st"><span class="n num">3</span><div><h3>見直す頻度と、成果の見方を決める</h3><p>月に1回など。何が前に進めばよいか</p></div></div>
+      <div class="st"><span class="n num">4</span><div><h3>社内に残すものを決めておく</h3><p>考え方、使い方の決まり、判断の基準</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. サイシードとの8年（本文「エニィの現場から」から。キャラクターは 2 ストライク） -->
+<div class="art" data-out="bansou-saiseed">
+  <div class="start"><span class="lb">始まり</span><p>「デザイン面で困っているんで手伝ってほしいです」</p></div>
+  <div class="phases">
+    <div class="ph"><div class="head"><span class="n num">1</span><h3>サービスの立ち上げ</h3></div><p>毎週1回オフィスに伺い、想いを聞く。サービスサイトは1ページずつ</p></div>
+    <div class="ph"><div class="head"><span class="n num">2</span><h3>営業</h3></div><p>営業提案のデザインを作り、営業にも同行</p></div>
+    <div class="ph"><div class="head"><span class="n num">3</span><h3>展示会と採用</h3></div><p>展示会のブースとパンフレット、採用イベントとパンフレット</p></div>
+    <div class="ph"><div class="head"><span class="n num">4</span><h3>デザインの汎用化</h3></div><p>積み重ねた知恵を、どのサービスにも使えるデザインにまとめる</p></div>
+  </div>
+  <div class="result">
+    <img class="chara" src="../images/characters/aman-2-bowling-strike.png" alt="">
+    <p class="rl">8年のあいだに</p>
+    <p class="big">5人ほど → <mark>50人を超える体制</mark>に</p>
+    <p class="note">事業全体の成長。デザインだけの成果ではない</p>
+  </div>
+</div>
+
+</body>
+</html>

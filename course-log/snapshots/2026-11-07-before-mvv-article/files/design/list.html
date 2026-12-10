@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>記事一覧｜Web集客ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ移動</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">
+      <span class="logo-main">Web集客ノート</span>
+      <span class="logo-sub">会社の魅力を見つけ、伝え、育てる編集室</span>
+    </a>
+    <nav class="gnav" id="gnav" aria-label="メインメニュー">
+      <a href="list.html?cat=site">サイト改善</a>
+      <a href="list.html?cat=send">情報発信</a>
+      <a href="list.html?cat=learn">学び・実践</a>
+      <a href="list.html?cat=field">制作現場</a>
+      <a href="index.html#about">エニィについて</a>
+      <a class="btn btn-accent gnav-cta" href="https://any-inc.jp/contact/">Web集客・情報発信について相談する</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-accent btn-sm header-cta" href="https://any-inc.jp/contact/">Web集客・情報発信について相談する</a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="gnav" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="list-head" aria-labelledby="list-title">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="index.html">トップ</a><span aria-hidden="true">›</span>
+        <a href="list.html" data-crumb-list hidden>記事一覧</a><span aria-hidden="true" data-crumb-list hidden>›</span>
+        <span aria-current="page" data-list-crumb>記事一覧</span>
+      </nav>
+      <h1 class="list-title" id="list-title" data-list-title>記事一覧</h1>
+      <p class="list-lead" data-list-lead>すべての記事を、新しい順に並べています。</p>
+
+      <div class="search-block list-search">
+        <form class="search-form" role="search" action="list.html" method="get">
+          <label class="visually-hidden" for="search-q">キーワードで探す</label>
+          <div class="search-field">
+            <input class="search-input" id="search-q" type="search" name="q" placeholder="キーワードで検索" autocomplete="off" enterkeyhint="search">
+            <button class="search-submit" type="submit" aria-label="検索する">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+            </button>
+          </div>
+        </form>
+        <ul class="search-keywords" aria-label="キーワードの例">
+          <li><a class="search-chip" href="list.html?tag=contact" data-tag="contact">問い合わせ</a></li>
+          <li><a class="search-chip" href="list.html?tag=form" data-tag="form">フォーム</a></li>
+          <li><a class="search-chip" href="list.html?tag=analytics" data-tag="analytics">アクセス解析</a></li>
+          <li><a class="search-chip" href="list.html?tag=strength" data-tag="strength">強み</a></li>
+          <li><a class="search-chip" href="list.html?tag=website" data-tag="website">ホームページ</a></li>
+          <li><a class="search-chip" href="list.html?tag=update" data-tag="update">更新</a></li>
+          <li><a class="search-chip" href="list.html?tag=roles" data-tag="roles">役割分担</a></li>
+          <li><a class="search-chip" href="list.html?tag=design" data-tag="design">デザイン</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-base list-body" aria-label="記事の一覧">
+    <div class="container">
+      <nav class="filter-bar" aria-label="カテゴリー">
+        <span class="filter-label">カテゴリー</span>
+        <a class="filter-btn" href="list.html" data-cat="">すべて</a>
+        <a class="filter-btn" href="list.html?cat=site" data-cat="site"><span class="dot dot-site" aria-hidden="true"></span>サイト改善</a>
+        <a class="filter-btn" href="list.html?cat=send" data-cat="send"><span class="dot dot-send" aria-hidden="true"></span>情報発信</a>
+        <a class="filter-btn" href="list.html?cat=learn" data-cat="learn"><span class="dot dot-learn" aria-hidden="true"></span>学び・実践</a>
+        <a class="filter-btn" href="list.html?cat=field" data-cat="field"><span class="dot dot-field" aria-hidden="true"></span>制作現場</a>
+      </nav>
+      <p class="list-count" data-list-count aria-live="polite">33件の記事</p>
+
+      <ul class="card-grid" data-list-grid>
+        <li class="card" data-cat="site" data-tags="contact form website" data-worries="inquiry" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/form-route.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-site">サイト改善</span><time class="card-date" datetime="2026-11-05">2026.11.05</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">問い合わせフォームまでの道筋を見直す｜読む人が迷う場所の見つけ方</a></h2>
+            <p class="card-text">スマートフォンで実際にたどりながら、案内の位置と言葉を確かめる手順を紹介します。</p>
+            <p class="card-worries">関連する悩み：問い合わせが増えない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="send" data-tags="strength" data-worries="strength" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/strength-words.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-send">情報発信</span><time class="card-date" datetime="2026-11-04">2026.11.04</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">自社の強みを言葉にする｜お客様の「頼んだ理由」から見つける</a></h2>
+            <p class="card-text">社内では当たり前すぎて見えない良さを、お客様の言葉から拾い上げる方法をまとめます。</p>
+            <p class="card-worries">関連する悩み：自社の強みが伝わらない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="learn" data-tags="analytics" data-worries="start inquiry" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/first-3-numbers.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-learn">学び・実践</span><time class="card-date" datetime="2026-11-02">2026.11.02</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">Web担当者でなくても読める、アクセス解析で最初に見る3つの数字</a></h2>
+            <p class="card-text">専門用語をできるだけ使わずに、毎月確かめたい数字と見方を整理します。</p>
+            <p class="card-worries">関連する悩み：何から始めればよいか分からない／問い合わせが増えない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="send" data-tags="update roles website" data-worries="time" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/busy-update-steps.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-send">情報発信</span><time class="card-date" datetime="2026-10-30">2026.10.30</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">兼務でも続く、ホームページ更新の段取りと役割分担</a></h2>
+            <p class="card-text">更新が止まらないように、誰が・いつ・何を書くかを決める考え方を紹介します。</p>
+            <p class="card-worries">関連する悩み：更新する人や時間が足りない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="field" data-tags="design strength" data-worries="strength inquiry" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/break-down-unclear.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-field">制作現場</span><time class="card-date" datetime="2026-10-28">2026.10.28</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">「伝わらない」を分解する｜言葉・デザイン・実装の3つの視点</a></h2>
+            <p class="card-text">制作の現場で、伝わらない原因をどう切り分けているかを紹介します。</p>
+            <p class="card-worries">関連する悩み：自社の強みが伝わらない／問い合わせが増えない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="learn" data-tags="update roles" data-worries="time start" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/inhouse-learning.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-learn">学び・実践</span><time class="card-date" datetime="2026-10-26">2026.10.26</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">社内で更新できるようになるまでの学び方｜任せる部分と自分たちでやる部分</a></h2>
+            <p class="card-text">外部に任せる部分と社内で担う部分の分け方と、身につける順番を整理します。</p>
+            <p class="card-worries">関連する悩み：更新する人や時間が足りない／何から始めればよいか分からない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="site" data-tags="website design" data-worries="inquiry" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/mobile-hard-to-read.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-site">サイト改善</span><time class="card-date" datetime="2026-10-24">2026.10.24</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">スマートフォンで見づらいホームページの直し方｜まず確かめる5つの点</a></h2>
+            <p class="card-text">文字の大きさ、ボタンの押しやすさなど、スマートフォンで確かめたい点をまとめます。</p>
+            <p class="card-worries">関連する悩み：問い合わせが増えない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="send" data-tags="strength" data-worries="strength" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/customer-voice.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-send">情報発信</span><time class="card-date" datetime="2026-10-21">2026.10.21</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">お客様の声の集め方と載せ方｜許可の取り方から書き方まで</a></h2>
+            <p class="card-text">頼み方、聞く項目、掲載の許可の取り方まで、お客様の声を載せる手順を紹介します。</p>
+            <p class="card-worries">関連する悩み：自社の強みが伝わらない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="learn" data-tags="website" data-worries="inquiry start" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/google-business-profile.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-learn">学び・実践</span><time class="card-date" datetime="2026-10-18">2026.10.18</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">Googleビジネスプロフィールの始め方｜地域で見つけてもらうために</a></h2>
+            <p class="card-text">登録の手順と、最初に整えておきたい項目を順に紹介します。</p>
+            <p class="card-worries">関連する悩み：問い合わせが増えない／何から始めればよいか分からない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="site" data-tags="contact form website analytics" data-worries="inquiry start" data-people="yamada sato">
+          <div class="thumb has-image"><img src="images/thumbs/five-causes.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-site">サイト改善</span><time class="card-date" datetime="2026-10-15">2026.10.15</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">ホームページから問い合わせが来ない5つの原因と、確かめる順番</a></h2>
+            <p class="card-text">見つけてもらう、内容が伝わる、問い合わせる。どこで止まっているかによって、見直すところは変わります。</p>
+            <p class="card-worries">関連する悩み：問い合わせが増えない／何から始めればよいか分からない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="field" data-tags="website" data-worries="start" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/estimate-check.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-field">制作現場</span><time class="card-date" datetime="2026-10-14">2026.10.14</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">ホームページ制作の見積もりの見方｜項目ごとに何が含まれるか</a></h2>
+            <p class="card-text">見積もりによく出てくる項目と、比べるときに確かめたい点を整理します。</p>
+            <p class="card-worries">関連する悩み：何から始めればよいか分からない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="site" data-tags="website strength design" data-worries="strength inquiry" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/first-view.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-site">サイト改善</span><time class="card-date" datetime="2026-10-11">2026.10.11</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">トップページの最初の画面で伝えること｜一文で言える会社紹介</a></h2>
+            <p class="card-text">誰の、どんな悩みに、どう応える会社か。最初の画面に置く一文の作り方です。</p>
+            <p class="card-worries">関連する悩み：自社の強みが伝わらない／問い合わせが増えない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="send" data-tags="update roles" data-worries="time" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/blog-keep-going.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-send">情報発信</span><time class="card-date" datetime="2026-10-08">2026.10.08</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">ブログが続かない理由と、続けるための小さな仕組み</a></h2>
+            <p class="card-text">書く人・ネタ・締め切りを決めて、無理なく続けるための段取りを紹介します。</p>
+            <p class="card-worries">関連する悩み：更新する人や時間が足りない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="learn" data-tags="analytics" data-worries="start inquiry" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/search-console-keywords.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-learn">学び・実践</span><time class="card-date" datetime="2026-10-05">2026.10.05</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">Search Consoleで見る、検索キーワードの確かめ方</a></h2>
+            <p class="card-text">どんな言葉で探され、表示されているかを確かめる手順をまとめます。</p>
+            <p class="card-worries">関連する悩み：何から始めればよいか分からない／問い合わせが増えない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="site" data-tags="form contact" data-worries="inquiry" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/form-fields.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-site">サイト改善</span><time class="card-date" datetime="2026-10-02">2026.10.02</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">問い合わせフォームの項目を減らすときの考え方</a></h2>
+            <p class="card-text">最初の連絡に本当に必要な項目はどれか。減らすときの考え方を紹介します。</p>
+            <p class="card-worries">関連する悩み：問い合わせが増えない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="send" data-tags="strength" data-worries="strength" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/recruit-words.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-send">情報発信</span><time class="card-date" datetime="2026-09-29">2026.09.29</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">採用ページで伝えたい、働く人の言葉の集め方</a></h2>
+            <p class="card-text">社員への聞き方と、言葉を採用ページにまとめるときの注意点を整理します。</p>
+            <p class="card-worries">関連する悩み：自社の強みが伝わらない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="field" data-tags="design roles" data-worries="time" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/design-feedback.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-field">制作現場</span><time class="card-date" datetime="2026-09-26">2026.09.26</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">デザインの修正を頼むときに、伝わる言い方</a></h2>
+            <p class="card-text">「なんとなく違う」を、制作会社に伝わる言葉に置き換える方法を紹介します。</p>
+            <p class="card-worries">関連する悩み：更新する人や時間が足りない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="learn" data-tags="analytics" data-worries="start" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/ga4-first-look.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-learn">学び・実践</span><time class="card-date" datetime="2026-09-23">2026.09.23</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">Googleアナリティクス4の画面で、最初に見る場所</a></h2>
+            <p class="card-text">初めて開いたときに迷わないよう、最初に見る画面と数字をまとめます。</p>
+            <p class="card-worries">関連する悩み：何から始めればよいか分からない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="site" data-tags="website contact" data-worries="inquiry strength" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/service-page-order.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-site">サイト改善</span><time class="card-date" datetime="2026-09-20">2026.09.20</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">サービス紹介ページの組み立て方｜読む人の疑問の順に並べる</a></h2>
+            <p class="card-text">料金、流れ、事例など、読む人が知りたい順に情報を並べる考え方です。</p>
+            <p class="card-worries">関連する悩み：問い合わせが増えない／自社の強みが伝わらない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="send" data-tags="roles update" data-worries="time start" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/sns-and-website.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-send">情報発信</span><time class="card-date" datetime="2026-09-17">2026.09.17</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">SNSとホームページの役割分担｜何をどこに書くか</a></h2>
+            <p class="card-text">それぞれに向いている情報と、行き来させるつなぎ方を整理します。</p>
+            <p class="card-worries">関連する悩み：更新する人や時間が足りない／何から始めればよいか分からない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="learn" data-tags="design" data-worries="time" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/photo-basics.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-learn">学び・実践</span><time class="card-date" datetime="2026-09-14">2026.09.14</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">写真を自分たちで撮るときの基本｜明るさと構図</a></h2>
+            <p class="card-text">スマートフォンでも見栄えよく撮るための、明るさと構図の基本を紹介します。</p>
+            <p class="card-worries">関連する悩み：更新する人や時間が足りない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="field" data-tags="website form" data-worries="start" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/prelaunch-checklist.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-field">制作現場</span><time class="card-date" datetime="2026-09-11">2026.09.11</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">ホームページの公開前に確かめる10の項目</a></h2>
+            <p class="card-text">リンク切れ、フォームの送信、スマートフォンの表示など、公開前の確認をまとめます。</p>
+            <p class="card-worries">関連する悩み：何から始めればよいか分からない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="site" data-tags="website analytics" data-worries="inquiry" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/slow-site.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-site">サイト改善</span><time class="card-date" datetime="2026-09-08">2026.09.08</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">表示が遅いホームページの見つけ方と、まずできること</a></h2>
+            <p class="card-text">表示の速さを確かめる方法と、手軽にできる見直しを紹介します。</p>
+            <p class="card-worries">関連する悩み：問い合わせが増えない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="send" data-tags="update" data-worries="time" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/news-section.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-send">情報発信</span><time class="card-date" datetime="2026-09-05">2026.09.05</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">お知らせ欄を活かす｜更新が止まって見えないために</a></h2>
+            <p class="card-text">何を、どのくらいの間隔で載せるとよいか。お知らせ欄の使い方です。</p>
+            <p class="card-worries">関連する悩み：更新する人や時間が足りない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="learn" data-tags="update" data-worries="time strength" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/readable-writing.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-learn">学び・実践</span><time class="card-date" datetime="2026-09-02">2026.09.02</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">社内で文章を書くときの、読みやすさの基本</a></h2>
+            <p class="card-text">一文の長さ、見出しの付け方など、社内で共有できる書き方の基本です。</p>
+            <p class="card-worries">関連する悩み：更新する人や時間が足りない／自社の強みが伝わらない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="field" data-tags="website design" data-worries="start" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/renewal-keep-change.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-field">制作現場</span><time class="card-date" datetime="2026-08-30">2026.08.30</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">ホームページのリニューアルで、残すものと変えるもの</a></h2>
+            <p class="card-text">よく見られているページや検索での評価を残しながら作り直す考え方です。</p>
+            <p class="card-worries">関連する悩み：何から始めればよいか分からない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="site" data-tags="contact form" data-worries="inquiry" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/phone-or-form.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-site">サイト改善</span><time class="card-date" datetime="2026-08-27">2026.08.27</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">電話とフォーム、どちらの問い合わせを増やすか</a></h2>
+            <p class="card-text">お客様と自社の事情から、増やしたい連絡の方法を決める考え方を紹介します。</p>
+            <p class="card-worries">関連する悩み：問い合わせが増えない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="send" data-tags="strength contact" data-worries="strength inquiry" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/case-study-writing.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-send">情報発信</span><time class="card-date" datetime="2026-08-24">2026.08.24</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">事例ページの書き方｜相談・提案・決め手の3つで書く</a></h2>
+            <p class="card-text">選ばれた理由が伝わる事例の書き方を、3つの項目で整理します。</p>
+            <p class="card-worries">関連する悩み：自社の強みが伝わらない／問い合わせが増えない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="learn" data-tags="analytics update" data-worries="start time" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/monthly-numbers.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-learn">学び・実践</span><time class="card-date" datetime="2026-08-21">2026.08.21</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">ホームページの数字を毎月記録する、かんたんな表の作り方</a></h2>
+            <p class="card-text">毎月同じ数字を残すための、表の作り方と記録の手順を紹介します。</p>
+            <p class="card-worries">関連する悩み：何から始めればよいか分からない／更新する人や時間が足りない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="field" data-tags="roles" data-worries="time start" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/materials-for-agency.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-field">制作現場</span><time class="card-date" datetime="2026-08-18">2026.08.18</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">制作会社に渡す資料のまとめ方｜打ち合わせを短くする</a></h2>
+            <p class="card-text">会社の情報、写真、参考サイトなど、先にまとめておくと進めやすい資料です。</p>
+            <p class="card-worries">関連する悩み：更新する人や時間が足りない／何から始めればよいか分からない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="site" data-tags="contact website" data-worries="inquiry" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/faq-page.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-site">サイト改善</span><time class="card-date" datetime="2026-08-15">2026.08.15</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">よくある質問のページの作り方｜相談前の不安に答える</a></h2>
+            <p class="card-text">集める質問の選び方と、答えの書き方、置く場所を紹介します。</p>
+            <p class="card-worries">関連する悩み：問い合わせが増えない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="send" data-tags="strength roles" data-worries="strength" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/strength-one-line.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-send">情報発信</span><time class="card-date" datetime="2026-08-12">2026.08.12</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">会社の強みを一文にする練習｜社内で話し合う進め方</a></h2>
+            <p class="card-text">社内で強みを言葉にするときの、話し合いの進め方を紹介します。</p>
+            <p class="card-worries">関連する悩み：自社の強みが伝わらない</p>
+          </div>
+        </li>
+        <li class="card" data-cat="learn" data-tags="website" data-worries="start" data-people="yamada">
+          <div class="thumb has-image"><img src="images/thumbs/glossary.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-learn">学び・実践</span><time class="card-date" datetime="2026-08-09">2026.08.09</time></div>
+            <h2 class="card-title"><a class="card-link" href="article.html">ホームページの用語集｜打ち合わせでよく出る言葉</a></h2>
+            <p class="card-text">制作や運用の打ち合わせでよく出てくる言葉を、短く説明します。</p>
+            <p class="card-worries">関連する悩み：何から始めればよいか分からない</p>
+          </div>
+        </li>
+      </ul>
+
+      <nav class="navigation pagination" aria-label="ページ送り" data-pagination hidden>
+        <h2 class="screen-reader-text">ページ送り</h2>
+        <div class="nav-links"></div>
+      </nav>
+
+      <div class="list-empty" data-list-empty hidden>
+        <p class="list-empty-title">記事が見つかりませんでした</p>
+        <p class="list-empty-text">別のキーワードで探すか、<a href="list.html">すべての記事</a>から探してください。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-base" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="contact">
+        <div>
+          <h2 class="contact-title" id="contact-title">Web集客・情報発信のご相談</h2>
+          <p class="contact-text">ホームページの見直しから、日々の情報発信、社内で更新を続ける体制づくりまで。エニィの制作・運用支援について、ご相談いただけます。</p>
+          <p class="contact-topics-label" id="contact-topics-label">ご相談の例</p>
+          <ul class="contact-topics" aria-labelledby="contact-topics-label">
+            <li>ホームページの見直し</li>
+            <li>強みを伝える言葉づくり</li>
+            <li>情報発信の進め方</li>
+            <li>社内での更新・運用</li>
+          </ul>
+        </div>
+        <div class="contact-action">
+          <a class="btn btn-inverse btn-lg" href="https://any-inc.jp/contact/">Web集客・情報発信について相談する <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-logo">Web集客ノート</p>
+        <p>会社の魅力を見つけ、伝え、育てる編集室</p>
+        <p>運営：株式会社エニィ</p>
+      </div>
+      <nav class="footer-links" aria-label="フッターメニュー">
+        <div>
+          <p class="footer-links-head">カテゴリー</p>
+          <ul>
+            <li><a href="list.html?cat=site">サイト改善</a></li>
+            <li><a href="list.html?cat=send">情報発信</a></li>
+            <li><a href="list.html?cat=learn">学び・実践</a></li>
+            <li><a href="list.html?cat=field">制作現場</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-links-head">このメディアについて</p>
+          <ul>
+            <li><a href="index.html#about">エニィについて</a></li>
+            <li><a href="index.html#contact">相談への案内</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="copyright">© 株式会社エニィ</p>
+  </div>
+</footer>
+
+
+
+</body>
+</html>

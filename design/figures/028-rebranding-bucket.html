@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>#28 リブランディングとは 図「穴の空いたバケツ」（12/3）</title>
+<!--
+  記事 #28 の「リブランディングで失敗しないための4つのこと」2 に足す図（12/3 阿萬さんのフィードバック「穴の空いたバケツに水を入れる、を図にしてほしい」）。サイトには載せない。
+  公開済みの記事に足す図なので、028-rebranding.html（公開中の図4枚）とは別のファイルにした。
+  図の中の言葉は、本文の言葉だけ：「口コミや広告で人を集めても、受け止める土台がなければ続きません」「集客の改善より先に、ロゴとサイトを整えました」
+  「穴の空いたバケツ」「土台が先」（見出し「集客の施策より、土台が先」）、蛇口の3つは「Googleの口コミや公式LINEの改善」「口コミや広告」から。
+  阿萬さんの資料（蛇口 → スクールサイト → 成約）の「成約」「CVR」「開封率」は本文にないので入れていない。
+  色：028-rebranding.html と同じ（黒・灰色＋緑 #2fae7a・#145c3f・薄い黄色 #fff27a）。水だけ薄い青。
+  書き出し：node design/thumbs/render.mjs design/figures/028-rebranding-bucket.html design/images/figures --scale=1.36 --with-1x --lossless
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #888; font-family: "Noto Sans JP", sans-serif; color: #1d1d1f; }
+p { word-break: auto-phrase; text-wrap: pretty; }
+.art { position: relative; width: 1000px; background: #f6f6f4; margin-bottom: 40px; padding: 48px; }
+.nw { white-space: nowrap; }
+.root { margin-top: 26px; padding: 22px 28px; border-radius: 16px; background: #1d1d1f; color: #fff; text-align: center; font-weight: 900; font-size: 28px; line-height: 1.5; }
+.root mark { background: none; color: #fff27a; padding: 0; }
+
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.panel { display: grid; grid-template-rows: auto 1fr auto; background: #fff; border: 2px solid #e4e4e4; border-radius: 18px; padding: 22px 20px 24px; }
+.panel .head { justify-self: start; padding: 6px 18px; border-radius: 999px; background: #ececea; font-weight: 900; font-size: 26px; line-height: 1.35; }
+.panel.good { background: #e6f6ee; border-color: #2fae7a; }
+.panel.good .head { background: #2fae7a; color: #fff; }
+.panel svg { display: block; width: 100%; height: auto; margin-top: 14px; }
+.panel svg text { font-family: "Noto Sans JP", sans-serif; font-weight: 700; }
+.panel .cap { margin-top: 12px; font-weight: 700; font-size: 24px; line-height: 1.55; }
+.panel .cap b { font-weight: 900; }
+.panel.good .cap b { color: #145c3f; }
+</style>
+</head>
+<body>
+
+<div class="art" data-out="rebranding-bucket">
+  <div class="ba">
+    <!-- 左：穴の空いたバケツ -->
+    <div class="panel">
+      <p class="head">集客の手を、先に打つ</p>
+      <svg viewBox="0 0 400 330" aria-hidden="true">
+        <defs>
+          <g id="faucet">
+            <rect x="-6" y="34" width="12" height="16" fill="#8f99a3"/>
+            <rect x="-16" y="30" width="32" height="8" rx="4" fill="#6f7882"/>
+            <rect x="-18" y="48" width="54" height="16" rx="8" fill="#8f99a3"/>
+            <rect x="20" y="56" width="16" height="20" rx="4" fill="#8f99a3"/>
+          </g>
+        </defs>
+        <text x="70" y="22" font-size="23" text-anchor="middle" fill="#4a4a4a">口コミ</text>
+        <text x="175" y="22" font-size="23" text-anchor="middle" fill="#4a4a4a">広告</text>
+        <text x="280" y="22" font-size="23" text-anchor="middle" fill="#4a4a4a">公式LINE</text>
+        <use href="#faucet" x="70"/><use href="#faucet" x="175"/><use href="#faucet" x="280"/>
+        <!-- 取っ手 -->
+        <path d="M74,160 Q200,104 326,160" fill="none" stroke="#4a4a4a" stroke-width="5"/>
+        <!-- 水の流れ -->
+        <rect x="93" y="76" width="10" height="88" rx="5" fill="#8fcdee"/>
+        <rect x="198" y="76" width="10" height="88" rx="5" fill="#8fcdee"/>
+        <rect x="303" y="76" width="10" height="88" rx="5" fill="#8fcdee"/>
+        <!-- 水たまり -->
+        <ellipse cx="200" cy="314" rx="180" ry="12" fill="#cfe9f7"/>
+        <!-- バケツ -->
+        <path d="M74,160 L104,296 Q200,310 296,296 L326,160 Z" fill="#6b6b6b"/>
+        <ellipse cx="200" cy="160" rx="126" ry="16" fill="#4a4a4a"/>
+        <ellipse cx="200" cy="166" rx="112" ry="10" fill="#8fcdee"/>
+        <!-- 穴と、こぼれる水 -->
+        <ellipse cx="138" cy="222" rx="8" ry="6" fill="#1d1d1f"/>
+        <ellipse cx="262" cy="212" rx="8" ry="6" fill="#1d1d1f"/>
+        <ellipse cx="204" cy="262" rx="8" ry="6" fill="#1d1d1f"/>
+        <path d="M131,223 Q96,228 84,300" fill="none" stroke="#8fcdee" stroke-width="7" stroke-linecap="round"/>
+        <path d="M269,213 Q306,220 318,298" fill="none" stroke="#8fcdee" stroke-width="7" stroke-linecap="round"/>
+        <path d="M204,268 Q207,288 198,306" fill="none" stroke="#8fcdee" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+      <p class="cap">人を集めても、<b class="nw">受け止める土台がなければ続かない</b></p>
+    </div>
+
+    <!-- 右：土台を整えたバケツ -->
+    <div class="panel good">
+      <p class="head">先に、土台を整える</p>
+      <svg viewBox="0 0 400 330" aria-hidden="true">
+        <text x="70" y="22" font-size="23" text-anchor="middle" fill="#4a4a4a">口コミ</text>
+        <text x="175" y="22" font-size="23" text-anchor="middle" fill="#4a4a4a">広告</text>
+        <text x="280" y="22" font-size="23" text-anchor="middle" fill="#4a4a4a">公式LINE</text>
+        <use href="#faucet" x="70"/><use href="#faucet" x="175"/><use href="#faucet" x="280"/>
+        <path d="M74,160 Q200,104 326,160" fill="none" stroke="#145c3f" stroke-width="5"/>
+        <rect x="93" y="76" width="10" height="88" rx="5" fill="#8fcdee"/>
+        <rect x="198" y="76" width="10" height="88" rx="5" fill="#8fcdee"/>
+        <rect x="303" y="76" width="10" height="88" rx="5" fill="#8fcdee"/>
+        <path d="M74,160 L104,296 Q200,310 296,296 L326,160 Z" fill="#2fae7a"/>
+        <ellipse cx="200" cy="160" rx="126" ry="16" fill="#145c3f"/>
+        <ellipse cx="200" cy="166" rx="112" ry="10" fill="#8fcdee"/>
+        <text x="200" y="246" font-size="30" font-weight="900" text-anchor="middle" fill="#fff">ロゴ・サイト</text>
+      </svg>
+      <p class="cap">集客の改善より先に、<b class="nw">ロゴとサイトを整える</b></p>
+    </div>
+  </div>
+  <p class="root"><span class="nw">「穴の空いたバケツ」</span>にしないために、<mark>土台が先</mark></p>
+</div>
+
+</body>
+</html>

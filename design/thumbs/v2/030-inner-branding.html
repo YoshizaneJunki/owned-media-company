@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>サムネイル 3案（#30 インナーブランディングとは）</title>
+<!--
+  #30 インナーブランディングとは？社員が自社を誇れるようになるまで（articles/sme/030-inner-branding.md）
+  11月24日 A案を仮に入れた（本人は就寝中。AI のおすすめ A。朝に本人が選び直す）
+  要するに：理念を社長だけのものにせず、見てわかる形と毎日の場所で社員と分かち合うと、社員が自社を誇れるようになる
+  A 考え方：社員が誇れる会社に（同じロゴを胸に付けた3人。真ん中の人が外の人に説明している）
+  B 対比：社長だけの言葉から、みんなの言葉へ（左：社長だけが話している／右：全員に吹き出し）
+  C 手順・数字：進め方の5つのステップ（5段の階段）
+  色：#68 coral の次なので、A は green、B は split、C は yellow
+  書き出し：node design/thumbs/render.mjs design/thumbs/v2/030-inner-branding.html design/images/thumbs/variants --scale=1.0625
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.c-green .t2 { font-size: 72px; gap: 10px; }
+.c-green .box { font-size: 100px; padding: 2px 22px 8px; }
+.c-split .t2 { font-size: 70px; gap: 10px; }
+.c-split .box { font-size: 84px; }
+.c-split .box.before { color: #6d7789; }
+.c-split .box.after { color: #e8590c; }
+.c-yellow .t2 { font-size: 72px; gap: 10px; }
+.c-yellow .box { font-size: 100px; padding: 2px 22px 8px; }
+</style>
+</head>
+<body>
+<!-- A 考え方：社員が誇れる会社に -->
+<div class="art c-green" data-out="inner-branding-a">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <!-- 3人の社員（同じ印を胸に） -->
+      <g transform="translate(400 470)">
+        <circle r="44" fill="#f3d2bb"/><path d="M-44 -6 Q-40 -54 0 -54 Q40 -54 44 -6 Q18 -30 -44 -6Z" fill="#3a2a22"/>
+        <rect x="-54" y="52" width="108" height="200" rx="48" fill="#fff"/>
+        <circle cx="22" cy="100" r="16" fill="#fff27a" stroke="#145c3f" stroke-width="5"/>
+      </g>
+      <g transform="translate(580 450)">
+        <circle r="48" fill="#f3d2bb"/><path d="M-48 -6 Q-44 -58 0 -58 Q44 -58 48 -6 Q20 -32 -48 -6Z" fill="#2d2d2d"/>
+        <rect x="-58" y="56" width="116" height="220" rx="50" fill="#fff"/>
+        <circle cx="24" cy="106" r="17" fill="#fff27a" stroke="#145c3f" stroke-width="5"/>
+        <path d="M52 90 l62 -52" stroke="#f3d2bb" stroke-width="22" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(760 470)">
+        <circle r="44" fill="#f3d2bb"/><path d="M-44 -6 Q-40 -54 0 -54 Q40 -54 44 -6 Q18 -30 -44 -6Z" fill="#5a3b2a"/>
+        <rect x="-54" y="52" width="108" height="200" rx="48" fill="#fff"/>
+        <circle cx="22" cy="100" r="16" fill="#fff27a" stroke="#145c3f" stroke-width="5"/>
+      </g>
+      <!-- 吹き出し（会社の印を説明している） -->
+      <path d="M690 400 L716 380 L724 414Z" fill="#fff"/>
+      <rect x="700" y="300" width="260" height="104" rx="52" fill="#fff"/>
+      <circle cx="760" cy="352" r="26" fill="#fff27a" stroke="#145c3f" stroke-width="6"/>
+      <text x="870" y="366" font-size="38" fill="#145c3f">うちは…</text>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">インナーブランディング</p>
+    <p class="t2"><span>社員が</span><span class="box">誇れる</span><span>会社に</span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+
+<!-- B 対比：社長だけの言葉から、みんなの言葉へ -->
+<div class="art c-split" data-out="inner-branding-b">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <!-- 左：社長だけが話す -->
+      <g transform="translate(200 500)"><circle r="40" fill="#f3d2bb"/><path d="M-40 -6 Q-36 -48 0 -48 Q36 -48 40 -6 Q16 -28 -40 -6Z" fill="#3a2a22"/><rect x="-46" y="46" width="92" height="150" rx="40" fill="#fff"/></g>
+      <rect x="120" y="390" width="150" height="56" rx="28" fill="#fff"/><text x="195" y="428" font-size="28" fill="#6d7789">理念は…</text>
+      <g fill="#c3c8d2"><g transform="translate(350 540)"><circle r="30"/><rect x="-34" y="36" width="68" height="110" rx="30"/></g><g transform="translate(450 540)"><circle r="30"/><rect x="-34" y="36" width="68" height="110" rx="30"/></g></g>
+      <!-- 右：全員に吹き出し -->
+      <g fill="#fff">
+        <g transform="translate(820 480)"><circle r="34" fill="#f3d2bb"/><rect x="-38" y="40" width="76" height="130" rx="34"/></g>
+        <g transform="translate(940 480)"><circle r="34" fill="#f3d2bb"/><rect x="-38" y="40" width="76" height="130" rx="34"/></g>
+        <g transform="translate(1060 480)"><circle r="34" fill="#f3d2bb"/><rect x="-38" y="40" width="76" height="130" rx="34"/></g>
+        <rect x="776" y="378" width="88" height="48" rx="24"/><rect x="896" y="378" width="88" height="48" rx="24"/><rect x="1016" y="378" width="88" height="48" rx="24"/>
+      </g>
+      <g fill="#ff8a3d"><circle cx="806" cy="402" r="7"/><circle cx="820" cy="402" r="7"/><circle cx="834" cy="402" r="7"/><circle cx="926" cy="402" r="7"/><circle cx="940" cy="402" r="7"/><circle cx="954" cy="402" r="7"/><circle cx="1046" cy="402" r="7"/><circle cx="1060" cy="402" r="7"/><circle cx="1074" cy="402" r="7"/></g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">インナーブランディング</p>
+    <p class="t2"><span class="box before">社長だけ</span><span>から</span><span class="box after">みんな</span><span>の言葉へ</span></p>
+  </div>
+  <p class="cap" style="left:0;top:300px;width:640px"><span>社長だけが語る</span></p>
+  <p class="cap" style="left:640px;top:300px;width:640px"><span>社員が語る</span></p>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+
+<!-- C 手順・数字：進め方の5つのステップ -->
+<div class="art c-yellow" data-out="inner-branding-c">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <g fill="#1d1d1f">
+        <rect x="200" y="590" width="130" height="60" rx="8"/><rect x="340" y="540" width="130" height="110" rx="8"/><rect x="480" y="490" width="130" height="160" rx="8"/><rect x="620" y="440" width="130" height="210" rx="8"/>
+      </g>
+      <rect x="760" y="390" width="130" height="260" rx="8" fill="#e63946"/>
+      <g font-size="40" fill="#ffd23f"><text x="265" y="634">1</text><text x="405" y="584">2</text><text x="545" y="534">3</text><text x="685" y="484">4</text></g>
+      <text x="825" y="434" font-size="40" fill="#fff">5</text>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">インナーブランディングの進め方</p>
+    <p class="t2"><span class="box">5つ</span><span>のステップ</span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+</body>
+</html>

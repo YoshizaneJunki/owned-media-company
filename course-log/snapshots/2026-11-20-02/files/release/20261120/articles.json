@@ -1,0 +1,28 @@
+[
+  {
+    "md": "articles/sme/028-rebranding.md",
+    "content": "release/20261120/028-content.html",
+    "images": "release/20261120/images",
+    "featured": "rebranding.webp",
+    "category": "value",
+    "author": "anymaster",
+    "excerpt": "リブランディングとは何か、残すものと変えるものの決め方を、中小企業の実例とともに紹介します。",
+    "meta": {
+      "asm_cta_title": "残すものと変えるものを、一緒に整理したいときは",
+      "asm_cta_text": "30分の無料相談で、御社の状況をお聞かせください。経営の方向性から、ブランド、採用、発信まで、一続きで一緒に考えます。"
+    }
+  },
+  {
+    "md": "articles/sme/036-recruit-branding.md",
+    "content": "release/20261120/036-content.html",
+    "images": "release/20261120/images",
+    "featured": "recruit-branding.webp",
+    "category": "recruit",
+    "author": "anymaster",
+    "excerpt": "採用ブランディングとは何か、会社の理念と採用の言葉を一続きにする考え方と進め方を紹介します。",
+    "meta": {
+      "asm_cta_title": "会社の言葉と採用の言葉を、一緒にそろえたいときは",
+      "asm_cta_text": "30分の無料相談で、御社の状況をお聞かせください。経営の方向性から、ブランド、採用、発信まで、一続きで一緒に考えます。"
+    }
+  }
+]

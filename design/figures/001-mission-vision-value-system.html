@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>#1 MVV 経営体系の中の位置（12/3）</title>
+<!--
+  記事 #1「ミッション・ビジョン・バリューの作り方」に足す図。12/3 阿萬さんのフィードバック
+  「MVVはインスタントなフレームワーク。もっと大きな経営体系の中で、どこに位置しているかを加えたい」
+  （経営理念の中にミッション、ビジョンは太陽のようなもの、バリューは実務を実行するときにチームが決めること）。
+  元の図は阿萬さんの「経営体系の相関図（修正版）」。言葉はその図と、記事に足した表の言葉だけを使う。
+  公開済みの記事に足す図なので、今の図（001-mission-vision-value.html）とは別のファイルにした。
+  色：#1 と同じ。サイトの黒・灰色＋サムネイル C の黄色（#ffd23f）と赤（#e63946）。MVV の3つだけを黄色にする。
+  書き出し：node design/thumbs/render.mjs design/figures/001-mission-vision-value-system.html design/images/figures --scale=1.36 --with-1x --lossless
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #888; font-family: "Noto Sans JP", sans-serif; color: #1d1d1f; }
+p, h3 { word-break: auto-phrase; text-wrap: pretty; }
+.nw { white-space: nowrap; }
+.art { position: relative; width: 1000px; background: #f6f6f4; margin-bottom: 40px; padding: 48px; }
+
+/* 経営体系の段（上から下へ） */
+.sys { display: flex; flex-direction: column; align-items: stretch; }
+.tier { position: relative; background: #fff; border: 2px solid #e4e4e4; border-radius: 18px; padding: 22px 28px; }
+.tier .head { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+.tier h3 { font-weight: 900; font-size: 32px; line-height: 1.3; white-space: nowrap; }
+.tier .ask { font-weight: 700; font-size: 25px; line-height: 1.45; color: #1d1d1f; }
+.tier .sub { margin-top: 6px; font-weight: 700; font-size: 22px; line-height: 1.5; color: #6b6b6b; }
+.down { height: 44px; position: relative; }
+.down::before { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 18px; margin-left: -2px; background: #1d1d1f; }
+.down::after { content: ""; position: absolute; left: 50%; top: 24px; margin-left: -12px; border-top: 14px solid #1d1d1f; border-left: 12px solid transparent; border-right: 12px solid transparent; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.pair .tier { padding: 20px 24px; }
+
+/* MVV の3つ：黄色。左上に「MVV」の札 */
+.mvv { background: #ffd23f; border-color: #ffd23f; }
+.mvv .tag { display: inline-block; margin-right: 4px; padding: 2px 12px; border-radius: 999px; background: #1d1d1f; color: #fff; font-family: "Inter", sans-serif; font-weight: 800; font-size: 22px; letter-spacing: .06em; vertical-align: 4px; }
+.mvv h3 { color: #1d1d1f; }
+.inner { margin-top: 16px; border-radius: 14px; padding: 16px 22px; }
+.inner h3 { font-size: 29px; }
+.inner .sub { color: #1d1d1f; }
+
+/* ビジョン：太陽（すべての上で、目指す先を照らす） */
+.vision { display: grid; grid-template-columns: 1fr 116px; align-items: center; gap: 12px; }
+.sun { position: relative; width: 116px; height: 116px; }
+.sun::before { content: ""; position: absolute; inset: 30px; border-radius: 50%; background: #e63946; }
+.sun i { position: absolute; left: 55px; top: 0; width: 6px; height: 22px; border-radius: 3px; background: #e63946; transform-origin: 3px 58px; }
+.vision .note { margin-top: 6px; font-weight: 700; font-size: 23px; line-height: 1.5; }
+
+/* まとめの帯 */
+.root { margin-top: 30px; padding: 22px 28px; border-radius: 16px; background: #1d1d1f; color: #fff; text-align: center; font-weight: 900; font-size: 30px; line-height: 1.5; }
+.root mark { background: none; color: #ffd23f; }
+</style>
+</head>
+<body>
+
+<div class="art" data-out="mvv-system">
+  <div class="sys">
+    <div class="tier mvv vision">
+      <div>
+        <div class="head"><h3><span class="tag">MVV</span> ビジョン</h3><p class="ask">どんな未来を実現するのか</p></div>
+        <p class="note">太陽のように、すべての上で<span class="nw">目指す先を照らす</span></p>
+      </div>
+      <div class="sun" aria-hidden="true">
+        <i style="transform: rotate(0deg)"></i><i style="transform: rotate(45deg)"></i><i style="transform: rotate(90deg)"></i><i style="transform: rotate(135deg)"></i>
+        <i style="transform: rotate(180deg)"></i><i style="transform: rotate(225deg)"></i><i style="transform: rotate(270deg)"></i><i style="transform: rotate(315deg)"></i>
+      </div>
+    </div>
+    <div class="down"></div>
+    <div class="tier">
+      <div class="head"><h3>経営理念</h3><p class="ask">なぜ存在し、何を果たすのか</p></div>
+      <div class="inner mvv">
+        <div class="head"><h3><span class="tag">MVV</span> ミッション</h3></div>
+        <p class="sub">経営理念の中にある。存在意義・使命・<span class="nw">社会的役割</span></p>
+      </div>
+    </div>
+    <div class="down"></div>
+    <div class="tier">
+      <div class="head"><h3>経営方針</h3><p class="ask">どのような方向性で経営するのか</p></div>
+      <p class="sub">重点領域・戦略・経営判断・資源配分</p>
+    </div>
+    <div class="down"></div>
+    <div class="pair">
+      <div class="tier"><h3>市場分析</h3><p class="sub">顧客・競合・市場・社会環境</p></div>
+      <div class="tier"><h3>自社分析</h3><p class="sub">強み・弱み・人材・技術・経営資源</p></div>
+    </div>
+    <div class="down"></div>
+    <div class="tier">
+      <div class="head"><h3>経営計画</h3><p class="ask">何を・いつまでに・どう実現するのか</p></div>
+      <p class="sub">事業・組織・財務・人材・KPI</p>
+      <div class="inner mvv">
+        <div class="head"><h3><span class="tag">MVV</span> バリュー</h3></div>
+        <p class="sub">実現に向けて大切にする価値観・判断基準・<span class="nw">行動原則</span></p>
+      </div>
+    </div>
+    <div class="down"></div>
+    <div class="tier">
+      <div class="head"><h3>実行・成果・評価・改善</h3></div>
+      <p class="sub">バリューを体現しながら事業を進める</p>
+    </div>
+  </div>
+  <p class="root">MVVは、もっと大きな<mark>「経営体系」の一部</mark></p>
+</div>
+
+</body>
+</html>

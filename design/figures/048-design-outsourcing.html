@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>#48 デザインを外注するときの進め方 記事内の図（11/24）</title>
+<!--
+  記事 #48「デザインを外注するときの進め方と、良い依頼の仕方」の本文に入れる図の元データ。サイトには載せない。
+  図の中の言葉は、記事の本文と表の言葉だけを使う。
+  色：サイトの黒・灰色＋サムネイル A のコーラル（#d6402f・#ffe5e1）を少しだけ（#68 と同じ組み合わせ）。
+  キャラクター：3 の図に 3 頭を抱える
+  書き出し：node design/thumbs/render.mjs design/figures/048-design-outsourcing.html design/images/figures --scale=1.36 --with-1x --lossless
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root { --ac: #d6402f; --ac-dk: #8f2417; --ac-lt: #ffe5e1; --hl: #ffb3a8; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #888; font-family: "Noto Sans JP", sans-serif; color: #1d1d1f; }
+p, h3, li { word-break: auto-phrase; text-wrap: pretty; }
+.nw { white-space: nowrap; }
+.art { position: relative; width: 1000px; background: #f6f6f4; margin-bottom: 40px; padding: 48px; }
+.num { font-family: "Inter", sans-serif; font-weight: 800; }
+.root { margin-top: 26px; padding: 22px 28px; border-radius: 16px; background: #1d1d1f; color: #fff; text-align: center; font-weight: 900; font-size: 28px; line-height: 1.5; }
+.root mark { background: none; color: var(--hl); }
+.chara { width: 100%; height: auto; display: block; }
+
+.steps { display: grid; gap: 12px; }
+.sp { display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: center; background: #fff; border: 2px solid #e4e4e4; border-radius: 16px; padding: 14px 22px; }
+.sp .n { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: #1d1d1f; color: #fff; font-size: 28px; }
+.sp h3 { font-weight: 900; font-size: 28px; line-height: 1.35; }
+.sp p { margin-top: 2px; font-weight: 700; font-size: 22px; line-height: 1.5; color: #4a4a4a; }
+.sp.go { background: var(--ac-lt); border-color: var(--ac); }
+.sp.go .n { background: var(--ac); }
+.sp .tag { display: inline-block; margin-left: 10px; padding: 2px 12px; border-radius: 999px; background: var(--ac-dk); color: #fff; font-size: 22px; font-weight: 900; vertical-align: 3px; white-space: nowrap; }
+
+.who { display: grid; grid-template-columns: 170px 1fr 1fr 1fr; gap: 10px; }
+.who .h { padding: 14px 14px; border-radius: 12px; font-weight: 900; font-size: 23px; text-align: center; background: #ececea; color: #6b6b6b; }
+.who .name { display: flex; align-items: center; padding: 14px 16px; border-radius: 12px; font-weight: 900; font-size: 25px; background: #1d1d1f; color: #fff; }
+.who .name.pro { background: var(--ac); }
+.who .c { padding: 14px 16px; border-radius: 12px; background: #fff; border: 2px solid #e4e4e4; font-weight: 700; font-size: 22px; line-height: 1.45; }
+
+.trip { display: grid; grid-template-columns: 210px 1fr; gap: 24px; align-items: center; }
+.tl { list-style: none; display: grid; gap: 12px; }
+.tl li { display: grid; grid-template-columns: 50px 1fr; gap: 16px; align-items: center; background: #fff; border: 2px solid #e4e4e4; border-radius: 14px; padding: 14px 20px; font-weight: 900; font-size: 27px; line-height: 1.35; }
+.tl li .n { display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 50%; background: var(--ac); color: #fff; font-size: 25px; }
+</style>
+</head>
+<body>
+
+<div class="art" data-out="out-steps">
+  <div class="steps">
+    <div class="sp"><span class="n num">1</span><div><h3>頼む前に決める</h3><p>目的、範囲、予算、決める人</p></div></div>
+    <div class="sp"><span class="n num">2</span><div><h3>依頼先を選ぶ</h3><p>自分、社内、フリーランス、制作会社</p></div></div>
+    <div class="sp"><span class="n num">3</span><div><h3>要件にまとめて伝える</h3><p>背景とゴール、伝えたい相手、伝えたいこと、日程、体制、範囲</p></div></div>
+    <div class="sp"><span class="n num">4</span><div><h3>見積もりを確かめる</h3><p>内訳、工程、説明を求める</p></div></div>
+    <div class="sp go"><span class="n num">5</span><div><h3>一緒に進める<span class="tag">デザインはここから</span></h3><p>素材、確認、直す余白、担当者を変えない</p></div></div>
+  </div>
+</div>
+
+<div class="art" data-out="out-who">
+  <div class="who">
+    <span></span><p class="h">向いているとき</p><p class="h">良い点</p><p class="h">気をつける点</p>
+    <p class="name">自分で作る</p><p class="c">急ぎのイベントの案内など、簡単なもの</p><p class="c">無料ですぐ作れる</p><p class="c">仕上がりが整いにくい</p>
+    <p class="name">社内の<br>メンバー</p><p class="c">Webに詳しく、社内のことも分かる人がいる</p><p class="c">やり取りが少なく、小回りがきく</p><p class="c">まとめる人がいないと崩れやすい</p>
+    <p class="name">フリー<br>ランス</p><p class="c">一部分だけを頼むとき</p><p class="c">費用を抑えやすく、柔軟</p><p class="c">腕の差が大きく、会社への理解が浅くなりやすい</p>
+    <p class="name pro">制作会社</p><p class="c">事業への理解とプロの知見がほしい</p><p class="c">仕上がりと設計の質</p><p class="c">費用がかかり、合う会社を選ぶ必要がある</p>
+  </div>
+  <p class="root"><mark>目的、予算、日程、社内の人手</mark>で選ぶ</p>
+</div>
+
+<div class="art" data-out="out-trip">
+  <div class="trip">
+    <img class="chara" src="../images/characters/aman-3-head-in-hands.png" alt="">
+    <ol class="tl">
+      <li><span class="n num">1</span>目的が「おしゃれに」だけ</li>
+      <li><span class="n num">2</span>実際より盛って見せる</li>
+      <li><span class="n num">3</span>社内でやることを見落とす</li>
+      <li><span class="n num">4</span>直す余白を確かめない</li>
+      <li><span class="n num">5</span>途中で担当者が変わる</li>
+    </ol>
+  </div>
+</div>
+
+</body>
+</html>

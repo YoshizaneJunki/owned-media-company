@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>#36 採用ブランディングとは 採用活動の全体像の図（12/1）</title>
+<!--
+  記事 #36 の「採用活動の全体像｜採用サイトは募集チャネルの1つ」に入れる図の元データ。サイトには載せない。
+  12/1 阿萬さん「添付の図が全体像になるので、この中の、募集チャネルの一つですよ！っていうのが加えてほしい」から。
+  添付の図は出どころが分からない（別の資料の画像を貼ったように見える）ので、そのまま使わない。
+  6つの段階の名前だけを使い、説明はこの記事の表の言葉で書き直した。
+  ほかの図（036-recruit-branding.html）は本番に入っているものと同じにしておくため、別のファイルにした。
+  書き出し：node design/thumbs/render.mjs design/figures/036-recruit-branding-overview.html design/images/figures --scale=1.36 --with-1x --lossless
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root { --ac: #ff7a6b; --ac-dk: #c9473a; --ac-lt: #ffe6e2; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #888; font-family: "Noto Sans JP", sans-serif; color: #1d1d1f; }
+p, h3 { word-break: auto-phrase; text-wrap: pretty; }
+.nw { white-space: nowrap; }
+.art { position: relative; width: 1000px; background: #f6f6f4; margin-bottom: 40px; padding: 48px; }
+.num { font-family: "Inter", sans-serif; font-weight: 800; }
+.stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 12px; }
+.st { display: flex; flex-direction: column; }
+.st h3 { display: flex; align-items: center; gap: 12px; height: 76px; padding: 0 34px 0 18px; background: #1d1d1f; color: #fff; font-weight: 900; font-size: 27px; line-height: 1; white-space: nowrap;
+  clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 50%, calc(100% - 24px) 100%, 0 100%); }
+.st h3 .num { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: #1d1d1f; font-size: 24px; }
+.st p { flex: 1; margin: 10px 24px 0 0; padding: 18px 20px; border-radius: 14px; background: #fff; border: 2px solid #e4e4e4; font-weight: 700; font-size: 23px; line-height: 1.55; }
+.st.here h3 { background: var(--ac); }
+.st.here h3 .num { color: var(--ac-dk); }
+.st.here p { background: var(--ac-lt); border-color: var(--ac); }
+.up { position: relative; height: 40px; }
+.up::after { content: ""; position: absolute; left: 116px; bottom: -2px; border-bottom: 26px solid #1d1d1f; border-left: 20px solid transparent; border-right: 20px solid transparent; }
+.root { padding: 22px 28px; border-radius: 16px; background: #1d1d1f; color: #fff; text-align: center; font-weight: 900; font-size: 30px; line-height: 1.5; }
+.root mark { background: none; color: var(--ac); }
+</style>
+</head>
+<body>
+
+<div class="art" data-out="recruit-branding-overview">
+  <div class="stages">
+    <div class="st"><h3><span class="num">1</span>採用計画</h3><p>予算を確保し、社内の体制と業務の流れを整える</p></div>
+    <div class="st"><h3><span class="num">2</span>募集人材定義</h3><p>仕事の内容を洗い出し、どんな人に来てほしいかを決める</p></div>
+    <div class="st"><h3><span class="num">3</span>求人票</h3><p>仕事の内容を具体的にし、伝えたい魅力をまとめる</p></div>
+    <div class="st here"><h3><span class="num">4</span>募集方法</h3><p>募集チャネルを選ぶ。<br>イベントも使う</p></div>
+    <div class="st"><h3><span class="num">5</span>選考方法</h3><p>面接の方法を決め、面接官を育てる</p></div>
+    <div class="st"><h3><span class="num">6</span>定着</h3><p>受け入れを整え、入社後も支える</p></div>
+  </div>
+  <div class="up" aria-hidden="true"></div>
+  <p class="root">採用サイトは、④で選ぶ<mark>「募集チャネル」の1つ</mark></p>
+</div>
+
+</body>
+</html>

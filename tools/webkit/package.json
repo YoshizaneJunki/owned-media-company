@@ -1,0 +1,9 @@
+{
+  "name": "webkit-check",
+  "private": true,
+  "description": "iPhone（Safari）と同じ描き方（WebKit）で、ページの見え方を確かめる（11/22）",
+  "type": "module",
+  "dependencies": {
+    "playwright": "1.56.1"
+  }
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>サムネイル 3案（#32 会社のロゴ作成）</title>
+<!--
+  #32 会社のロゴ作成｜理念から形にする進め方と、失敗しない頼み方（articles/sme/032-company-logo.md）
+  11月24日 A案を仮に入れた（本人は就寝中。AI のおすすめ A。朝に本人が選び直す）
+  要するに：会社のロゴは、形より先に「何を込めるか」を言葉にすると、飾りで終わらない
+  A 考え方：想いが先、形はあと（左：ハートの吹き出し → 右：印の入った名刺と旗）
+  B 対比：飾りから旗印へ（左：飾りのような模様のカード／右：旗に印）
+  C 手順・数字：ロゴ作成の5つのステップ（5枚のカード。3枚目が「形」）
+  色：#30 green の次なので、A は yellow、B は split、C は navy
+  書き出し：node design/thumbs/render.mjs design/thumbs/v2/032-company-logo.html design/images/thumbs/variants --scale=1.0625
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.c-yellow .t2 { font-size: 74px; gap: 10px; }
+.c-yellow .box { font-size: 100px; padding: 2px 22px 8px; }
+.c-split .t2 { font-size: 72px; gap: 10px; }
+.c-split .box { font-size: 92px; }
+.c-split .box.before { color: #6d7789; }
+.c-split .box.after { color: #e8590c; }
+.c-navy .t2 { font-size: 72px; gap: 10px; }
+.c-navy .box { font-size: 100px; padding: 2px 22px 8px; }
+</style>
+</head>
+<body>
+<!-- A 考え方：想いが先、形はあと -->
+<div class="art c-yellow" data-out="company-logo-a">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <!-- 左：想い（ハートの吹き出し） -->
+      <path d="M250 610 L282 560 L320 588Z" fill="#fff"/>
+      <rect x="170" y="380" width="300" height="200" rx="100" fill="#fff"/>
+      <path d="M320 530 C 250 480, 250 420, 290 420 C 310 420, 320 436, 320 446 C 320 436, 330 420, 350 420 C 390 420, 390 480, 320 530Z" fill="#e63946"/>
+      <!-- 矢印 -->
+      <path d="M510 490 h80" stroke="#1d1d1f" stroke-width="12" stroke-linecap="round"/><path d="M590 468 l32 22 l-32 22Z" fill="#1d1d1f"/>
+      <!-- 右：形（印の入った名刺と旗） -->
+      <g transform="translate(660 400) rotate(-4)">
+        <rect x="0" y="0" width="280" height="170" rx="12" fill="#fff"/>
+        <circle cx="70" cy="70" r="38" fill="none" stroke="#e63946" stroke-width="10"/><circle cx="70" cy="70" r="14" fill="#1d1d1f"/>
+        <rect x="128" y="52" width="120" height="14" rx="7" fill="#1d1d1f"/><rect x="128" y="80" width="90" height="12" rx="6" fill="#c9c9c9"/>
+        <rect x="30" y="128" width="200" height="10" rx="5" fill="#e6e6e6"/>
+      </g>
+      <path d="M1000 640 V 380" stroke="#1d1d1f" stroke-width="10" stroke-linecap="round"/>
+      <path d="M1005 384 h120 v90 h-120Z" fill="#e63946"/>
+      <circle cx="1065" cy="429" r="26" fill="none" stroke="#fff" stroke-width="8"/><circle cx="1065" cy="429" r="9" fill="#fff"/>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">会社のロゴ作成は</p>
+    <p class="t2"><span class="box">想い</span><span>が先、形はあと</span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+
+<!-- B 対比：飾りから旗印へ -->
+<div class="art c-split" data-out="company-logo-b">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <!-- 左：飾りのような模様 -->
+      <g transform="translate(170 400)">
+        <rect x="0" y="0" width="300" height="200" rx="14" fill="#fff"/>
+        <path d="M40 140 C 80 40, 120 160, 160 70 S 240 150, 260 60" fill="none" stroke="#c3c8d2" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="80" cy="60" r="14" fill="#d5d9e0"/><circle cx="230" cy="150" r="18" fill="#d5d9e0"/><rect x="120" y="120" width="30" height="30" rx="6" fill="#d5d9e0" transform="rotate(20 135 135)"/>
+      </g>
+      <text x="320" y="650" font-size="30" fill="#fff">？</text>
+      <!-- 右：旗印 -->
+      <path d="M800 660 V 380" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+      <path d="M806 386 h220 v150 h-220Z" fill="#fff"/>
+      <circle cx="916" cy="461" r="44" fill="none" stroke="#e8590c" stroke-width="12"/><circle cx="916" cy="461" r="16" fill="#1d1d1f"/>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">会社のロゴ作成</p>
+    <p class="t2"><span class="box before">飾り</span><span>から</span><span class="box after">旗印</span><span>へ</span></p>
+  </div>
+  <p class="cap" style="left:0;top:300px;width:640px"><span>形から考えたロゴ</span></p>
+  <p class="cap" style="left:640px;top:300px;width:640px"><span>想いから考えたロゴ</span></p>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+
+<!-- C 手順・数字：ロゴ作成の5つのステップ -->
+<div class="art c-navy" data-out="company-logo-c">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <g transform="translate(110 400)">
+        <rect x="0" y="0" width="180" height="180" rx="16" fill="#fff"/><text x="90" y="70" font-size="40" fill="#0e1640">1</text><text x="90" y="130" font-size="30" fill="#0e1640">目的</text>
+        <rect x="210" y="0" width="180" height="180" rx="16" fill="#fff"/><text x="300" y="70" font-size="40" fill="#0e1640">2</text><text x="300" y="130" font-size="30" fill="#0e1640">想い</text>
+        <rect x="420" y="-16" width="180" height="196" rx="16" fill="#4cc9ff"/><text x="510" y="56" font-size="40" fill="#0e1640">3</text><text x="510" y="122" font-size="30" fill="#0e1640">形</text>
+        <rect x="630" y="0" width="180" height="180" rx="16" fill="#fff"/><text x="720" y="70" font-size="40" fill="#0e1640">4</text><text x="720" y="130" font-size="30" fill="#0e1640">比べる</text>
+        <rect x="840" y="0" width="180" height="180" rx="16" fill="#fff"/><text x="930" y="70" font-size="40" fill="#0e1640">5</text><text x="930" y="130" font-size="30" fill="#0e1640">広げる</text>
+      </g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">会社のロゴ作成の</p>
+    <p class="t2"><span class="box">5つ</span><span>のステップ</span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+</body>
+</html>

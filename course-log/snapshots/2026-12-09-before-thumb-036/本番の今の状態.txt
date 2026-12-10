@@ -1,0 +1,6 @@
+#36 採用ブランディング（本番 ID 7985、https://any-inc.jp/selected/sme/recruit-branding/）の、差し替える前のアイキャッチ（2026-12-09 に確かめた）
+- アイキャッチ：画像 ID 8094（https://any-inc.jp/wp-content/uploads/2026/11/recruit-branding-4.webp、1360px）
+- 680px の版（asm_1x_id）：8095（recruit-branding-1x.webp）
+- シェア用の JPEG（asm_og_id）：8101（recruit-branding-og.jpg）
+- 記事の更新日時：2026-12-04T08:26:11、状態 publish
+元に戻すとき：記事の featured_media を 8094 に戻す（画像は消していないので、メディアに残っている）

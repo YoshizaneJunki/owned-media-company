@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>サムネイル 3案（#14 選ばれる理由は、お客様の言葉の中にある）</title>
+<!--
+  #14 選ばれる理由は、お客様の言葉の中にある｜強みの見つけ方（articles/sme/014-reasons-customers-choose.md）
+  11月20日 A案に決定（本人「サムネはA」。AI のおすすめも A）
+  要するに：選ばれる理由は、社内で考えるより、お客様に聞いたほうが早く見つかる
+  A 考え方：お客様の「言葉」の中にある（話すお客様と、そのまま書き取る人）
+  B 対比：社内よりお客様に聞く（左：会議室で「品質？丁寧？」／右：お客様の「安心できた」）
+  C 手順・数字：お客様に聞く7つの質問（7枚の質問カード。4と6を目立たせる＝本文の「特に役立つ」）
+  色：#1 黄、#28 緑、#36 コーラルなので、A は teal、B は split、C は navy
+  書き出し：node design/thumbs/render.mjs design/thumbs/v2/014-reasons-customers-choose.html design/images/thumbs/variants --scale=1.0625
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.c-teal .t2 { font-size: 72px; gap: 10px; }
+.c-teal .box { font-size: 100px; padding: 2px 22px 8px; }
+.c-split .t2 { font-size: 72px; gap: 10px; }
+.c-split .box { font-size: 96px; }
+.c-split .box.before { color: #6d7789; }
+.c-split .box.after { color: #e8590c; }
+.c-navy .t2 { font-size: 72px; gap: 8px; }
+.c-navy .box { font-size: 100px; padding: 2px 20px 8px; }
+</style>
+</head>
+<body>
+<!-- A 考え方：お客様の「言葉」の中にある -->
+<div class="art c-teal" data-out="reasons-customers-choose-a">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <!-- お客様（左）と吹き出し -->
+      <g transform="translate(250 470)">
+        <rect x="-58" y="56" width="116" height="200" rx="52" fill="#ff8a6b"/>
+        <circle r="52" fill="#f3d2bb"/>
+        <path d="M-52 -8 Q-48 -62 0 -62 Q48 -62 52 -8 Q20 -36 -52 -8Z" fill="#3a2a22"/>
+      </g>
+      <path d="M300 420 L340 398 L332 440Z" fill="#fff"/>
+      <rect x="320" y="352" width="380" height="110" rx="55" fill="#fff"/>
+      <text x="510" y="424" font-size="40" fill="#0d4048">安心して決められた</text>
+      <!-- 書き取る人（右）とメモ -->
+      <g transform="translate(800 470)">
+        <rect x="-58" y="56" width="116" height="200" rx="52" fill="#2b3a67"/>
+        <circle r="52" fill="#f3d2bb"/>
+        <path d="M-52 -8 Q-48 -62 0 -62 Q48 -62 52 -8 Q20 -36 -52 -8Z" fill="#2d2d2d"/>
+      </g>
+      <g transform="translate(560 510) rotate(-6)">
+        <rect x="0" y="0" width="150" height="180" rx="10" fill="#fff"/>
+        <rect x="45" y="-12" width="60" height="24" rx="6" fill="#ffd84d"/>
+        <rect x="22" y="40" width="106" height="10" rx="5" fill="#9ccfcf"/>
+        <rect x="22" y="70" width="106" height="10" rx="5" fill="#ffd84d"/>
+        <rect x="22" y="100" width="80" height="10" rx="5" fill="#9ccfcf"/>
+        <rect x="22" y="130" width="96" height="10" rx="5" fill="#9ccfcf"/>
+      </g>
+      <path d="M708 600 L745 570" stroke="#ffd84d" stroke-width="10" stroke-linecap="round"/>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">選ばれる理由は</p>
+    <p class="t2"><span>お客様の</span><span class="box">言葉</span><span>の中にある</span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+
+<!-- B 対比：社内よりお客様に聞く -->
+<div class="art c-split" data-out="reasons-customers-choose-b">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <!-- 左：会議室で考える -->
+      <rect x="120" y="560" width="400" height="26" rx="8" fill="#5f6878"/>
+      <g fill="#fff">
+        <g transform="translate(200 520)"><rect x="-36" y="36" width="72" height="40" rx="20"/><circle r="34"/></g>
+        <g transform="translate(440 520)"><rect x="-36" y="36" width="72" height="40" rx="20"/><circle r="34"/></g>
+      </g>
+      <rect x="130" y="390" width="150" height="70" rx="35" fill="#fff"/><text x="205" y="438" font-size="32" fill="#6d7789">品質？</text>
+      <rect x="360" y="390" width="150" height="70" rx="35" fill="#fff"/><text x="435" y="438" font-size="32" fill="#6d7789">丁寧？</text>
+      <!-- 右：お客様に聞く -->
+      <g transform="translate(790 520)">
+        <rect x="-44" y="44" width="88" height="130" rx="40" fill="#fff"/>
+        <circle r="40" fill="#f3d2bb"/>
+        <path d="M-40 -6 Q-36 -48 0 -48 Q36 -48 40 -6 Q16 -28 -40 -6Z" fill="#3a2a22"/>
+      </g>
+      <rect x="720" y="380" width="330" height="80" rx="40" fill="#fff"/><text x="885" y="434" font-size="36" fill="#c2410c">安心できた</text>
+      <g transform="translate(960 500) rotate(-6)">
+        <rect x="0" y="0" width="110" height="130" rx="8" fill="#fff"/>
+        <rect x="18" y="30" width="74" height="8" rx="4" fill="#ffb27a"/>
+        <rect x="18" y="56" width="74" height="8" rx="4" fill="#ffb27a"/>
+        <rect x="18" y="82" width="56" height="8" rx="4" fill="#ffb27a"/>
+      </g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">選ばれる理由は</p>
+    <p class="t2"><span class="box before">社内</span><span>より</span><span class="box after">お客様</span><span>に聞く</span></p>
+  </div>
+  <p class="cap" style="left:0;top:296px;width:640px"><span>社内で考える</span></p>
+  <p class="cap" style="left:640px;top:296px;width:640px"><span>お客様に聞く</span></p>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+
+<!-- C 手順・数字：お客様に聞く7つの質問 -->
+<div class="art c-navy" data-out="reasons-customers-choose-c">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <g transform="translate(95 0)">
+        <g><rect x="0" y="380" width="140" height="170" rx="16" fill="#fff"/><text x="70" y="440" font-size="34" fill="#0e1640">1</text><text x="70" y="510" font-size="56" fill="#4cc9ff">?</text></g>
+        <g><rect x="155" y="380" width="140" height="170" rx="16" fill="#fff"/><text x="225" y="440" font-size="34" fill="#0e1640">2</text><text x="225" y="510" font-size="56" fill="#4cc9ff">?</text></g>
+        <g><rect x="310" y="380" width="140" height="170" rx="16" fill="#fff"/><text x="380" y="440" font-size="34" fill="#0e1640">3</text><text x="380" y="510" font-size="56" fill="#4cc9ff">?</text></g>
+        <g><rect x="465" y="364" width="140" height="186" rx="16" fill="#4cc9ff"/><text x="535" y="424" font-size="34" fill="#0e1640">4</text><text x="535" y="482" font-size="25" fill="#0e1640">決める前</text><text x="535" y="518" font-size="25" fill="#0e1640">の不安</text></g>
+        <g><rect x="620" y="380" width="140" height="170" rx="16" fill="#fff"/><text x="690" y="440" font-size="34" fill="#0e1640">5</text><text x="690" y="510" font-size="56" fill="#4cc9ff">?</text></g>
+        <g><rect x="775" y="364" width="140" height="186" rx="16" fill="#4cc9ff"/><text x="845" y="424" font-size="34" fill="#0e1640">6</text><text x="845" y="482" font-size="25" fill="#0e1640">紹介する</text><text x="845" y="518" font-size="25" fill="#0e1640">ときの言葉</text></g>
+        <g><rect x="930" y="380" width="140" height="170" rx="16" fill="#fff"/><text x="1000" y="440" font-size="34" fill="#0e1640">7</text><text x="1000" y="510" font-size="56" fill="#4cc9ff">?</text></g>
+      </g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">選ばれる理由が見つかる</p>
+    <p class="t2"><span>お客様に聞く</span><span class="box">7つ</span><span>の質問</span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+</body>
+</html>

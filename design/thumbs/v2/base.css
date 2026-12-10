@@ -1,0 +1,40 @@
+/*
+ * サムネイル（11/10 の新しい作り方）の共通の部品。1280×720。
+ * 決まりごと：言いたいことは1つ／書体はゴシック体（Noto Sans JP の太字）／大事な言葉だけ .box で囲む（1〜2か所）
+ *            カテゴリー名は入れない（カードの下に出るため）／右下にサイト名の印
+ * 見本：design/thumbs/mvv-variants.html（#1 の A・B・C。C を採用）
+ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #888; font-family: "Noto Sans JP", sans-serif; }
+.art { position: relative; width: 1280px; height: 720px; overflow: hidden; margin-bottom: 40px; }
+.ill { position: absolute; inset: 0; width: 1280px; height: 720px; }
+
+/* タイトル：上の真ん中。1行目は前置き（小さめ）、2行目が言いたいこと（大きく、大事な言葉を囲む） */
+.title { position: absolute; left: 0; right: 0; top: 58px; text-align: center; font-weight: 900; letter-spacing: .03em; line-height: 1.2; }
+.t1 { font-size: 46px; }
+.t2 { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 20px; font-size: 76px; }
+.box { display: inline-block; padding: 4px 22px 10px; border-radius: 8px; line-height: 1.1; }
+/* 打ち消し（「作る」より…のように、比べる相手を弱く見せる） */
+.weak { font-size: 58px; opacity: .5; text-decoration: line-through; text-decoration-thickness: 5px; }
+
+/* 小さなラベル（対比の左右など） */
+.cap { position: absolute; font-weight: 900; font-size: 30px; letter-spacing: .06em; text-align: center; }
+.cap span { display: inline-block; padding: 4px 18px; border-radius: 999px; background: rgba(0, 0, 0, .18); }
+
+/* 右下のサイト名の印 */
+.brand { position: absolute; right: 36px; bottom: 30px; padding: 6px 16px; border-radius: 8px; background: #fff; color: #222; font-weight: 900; font-size: 20px; letter-spacing: .04em; }
+
+/* 色の組み合わせ（背景／文字／囲み）。記事ごとに選ぶ。並んだときに同じ色が続かないようにする */
+.c-teal   { background: linear-gradient(160deg, #1b858c 0%, #0d4d55 100%); color: #fff; }
+.c-teal .t2 .box { background: #ffd84d; color: #0d4048; }
+.c-yellow { background: #ffd23f; color: #1d1d1f; }
+.c-yellow .box { background: #e63946; color: #fff; }
+.c-split  { background: linear-gradient(90deg, #8d97a8 50%, #ff8a3d 50%); color: #fff; }
+.c-split .title { text-shadow: 0 3px 0 rgba(0, 0, 0, .12); }
+.c-split .box { background: #fff; text-shadow: none; }
+.c-navy   { background: linear-gradient(160deg, #22327a 0%, #121a45 100%); color: #fff; }
+.c-navy .box { background: #4cc9ff; color: #0e1640; }
+.c-coral  { background: #ff7a6b; color: #fff; }
+.c-coral .box { background: #fff; color: #d6402f; }
+.c-green  { background: #2fae7a; color: #fff; }
+.c-green .box { background: #fff27a; color: #145c3f; }

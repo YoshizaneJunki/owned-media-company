@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>#110 ホームページ制作会社の選び方 記事内の図（11/24）</title>
+<!--
+  記事 #110「ホームページ制作会社の選び方｜作って終わりにしない会社の見分け方」の本文に入れる図の元データ。サイトには載せない。
+  色：サイトの黒・灰色＋サムネイル A の黄（#ffd23f・#fff4c7）と赤（#e63946）を少しだけ。
+  キャラクター：3 の図に 1 鍵と？（聞く）
+  書き出し：node design/thumbs/render.mjs design/figures/110-web-agency-selection.html design/images/figures --scale=1.36 --with-1x --lossless
+  12/11 結論の帯の言葉に●を足した（12/4 MTG「大事な言葉の上に●」。release/20261211-drafts-mtg/add_fig_dots.py）
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root { --y: #ffd23f; --y-lt: #fff4c7; --r: #e63946; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #888; font-family: "Noto Sans JP", sans-serif; color: #1d1d1f; }
+p, h3, li { word-break: auto-phrase; text-wrap: pretty; }
+.nw { white-space: nowrap; }
+.art { position: relative; width: 1000px; background: #f6f6f4; margin-bottom: 40px; padding: 48px; }
+.num { font-family: "Inter", sans-serif; font-weight: 800; }
+.root { margin-top: 24px; padding: 20px 28px; border-radius: 16px; background: #1d1d1f; color: #fff; text-align: center; font-weight: 900; font-size: 28px; line-height: 1.5; }
+.root mark { background: none; color: var(--y); }
+.chara { width: 100%; height: auto; display: block; }
+
+.diff { display: grid; grid-template-columns: 160px 1fr 1fr; gap: 12px; }
+.diff .h { padding: 14px 18px; border-radius: 14px; font-weight: 900; font-size: 27px; text-align: center; }
+.diff .h.sub { background: #ececea; }
+.diff .h.main { background: var(--y); }
+.diff .lb { display: flex; align-items: center; font-weight: 900; font-size: 23px; color: #6b6b6b; line-height: 1.35; }
+.diff .c { padding: 14px 18px; border-radius: 14px; background: #fff; border: 2px solid #e4e4e4; font-weight: 700; font-size: 24px; line-height: 1.45; }
+.diff .c.main { background: var(--y-lt); border-color: var(--y-lt); }
+
+.crit { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cc { background: #fff; border: 2px solid #e4e4e4; border-radius: 16px; padding: 18px 22px; }
+.cc .head { display: flex; align-items: center; gap: 12px; }
+.cc .n { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; background: #1d1d1f; color: #fff; font-size: 26px; }
+.cc h3 { font-weight: 900; font-size: 26px; line-height: 1.35; }
+.cc p { margin-top: 10px; font-weight: 700; font-size: 22px; line-height: 1.5; color: #4a4a4a; }
+.cc.key { background: var(--y-lt); border-color: var(--y); }
+.cc.key .n { background: var(--r); }
+
+.qs { display: grid; grid-template-columns: 190px 1fr; gap: 22px; align-items: center; }
+.ql { list-style: none; display: grid; gap: 10px; }
+.ql li { display: grid; grid-template-columns: 30px 1fr; gap: 14px; align-items: center; background: #fff; border: 2px solid #e4e4e4; border-radius: 14px; padding: 12px 18px; font-weight: 700; font-size: 24px; line-height: 1.4; }
+.ql li::before { content: ""; width: 26px; height: 26px; border-radius: 7px; border: 4px solid var(--r); }
+/* 12/4 MTG：大事な言葉の上に●（サムネイルと同じく1文字ずつ。図は本文の幅 680px に縮むので、サムネイルより少し大きく .24em。
+   帯は行の高さに余白があり、文字の上端が下がるので、上へ -.2em） */
+.dots i { position: relative; font-style: normal; }
+.dots i::before { content: ''; position: absolute; left: 50%; top: -.2em; width: .24em; height: .24em; transform: translateX(-50%); border-radius: 50%; background: currentColor; }
+</style>
+</head>
+<body>
+
+<div class="art" data-out="ag-diff">
+  <div class="diff">
+    <span></span><p class="h sub">作って終わりの制作</p><p class="h main">育てる制作</p>
+    <p class="lb">始まり</p><p class="c">頼まれたデザインと機能から</p><p class="c main">誰に何を伝えたいのかから</p>
+    <p class="lb">見るところ</p><p class="c">見た目</p><p class="c main">問い合わせや採用などの成果</p>
+    <p class="lb">公開した後</p><p class="c">納品で終わる</p><p class="c main">更新と振り返りまで考える</p>
+    <p class="lb">向いている<br>会社</p><p class="c">戦略がすでに決まっている</p><p class="c main">何を伝えるかから決めたい</p>
+  </div>
+  <p class="root">どちらが良い悪いではなく、<mark><span class="dots"><i>自</i><i>社</i><i>に</i><i>合</i><i>う</i></span>ほう</mark>を選ぶ</p>
+</div>
+
+<div class="art" data-out="ag-criteria">
+  <div class="crit">
+    <div class="cc"><div class="head"><span class="n num">1</span><h3>見積もりの理由に納得できるか</h3></div><p>その金額で何をしてくれるのか</p></div>
+    <div class="cc"><div class="head"><span class="n num">2</span><h3>得意なことが、目的に合っているか</h3></div><p>デザイン、検索対策、使いやすさ、経営の戦略</p></div>
+    <div class="cc"><div class="head"><span class="n num">3</span><h3>事例と実績を見せてくれるか</h3></div><p>似た業種や規模の例</p></div>
+    <div class="cc key"><div class="head"><span class="n num">4</span><h3>公開した後まで考えた提案か</h3></div><p>更新、数字の振り返り、予算の配分</p></div>
+  </div>
+</div>
+
+<div class="art" data-out="ag-questions">
+  <div class="qs">
+    <img class="chara" src="../images/characters/aman-1-key-question.png" alt="">
+    <ul class="ql">
+      <li>目的から一緒に考えてもらえますか</li>
+      <li>見積もりの内訳と、工程表を出してもらえますか</li>
+      <li>要件づくりは、見積もりに含まれていますか</li>
+      <li>直す回数や範囲は、どこまで含まれていますか</li>
+      <li>自社に近い業種や規模の事例はありますか</li>
+      <li>公開した後の更新や振り返りは、どう進めますか</li>
+    </ul>
+  </div>
+  <p class="root">答えの中身だけでなく、<mark><span class="dots"><i>答</i><i>え</i><i>方</i></span></mark>も見る</p>
+</div>
+
+</body>
+</html>

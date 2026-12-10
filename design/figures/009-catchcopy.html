@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>#9 キャッチコピーの作り方 記事内の図（11/24）</title>
+<!--
+  記事 #9「キャッチコピーの作り方｜会社の「らしさ」が一行で伝わるまで」の本文に入れる図の元データ。サイトには載せない。
+  図の中の言葉は、記事の本文と表の言葉だけを使う（新しい事実を足さない）。
+  色：サイトの黒・灰色＋サムネイル A の青緑（#1b858c・#0d4d55）と黄（#ffd84d）を少しだけ（#14 と同じ組み合わせ）。書体は Noto Sans JP。
+  キャラクター：3 の図に 5 望遠鏡（現場を見る）
+  書き出し：node design/thumbs/render.mjs design/figures/009-catchcopy.html design/images/figures --scale=1.36 --with-1x --lossless
+  幅 1000px、いちばん小さい文字 22px
+  12/11 結論の帯の言葉に●を足した（12/4 MTG「大事な言葉の上に●」。release/20261211-drafts-mtg/add_fig_dots.py）
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root { --ac: #1b858c; --ac-dk: #0d4d55; --ac-lt: #dcf0ef; --hl: #ffd84d; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #888; font-family: "Noto Sans JP", sans-serif; color: #1d1d1f; }
+p, h3, li { word-break: auto-phrase; text-wrap: pretty; }
+.nw { white-space: nowrap; }
+.art { position: relative; width: 1000px; background: #f6f6f4; margin-bottom: 40px; padding: 48px; }
+.num { font-family: "Inter", sans-serif; font-weight: 800; }
+.root { margin-top: 26px; padding: 22px 28px; border-radius: 16px; background: #1d1d1f; color: #fff; text-align: center; font-weight: 900; font-size: 28px; line-height: 1.5; }
+.root mark { background: none; color: var(--hl); }
+.chara { width: 100%; height: auto; display: block; }
+
+/* ---------- 1. セールスコピーとイメージコピー ---------- */
+.diff { display: grid; grid-template-columns: 160px 1fr 1fr; gap: 12px; }
+.diff .h { padding: 16px 20px; border-radius: 14px; font-weight: 900; font-size: 29px; text-align: center; }
+.diff .h.sub { background: #ececea; }
+.diff .h.main { background: var(--ac); color: #fff; }
+.diff .lb { display: flex; align-items: center; font-weight: 900; font-size: 24px; color: #6b6b6b; }
+.diff .c { padding: 16px 20px; border-radius: 14px; background: #fff; border: 2px solid #e4e4e4; font-weight: 700; font-size: 24px; line-height: 1.45; }
+.diff .c.main { background: var(--ac-lt); border-color: var(--ac-lt); }
+
+/* ---------- 2. 5つのステップ ---------- */
+.steps { display: grid; gap: 12px; }
+.sp { display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: center; background: #fff; border: 2px solid #e4e4e4; border-radius: 16px; padding: 14px 22px; }
+.sp .n { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: #1d1d1f; color: #fff; font-size: 28px; }
+.sp h3 { font-weight: 900; font-size: 28px; line-height: 1.35; }
+.sp p { margin-top: 2px; font-weight: 700; font-size: 22px; line-height: 1.5; color: #4a4a4a; }
+.sp.write { background: var(--ac-lt); border-color: var(--ac); }
+.sp.write .n { background: var(--ac); }
+.sp .tag { display: inline-block; margin-left: 10px; padding: 2px 12px; border-radius: 999px; background: var(--ac-dk); color: #fff; font-size: 22px; font-weight: 900; vertical-align: 3px; white-space: nowrap; }
+
+/* ---------- 3. ともいきで、コピーが決まるまで（キャラクター 5） ---------- */
+.tl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.tc { background: #fff; border: 2px solid #e4e4e4; border-radius: 16px; padding: 18px 20px; }
+.tc .head { display: flex; align-items: center; gap: 12px; }
+.tc .n { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--ac); color: #fff; font-size: 24px; }
+.tc h3 { font-weight: 900; font-size: 27px; }
+.tc p { margin-top: 10px; font-weight: 700; font-size: 23px; line-height: 1.5; color: #4a4a4a; }
+.tc p q { quotes: "「" "」"; font-weight: 900; color: #1d1d1f; }
+.tc.see { display: grid; grid-template-columns: 1fr 130px; column-gap: 10px; }
+.tc.see .chara { grid-column: 2; grid-row: 1 / span 2; align-self: end; }
+.copy { margin-top: 16px; padding: 26px 28px; border-radius: 16px; background: var(--ac-dk); color: #fff; text-align: center; }
+.copy .lb { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; font-size: 23px; color: #bfe3e1; }
+.copy .lb .n { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--hl); color: var(--ac-dk); font-size: 22px; }
+.copy p.line { margin-top: 10px; font-weight: 900; font-size: 36px; line-height: 1.4; color: var(--hl); }
+/* 12/4 MTG：大事な言葉の上に●（サムネイルと同じく1文字ずつ。図は本文の幅 680px に縮むので、サムネイルより少し大きく .24em。
+   帯は行の高さに余白があり、文字の上端が下がるので、上へ -.2em） */
+.dots i { position: relative; font-style: normal; }
+.dots i::before { content: ''; position: absolute; left: 50%; top: -.2em; width: .24em; height: .24em; transform: translateX(-50%); border-radius: 50%; background: currentColor; }
+</style>
+</head>
+<body>
+
+<!-- 1. セールスコピーとイメージコピー（本文 H2-1 の表から） -->
+<div class="art" data-out="copy-types">
+  <div class="diff">
+    <span></span><p class="h sub">セールスコピー</p><p class="h main">イメージコピー</p>
+    <p class="lb">目的</p><p class="c">商品やサービスの販売を促す</p><p class="c main">会社や商品のブランドをつくる</p>
+    <p class="lb">伝えること</p><p class="c">選ぶとどうなるか（お客様の得）</p><p class="c main">会社の意味、価値、姿勢</p>
+    <p class="lb">主に置く<br>場所</p><p class="c">広告、商品ページ、申し込みのページ</p><p class="c main">ホームページの最初の画面、会社案内、名刺</p>
+  </div>
+  <p class="root">会社のキャッチコピーは、<mark><span class="dots"><i>イ</i><i>メ</i><i>ー</i><i>ジ</i><i>コ</i><i>ピ</i><i>ー</i></span></mark></p>
+</div>
+
+<!-- 2. 5つのステップ（本文「キャッチコピーの作り方」の見出しと本文から） -->
+<div class="art" data-out="copy-steps">
+  <div class="steps">
+    <div class="sp"><span class="n num">1</span><div><h3>何のためのコピーかを決める</h3><p>どこに置き、誰に読んでほしいか</p></div></div>
+    <div class="sp"><span class="n num">2</span><div><h3>想いと価値を、全部書き出す</h3><p>箇条書きやメモでよい</p></div></div>
+    <div class="sp"><span class="n num">3</span><div><h3>現場を見て、お客様の目で確かめる</h3><p>言葉が本当かを、実際の仕事で</p></div></div>
+    <div class="sp write"><span class="n num">4</span><div><h3>一行にして、いくつも比べる<span class="tag">書くのはここから</span></h3><p>ほかの会社でも言えないか</p></div></div>
+    <div class="sp"><span class="n num">5</span><div><h3>置く場所に合わせて磨く</h3><p>最初の画面、名刺、採用のページ</p></div></div>
+  </div>
+</div>
+
+<!-- 3. ともいきで、キャッチコピーが決まるまで（本文「エニィの現場から」から。キャラクターは 5 望遠鏡） -->
+<div class="art" data-out="copy-tomoiki">
+  <div class="tl">
+    <div class="tc"><div class="head"><span class="n num">1</span><h3>ヒアリング</h3></div><p>「どのような想いで事業を展開しているのか」を聞く。出てきたのは<q>患者さんのため、地域のために役立ちたい</q></p></div>
+    <div class="tc see"><div class="head"><span class="n num">2</span><h3>現場を見る</h3></div><p>愛知まで出向いて見学。壁には患者さんからの感謝のメッセージ、<span class="nw">雨の日の入口</span>にはタオル</p><img class="chara" src="../images/characters/aman-5-telescope-memo.png" alt=""></div>
+    <div class="tc" style="grid-column: 1 / span 2"><div class="head"><span class="n num">3</span><h3>キーワードを受け取る</h3></div><p>見学のあと、代表から<q>ともいき</q>という言葉</p></div>
+  </div>
+  <div class="copy">
+    <p class="lb"><span class="n num">4</span>一行にする</p>
+    <p class="line">共に「悩み」、共に「考え」、<br>共に「悲しみ」、共に「笑う」。</p>
+  </div>
+</div>
+
+</body>
+</html>

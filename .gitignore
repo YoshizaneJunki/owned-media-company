@@ -1,0 +1,15 @@
+# 各PCで入れ直すもの（tools/webkit で npm ci）
+node_modules/
+
+# Python が自動で作るもの
+__pycache__/
+*.pyc
+
+# Windows・Office が自動で作るもの
+Thumbs.db
+desktop.ini
+~$*
+
+# 本番 WordPress のパスワードは、各PCの ~/.any-inc-wp にだけ置く（ここには入れない）
+.any-inc-wp
+.env

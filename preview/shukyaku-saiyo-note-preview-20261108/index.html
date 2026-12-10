@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>中小企業のための集客・採用ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="main.js" defer></script>
+</head>
+<body class="page-top">
+<a class="skip-link" href="#main">本文へ移動</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">
+      <span class="logo-main">中小企業のための集客・採用ノート</span>
+      <span class="logo-sub">会社の魅力を見つけ、伝え、育てる編集室</span>
+    </a>
+    <nav class="gnav" id="gnav" aria-label="メインメニュー">
+      <a href="list.html?cat=site">サイト改善</a>
+      <a href="list.html?cat=send">情報発信</a>
+      <a href="list.html?cat=learn">学び・実践</a>
+      <a href="list.html?cat=field">制作現場</a>
+      <a href="list.html?cat=recruit">採用</a>
+      <a href="#about">エニィについて</a>
+      <a class="btn btn-accent gnav-cta" href="https://any-inc.jp/contact/">集客・採用について相談する</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-accent btn-sm header-cta" href="https://any-inc.jp/contact/">集客・採用について相談する</a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="gnav" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- メインビジュアル：注目記事を「1＋3」で並べる（ベイジのブログの並びを参考に。11/08） -->
+  <section class="hero" aria-labelledby="pickup-title">
+    <div class="container">
+      <h1 class="visually-hidden">中小企業のための集客・採用ノート</h1>
+      <h2 class="feature-head" id="pickup-title"><span class="en">PICK UP</span><span class="ja">まず読んでほしい記事</span></h2>
+      <!-- PICKUP START -->
+      <div class="pickup">
+        <a class="pickup-main" href="mission-vision-value.html" data-feature data-tags="cat:value">
+          <div class="thumb has-image"><img src="images/thumbs/mission-vision-value.webp" alt="" width="1280" height="720"></div>
+          <div class="pickup-body">
+            <div class="card-meta"><span class="tag tag-value">価値を言葉にする</span><time class="card-date" datetime="2026-11-07">2026.11.07</time></div>
+            <h3 class="pickup-main-title">ミッション・ビジョン・バリューの作り方｜中小企業で言葉が決まるまで</h3>
+            <p class="pickup-main-text">MVVづくりは、立派な言葉をひねり出す作業ではありません。会社にすでにある想いと判断の基準を見つけて、言葉にするまでの5つのステップを紹介します。</p>
+          </div>
+        </a>
+        <ul class="pickup-list">
+          <li><div class="pickup-item is-soon">
+            <div class="thumb thumb-soon"><span>近日公開</span></div>
+            <div class="pickup-body">
+              <div class="card-meta"><span class="tag tag-recruit">採用</span><span class="card-date">近日公開</span></div>
+              <h3 class="pickup-item-title">採用ブランディングとは？理念から採用サイトまで一続きで作る</h3>
+            </div>
+          </div></li>
+          <li><div class="pickup-item is-soon">
+            <div class="thumb thumb-soon"><span>近日公開</span></div>
+            <div class="pickup-body">
+              <div class="card-meta"><span class="tag tag-value">価値を言葉にする</span><span class="card-date">近日公開</span></div>
+              <h3 class="pickup-item-title">選ばれる理由は、お客様の言葉の中にある｜強みの見つけ方</h3>
+            </div>
+          </div></li>
+          <li><div class="pickup-item is-soon">
+            <div class="thumb thumb-soon"><span>近日公開</span></div>
+            <div class="pickup-body">
+              <div class="card-meta"><span class="tag tag-site">サイト改善</span><span class="card-date">近日公開</span></div>
+              <h3 class="pickup-item-title">ホームページリニューアルの進め方｜作る前に決めること、作った後にやること</h3>
+            </div>
+          </div></li>
+        </ul>
+      </div>
+      <!-- PICKUP END -->
+    </div>
+  </section>
+
+  <!-- 01 新着記事 -->
+  <section class="section bg-base" id="latest" aria-labelledby="latest-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-num">01</p>
+        <h2 class="section-title" id="latest-title">新着記事</h2>
+        <p class="section-lead">新しい記事から順に並べています。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="カテゴリーで絞り込む">
+        <span class="filter-label">カテゴリー</span>
+        <button type="button" class="filter-btn" data-filter="" aria-pressed="true">すべて</button>
+        <button type="button" class="filter-btn" data-filter="cat:site" aria-pressed="false"><span class="dot dot-site" aria-hidden="true"></span>サイト改善</button>
+        <button type="button" class="filter-btn" data-filter="cat:send" aria-pressed="false"><span class="dot dot-send" aria-hidden="true"></span>情報発信</button>
+        <button type="button" class="filter-btn" data-filter="cat:learn" aria-pressed="false"><span class="dot dot-learn" aria-hidden="true"></span>学び・実践</button>
+        <button type="button" class="filter-btn" data-filter="cat:field" aria-pressed="false"><span class="dot dot-field" aria-hidden="true"></span>制作現場</button>
+        <button type="button" class="filter-btn" data-filter="cat:recruit" aria-pressed="false"><span class="dot dot-recruit" aria-hidden="true"></span>採用</button>
+      </div>
+      <p class="filter-status" data-filter-status aria-live="polite"></p>
+
+      <ul class="card-grid" data-filter-grid>
+        <li class="card" data-tags="cat:value">
+          <div class="thumb has-image"><img src="images/thumbs/mission-vision-value.webp" alt="" width="1280" height="720" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag tag-value">価値を言葉にする</span><time class="card-date" datetime="2026-11-07">2026.11.07</time></div>
+            <h3 class="card-title"><a class="card-link" href="mission-vision-value.html">ミッション・ビジョン・バリューの作り方｜中小企業で言葉が決まるまで</a></h3>
+            <p class="card-text">会社にすでにある想いと判断の基準を、言葉にするまでの5つのステップを紹介します。</p>
+            <p class="card-worries">関連する悩み：自社の強みが伝わらない</p>
+          </div>
+        </li>
+      </ul>
+      <p class="more-link"><a class="btn btn-outline" href="list.html">記事一覧を見る <span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <!-- 02 記事を探す（キーワード・悩み） -->
+  <section class="section bg-paper" id="worries" aria-labelledby="worries-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-num">02</p>
+        <h2 class="section-title" id="worries-title">記事を探す</h2>
+        <p class="section-lead">キーワードで検索するか、いま気になっていることを選ぶと、関連する記事の一覧が開きます。</p>
+      </div>
+
+      <div class="search-block">
+        <form class="search-form" role="search" action="list.html" method="get">
+          <label class="find-head" for="search-q">キーワードで探す</label>
+          <div class="search-field">
+            <input class="search-input" id="search-q" type="search" name="q" placeholder="キーワードで検索" autocomplete="off" enterkeyhint="search">
+            <button class="search-submit" type="submit" aria-label="検索する">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+            </button>
+          </div>
+        </form>
+        <ul class="search-keywords" aria-label="キーワードの例">
+          <li><a class="search-chip" href="list.html?tag=contact">問い合わせ</a></li>
+          <li><a class="search-chip" href="list.html?tag=form">フォーム</a></li>
+          <li><a class="search-chip" href="list.html?tag=analytics">アクセス解析</a></li>
+          <li><a class="search-chip" href="list.html?tag=strength">強み</a></li>
+          <li><a class="search-chip" href="list.html?tag=website">ホームページ</a></li>
+          <li><a class="search-chip" href="list.html?tag=update">更新</a></li>
+          <li><a class="search-chip" href="list.html?tag=roles">役割分担</a></li>
+          <li><a class="search-chip" href="list.html?tag=design">デザイン</a></li>
+        </ul>
+      </div>
+
+      <h3 class="find-head">悩みから探す</h3>
+      <ul class="worry-grid">
+        <li><a class="worry" href="list.html?worry=inquiry">
+          <span class="worry-q">問い合わせが増えない</span>
+          <span class="worry-text">見つけてもらう、伝わる、問い合わせる。どこで止まっているかを確かめます。</span>
+          <span class="worry-more">関連する記事を見る <span class="arrow" aria-hidden="true">→</span></span>
+        </a></li>
+        <li><a class="worry" href="list.html?worry=strength">
+          <span class="worry-q">自社の強みが伝わらない</span>
+          <span class="worry-text">社内では当たり前になっている良さを、言葉と見せ方に置き換えます。</span>
+          <span class="worry-more">関連する記事を見る <span class="arrow" aria-hidden="true">→</span></span>
+        </a></li>
+        <li><a class="worry" href="list.html?worry=start">
+          <span class="worry-q">何から始めればよいか分からない</span>
+          <span class="worry-text">最初に見る数字と、見直す順番を決めるところから始めます。</span>
+          <span class="worry-more">関連する記事を見る <span class="arrow" aria-hidden="true">→</span></span>
+        </a></li>
+        <li><a class="worry" href="list.html?worry=time">
+          <span class="worry-q">更新する人や時間が足りない</span>
+          <span class="worry-text">兼務でも続けられる段取りと、社内での学び方を考えます。</span>
+          <span class="worry-more">関連する記事を見る <span class="arrow" aria-hidden="true">→</span></span>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 03 制作現場からの企画 -->
+  <section class="section bg-base" id="field" aria-labelledby="field-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-num">03</p>
+        <h2 class="section-title" id="field-title">制作現場からの企画</h2>
+        <p class="section-lead">業種ごとに、よくある課題と取り組み方の例をまとめました。</p>
+      </div>
+      <div class="plan-grid">
+        <article class="plan-card">
+          <div class="plan-head"><span class="badge badge-plan">取り組みの例</span><span class="plan-who">製造業</span></div>
+          <h3 class="plan-title">「幅広く対応」から、得意な加工が伝わるトップページへ</h3>
+          <dl class="plan-list">
+            <div><dt>課題</dt><dd>会社の紹介が「幅広く対応」中心で、得意な加工や強みが読み取りにくい。</dd></div>
+            <div><dt>取り組み案</dt><dd>よく相談される加工を軸に、トップページと事例ページの構成を見直す。</dd></div>
+            <div><dt>確認したい指標</dt><dd>事例ページの閲覧数。問い合わせに得意分野の相談が含まれるか。</dd></div>
+          </dl>
+          <p class="plan-view">視点：言葉を整える・デザインで伝える</p>
+        </article>
+        <article class="plan-card">
+          <div class="plan-head"><span class="badge badge-plan">取り組みの例</span><span class="plan-who">士業事務所</span></div>
+          <h3 class="plan-title">相談前の不安に答える、よくある質問のページづくり</h3>
+          <dl class="plan-list">
+            <div><dt>課題</dt><dd>相談前によく聞かれる質問への答えが、ページのあちこちに分かれている。</dd></div>
+            <div><dt>取り組み案</dt><dd>質問を整理して1ページにまとめ、各サービスのページからつなぐ。</dd></div>
+            <div><dt>確認したい指標</dt><dd>よくある質問のページの閲覧数と、そこから問い合わせページへ進んだ数。</dd></div>
+          </dl>
+          <p class="plan-view">視点：言葉を整える・実装して確かめる</p>
+        </article>
+        <article class="plan-card">
+          <div class="plan-head"><span class="badge badge-plan">取り組みの例</span><span class="plan-who">工務店</span></div>
+          <h3 class="plan-title">選ばれた理由が読み取れる、施工事例の書き方</h3>
+          <dl class="plan-list">
+            <div><dt>課題</dt><dd>施工事例が写真中心で、どんな要望にどう応えたのかが伝わりにくい。</dd></div>
+            <div><dt>取り組み案</dt><dd>事例ごとに「ご要望・ご提案・完成後」を書く型をつくり、社内で更新できるようにする。</dd></div>
+            <div><dt>確認したい指標</dt><dd>事例ページの閲覧数と滞在時間。相談の場で話題に出た事例。</dd></div>
+          </dl>
+          <p class="plan-view">視点：デザインで伝える・実装して確かめる</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 このメディアとエニィについて -->
+  <section class="section bg-paper" id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-num">04</p>
+        <h2 class="section-title" id="about-title">このメディアとエニィについて</h2>
+      </div>
+      <div class="about">
+        <div class="about-text">
+          <p class="about-copy"><span>事業に、</span><span>魂を入れる。</span></p>
+          <p>このメディアは、株式会社エニィが運営しています。中小企業の経営者に向けて、集客と採用に役立つ考え方と実践を届けます。</p>
+          <p>エニィは、会社・法人、市場・社会、そして経営者本人の心にまで深く向き合い、コンサルティング、デザイン、実装・実行までを一貫して手掛けています。理念を掲げるだけで終わらせず、経営者の想いを事業の価値に変え、組織の共感と行動にまでつなげる。だからこそ、事業に魂が入ります。</p>
+          <p class="about-more"><a class="text-link" href="https://any-inc.jp/">エニィのサイトを見る <span class="arrow" aria-hidden="true">→</span></a></p>
+          <p class="about-org">運営：株式会社エニィ</p>
+        </div>
+        <div>
+          <h3 class="soul-title">事業に魂が入る構造</h3>
+          <ol class="viewpoints soul-steps">
+          <li class="viewpoint">
+            <span class="viewpoint-num">STEP 1</span>
+            <div>
+              <p class="viewpoint-name">深く向き合う</p>
+              <p class="viewpoint-text">会社・法人、市場・社会、経営者の心を理解する</p>
+            </div>
+          </li>
+          <li class="viewpoint">
+            <span class="viewpoint-num">STEP 2</span>
+            <div>
+              <p class="viewpoint-name">自分らしさを発見する</p>
+              <p class="viewpoint-text">企業固有の価値・強み・理念を掘り起こす</p>
+            </div>
+          </li>
+          <li class="viewpoint">
+            <span class="viewpoint-num">STEP 3</span>
+            <div>
+              <p class="viewpoint-name">世界観を構築する</p>
+              <p class="viewpoint-text">コンサルティングとデザインを一貫させ、発見した価値を企業の世界観に統合する</p>
+            </div>
+          </li>
+          <li class="viewpoint">
+            <span class="viewpoint-num">STEP 4</span>
+            <div>
+              <p class="viewpoint-name">実装・実行する</p>
+              <p class="viewpoint-text">事業・ブランド・組織・行動に理念を反映する</p>
+            </div>
+          </li>
+          <li class="viewpoint">
+            <span class="viewpoint-num">STEP 5</span>
+            <div>
+              <p class="viewpoint-name">共感と主体性が生まれる</p>
+              <p class="viewpoint-text">理念浸透・モチベーション向上・組織力強化・自分らしい成功。経営者・組織・事業が一貫して成長する状態</p>
+            </div>
+          </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 相談への案内 -->
+  <section class="section bg-base" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="contact">
+        <div>
+          <p class="section-num">05</p>
+          <h2 class="contact-title" id="contact-title">集客・採用のご相談</h2>
+          <p class="contact-text">経営の方向性から、ブランド、組織、採用、日々の発信まで。エニィは、コンサルティングからデザイン、実装・実行までを一貫して手掛けます。まずは30分の無料相談で、お話をお聞かせください。</p>
+          <p class="contact-topics-label" id="contact-topics-label">ご相談の例</p>
+          <ul class="contact-topics" aria-labelledby="contact-topics-label">
+            <li>理念や強みの言葉づくり</li>
+            <li>ブランド・ホームページ</li>
+            <li>採用ページ・採用ブランディング</li>
+            <li>日々の情報発信</li>
+          </ul>
+        </div>
+        <div class="contact-action">
+          <a class="btn btn-inverse btn-lg" href="https://any-inc.jp/contact/">集客・採用について相談する <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-logo">中小企業のための集客・採用ノート</p>
+        <p>会社の魅力を見つけ、伝え、育てる編集室</p>
+        <p>運営：<a href="https://any-inc.jp/">株式会社エニィ</a></p>
+      </div>
+      <nav class="footer-links" aria-label="フッターメニュー">
+        <div>
+          <p class="footer-links-head">カテゴリー</p>
+          <ul>
+            <li><a href="list.html?cat=site">サイト改善</a></li>
+            <li><a href="list.html?cat=send">情報発信</a></li>
+            <li><a href="list.html?cat=learn">学び・実践</a></li>
+            <li><a href="list.html?cat=field">制作現場</a></li>
+            <li><a href="list.html?cat=recruit">採用</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-links-head">このメディアについて</p>
+          <ul>
+            <li><a href="#about">エニィについて</a></li>
+            <li><a href="#contact">相談への案内</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="copyright">© 株式会社エニィ</p>
+  </div>
+</footer>
+
+
+
+
+</body>
+</html>

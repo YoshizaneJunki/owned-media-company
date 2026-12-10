@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>サムネイル 3案（#29 CIとは）</title>
+<!--
+  #29 CIとは？中小企業のCI・VIの作り方（articles/sme/029-corporate-identity.md）
+  11月24日 B案を仮に入れた（AI のおすすめ B。本人が選び直す）
+  要するに：CIは、ばらばらになったロゴや名刺を、理念と見た目と行動でひとつにそろえること
+  A 考え方：会社らしさをそろえる（吹き出し・名刺・人が同じ印でつながる）
+  B 対比：ばらばらからひとつへ（左：形も色も違う3枚／右：同じ印の3枚）
+  C 手順・数字：CIをつくる3つの要素（MI・VI・BI）
+  色：#6 navy の次なので、A は coral、B は split、C は green
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.c-coral .t2 { font-size: 74px; gap: 10px; }
+.c-coral .box { font-size: 100px; padding: 2px 22px 8px; }
+.c-split .t2 { font-size: 72px; gap: 10px; }
+.c-split .box { font-size: 92px; }
+.c-split .box.before { color: #6d7789; }
+.c-split .box.after { color: #e8590c; }
+.c-green .t2 { font-size: 72px; gap: 10px; }
+.c-green .box { font-size: 100px; padding: 2px 22px 8px; }
+</style>
+</head>
+<body>
+<div class="art c-coral" data-out="corporate-identity-a">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <path d="M260 520 H 1000" stroke="#fff" stroke-width="8" stroke-dasharray="4 16" stroke-linecap="round"/>
+      <!-- 理念（吹き出し） -->
+      <g transform="translate(200 420)"><rect x="0" y="0" width="170" height="120" rx="60" fill="#fff"/><path d="M50 116 L40 150 L80 118Z" fill="#fff"/><circle cx="85" cy="60" r="26" fill="none" stroke="#d6402f" stroke-width="9"/></g>
+      <!-- 見た目（名刺） -->
+      <g transform="translate(540 440)"><rect x="0" y="0" width="200" height="120" rx="10" fill="#fff"/><circle cx="52" cy="60" r="26" fill="none" stroke="#d6402f" stroke-width="9"/><rect x="96" y="44" width="80" height="12" rx="6" fill="#1d1d1f"/><rect x="96" y="68" width="60" height="10" rx="5" fill="#ffb3a8"/></g>
+      <!-- 行動（人） -->
+      <g transform="translate(920 440)"><circle r="40" fill="#f3d2bb"/><path d="M-40 -6 Q-36 -48 0 -48 Q36 -48 40 -6 Q16 -28 -40 -6Z" fill="#3a2a22"/><rect x="-46" y="46" width="92" height="120" rx="40" fill="#fff"/><circle cx="18" cy="84" r="14" fill="none" stroke="#d6402f" stroke-width="6"/></g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">CIとは</p>
+    <p class="t2"><span>会社らしさを</span><span class="box">そろえる</span><span>こと</span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+
+<div class="art c-split" data-out="corporate-identity-b">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <g transform="translate(140 410)">
+        <rect x="0" y="20" width="120" height="90" rx="4" fill="#fff" transform="rotate(-8 60 65)"/><circle cx="60" cy="65" r="20" fill="#c3c8d2"/>
+        <rect x="140" y="0" width="110" height="130" rx="30" fill="#d5d9e0"/><path d="M175 50 l20 30 l20 -30Z" fill="#fff"/>
+        <rect x="270" y="40" width="100" height="100" rx="50" fill="#fff" transform="rotate(10 320 90)"/><rect x="300" y="75" width="40" height="30" fill="#aeb4bf"/>
+      </g>
+      <g transform="translate(770 410)">
+        <rect x="0" y="20" width="110" height="110" rx="14" fill="#fff"/><circle cx="55" cy="75" r="26" fill="none" stroke="#e8590c" stroke-width="9"/>
+        <rect x="130" y="20" width="110" height="110" rx="14" fill="#fff"/><circle cx="185" cy="75" r="26" fill="none" stroke="#e8590c" stroke-width="9"/>
+        <rect x="260" y="20" width="110" height="110" rx="14" fill="#fff"/><circle cx="315" cy="75" r="26" fill="none" stroke="#e8590c" stroke-width="9"/>
+      </g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">CI（コーポレート・アイデンティティ）</p>
+    <p class="t2"><span class="box before">ばらばら</span><span>から</span><span class="box after">ひとつ</span><span>へ</span></p>
+  </div>
+  <p class="cap" style="left:0;top:300px;width:640px"><span>頼み先ごとに違う</span></p>
+  <p class="cap" style="left:640px;top:300px;width:640px"><span>理念でそろえる</span></p>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+
+<div class="art c-green" data-out="corporate-identity-c">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <g transform="translate(220 400)">
+        <rect x="0" y="0" width="240" height="190" rx="18" fill="#fff"/><text x="120" y="88" font-size="52" fill="#145c3f" font-family="Inter, Noto Sans JP">MI</text><text x="120" y="150" font-size="32" fill="#145c3f">理念</text>
+        <rect x="300" y="0" width="240" height="190" rx="18" fill="#fff27a"/><text x="420" y="88" font-size="52" fill="#145c3f" font-family="Inter, Noto Sans JP">VI</text><text x="420" y="150" font-size="32" fill="#145c3f">見た目</text>
+        <rect x="600" y="0" width="240" height="190" rx="18" fill="#fff"/><text x="720" y="88" font-size="52" fill="#145c3f" font-family="Inter, Noto Sans JP">BI</text><text x="720" y="150" font-size="32" fill="#145c3f">行動</text>
+      </g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">CIをつくる</p>
+    <p class="t2"><span class="box">3つ</span><span>の要素</span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+</body>
+</html>

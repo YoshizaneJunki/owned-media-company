@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>「注目記事」の見本（選ぶためのページ）｜Web集客ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.hv-page { padding: 56px 0 96px; }
+.hv-intro { max-width: 760px; margin-bottom: 40px; }
+.hv-intro h1 { font-family: var(--font-serif); font-size: 30px; font-weight: 600; letter-spacing: .06em; margin-bottom: 12px; }
+.hv-intro p { font-size: 15px; color: var(--ink-2); line-height: 1.9; }
+.fl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.fl-cell { display: flex; flex-direction: column; gap: 12px; padding: 24px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+.hv-label { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; }
+.hv-label b { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--font-en); font-size: 13px; }
+.hv-now { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 4px; background: var(--bg-2); color: var(--ink-2); }
+.hv-desc { font-size: 13px; color: var(--ink-2); line-height: 1.8; }
+.fl-stage { position: relative; max-width: 520px; padding: 36px 32px 32px; background: var(--paper); border-radius: var(--radius-sm); outline: 1px dashed var(--line-2); }
+@media (max-width: 900px) { .fl-grid { grid-template-columns: 1fr; } }
+
+/* A：ステッカー */
+.fl-sticker { position: absolute; top: 14px; left: 14px; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 96px; height: 96px; border-radius: 50%; background: var(--ink); color: #fff; text-align: center; transform: rotate(-10deg); box-shadow: 0 8px 18px -6px rgba(0, 0, 0, .35); transition: transform .3s var(--ease); }
+.fl-sticker .en { font-family: var(--font-en); font-size: 19px; font-weight: 800; line-height: .95; letter-spacing: .02em; }
+.fl-sticker .ja { font-size: 9.5px; font-weight: 700; letter-spacing: .04em; }
+.fl-a:hover .fl-sticker { transform: rotate(0deg) scale(1.05); }
+
+/* B：黒いラベル＋星 */
+.fl-badge { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 14px; padding: 7px 16px 7px 12px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .08em; }
+.fl-badge svg, .fl-tab svg { width: 15px; height: 15px; }
+
+/* C：大きな英字の見出し */
+.fl-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; }
+.fl-head .en { font-family: var(--font-en); font-size: 34px; font-weight: 800; line-height: 1; letter-spacing: .01em; }
+.fl-head .ja { font-size: 13px; font-weight: 700; color: var(--ink-2); letter-spacing: .06em; }
+
+/* D：カードに付いたタブ */
+.fl-tab { display: inline-flex; align-items: center; gap: 6px; margin-left: 24px; margin-bottom: -1px; padding: 9px 18px 8px 14px; border-radius: 12px 12px 0 0; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .08em; position: relative; z-index: 1; }
+</style>
+</head>
+<body>
+<main class="hv-page">
+  <div class="container">
+    <div class="hv-intro">
+      <h1>「注目記事」の見本</h1>
+      <p>トップの右側にある注目記事のラベルを、目立つ形にした4案です。見た目と言葉はどの組み合わせにもできます（例：「Aの見た目で、言葉は『注目記事』のまま」）。色はサイトの方針どおり白と黒だけです。このページはサイトには載せません。</p>
+    </div>
+    <div class="fl-grid">
+      <section class="fl-cell">
+        <p class="hv-label"><b>－</b>小さなグレーの文字<span class="hv-now">今</span></p>
+        <p class="hv-desc">今の形。12pxのグレーで、ほとんど目に入らない。</p>
+        <div class="fl-stage ">
+          <p class="feature-label">注目記事</p>
+          <a class="feature" href="#">
+            <div class="thumb thumb-lg thumb-site" aria-hidden="true"><span class="thumb-title">問い合わせが来ない<br>5つの原因</span></div>
+            <div class="feature-body">
+              <div class="card-meta"><span class="tag tag-site">サイト改善</span><time class="card-date" datetime="2026-10-15">2026.10.15</time></div>
+              <h2 class="feature-title">ホームページから問い合わせが来ない5つの原因と、確かめる順番</h2>
+              <p class="feature-text">見つけてもらう、内容が伝わる、問い合わせる。どこで止まっているかによって、見直すところは変わります。</p>
+              <span class="feature-more">記事を読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section class="fl-cell">
+        <p class="hv-label"><b>A</b>ステッカー</p>
+        <p class="hv-desc">カードの左上に、少し傾いた黒い丸のステッカーを重ねる。いちばんポップ。言葉は「PICK UP!」と「編集部イチオシ」。</p>
+        <div class="fl-stage fl-a">
+          <p class="fl-sticker"><span class="en">PICK<br>UP!</span><span class="ja">編集部イチオシ</span></p>
+          <a class="feature" href="#">
+            <div class="thumb thumb-lg thumb-site" aria-hidden="true"><span class="thumb-title">問い合わせが来ない<br>5つの原因</span></div>
+            <div class="feature-body">
+              <div class="card-meta"><span class="tag tag-site">サイト改善</span><time class="card-date" datetime="2026-10-15">2026.10.15</time></div>
+              <h2 class="feature-title">ホームページから問い合わせが来ない5つの原因と、確かめる順番</h2>
+              <p class="feature-text">見つけてもらう、内容が伝わる、問い合わせる。どこで止まっているかによって、見直すところは変わります。</p>
+              <span class="feature-more">記事を読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section class="fl-cell">
+        <p class="hv-label"><b>B</b>黒いラベル＋星</p>
+        <p class="hv-desc">カードの上に、星のアイコン付きの黒いラベル。すっきり目立つ。言葉は「編集部イチオシ」。</p>
+        <div class="fl-stage fl-b">
+          <p class="fl-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>編集部イチオシ</p>
+          <a class="feature" href="#">
+            <div class="thumb thumb-lg thumb-site" aria-hidden="true"><span class="thumb-title">問い合わせが来ない<br>5つの原因</span></div>
+            <div class="feature-body">
+              <div class="card-meta"><span class="tag tag-site">サイト改善</span><time class="card-date" datetime="2026-10-15">2026.10.15</time></div>
+              <h2 class="feature-title">ホームページから問い合わせが来ない5つの原因と、確かめる順番</h2>
+              <p class="feature-text">見つけてもらう、内容が伝わる、問い合わせる。どこで止まっているかによって、見直すところは変わります。</p>
+              <span class="feature-more">記事を読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section class="fl-cell">
+        <p class="hv-label"><b>C</b>大きな英字の見出し</p>
+        <p class="hv-desc">雑誌のように、大きな英字「PICK UP」と小さな日本語を並べる。言葉は「まず読んでほしい1本」。</p>
+        <div class="fl-stage fl-c">
+          <p class="fl-head"><span class="en">PICK UP</span><span class="ja">まず読んでほしい1本</span></p>
+          <a class="feature" href="#">
+            <div class="thumb thumb-lg thumb-site" aria-hidden="true"><span class="thumb-title">問い合わせが来ない<br>5つの原因</span></div>
+            <div class="feature-body">
+              <div class="card-meta"><span class="tag tag-site">サイト改善</span><time class="card-date" datetime="2026-10-15">2026.10.15</time></div>
+              <h2 class="feature-title">ホームページから問い合わせが来ない5つの原因と、確かめる順番</h2>
+              <p class="feature-text">見つけてもらう、内容が伝わる、問い合わせる。どこで止まっているかによって、見直すところは変わります。</p>
+              <span class="feature-more">記事を読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section class="fl-cell">
+        <p class="hv-label"><b>D</b>カードに付いたタブ</p>
+        <p class="hv-desc">カードの上の辺に、黒いタブを付ける。ラベルとカードが一体に見える。言葉は「注目記事」のまま。</p>
+        <div class="fl-stage fl-d">
+          <p class="fl-tab"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>注目記事</p>
+          <a class="feature" href="#">
+            <div class="thumb thumb-lg thumb-site" aria-hidden="true"><span class="thumb-title">問い合わせが来ない<br>5つの原因</span></div>
+            <div class="feature-body">
+              <div class="card-meta"><span class="tag tag-site">サイト改善</span><time class="card-date" datetime="2026-10-15">2026.10.15</time></div>
+              <h2 class="feature-title">ホームページから問い合わせが来ない5つの原因と、確かめる順番</h2>
+              <p class="feature-text">見つけてもらう、内容が伝わる、問い合わせる。どこで止まっているかによって、見直すところは変わります。</p>
+              <span class="feature-more">記事を読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<script>
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('a[href="#"]')) e.preventDefault();
+  });
+</script>
+</body>
+</html>

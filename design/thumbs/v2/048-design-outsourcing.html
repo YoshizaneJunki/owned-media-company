@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>サムネイル 3案（#48 デザインを外注するときの進め方）</title>
+<!--
+  #48 デザインを外注するときの進め方と、良い依頼の仕方（articles/sme/048-design-outsourcing.md）
+  11月24日 A案を仮に入れた（AI のおすすめ A。本人が選び直す）
+  要するに：デザインの外注は、見た目の注文より先に、目的を伝えると思いどおりに進む
+  A 考え方：目的から伝える（的の印の付いた紙を、机のデザイナーに渡す）
+  B 対比：丸投げから一緒につくるへ（左：箱を投げる／右：2人で1枚の紙を見る）
+  C 手順・数字：5つのステップ
+  色：#27 navy の次なので、A は coral、B は split、C は teal
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.c-coral .t2 { font-size: 74px; gap: 10px; }
+.c-coral .box { font-size: 100px; padding: 2px 22px 8px; }
+.c-split .t2 { font-size: 66px; gap: 8px; }
+.c-split .box { font-size: 80px; }
+.c-split .box.before { color: #6d7789; }
+.c-split .box.after { color: #e8590c; }
+.c-teal .t2 { font-size: 72px; gap: 10px; }
+.c-teal .box { font-size: 100px; padding: 2px 22px 8px; }
+</style>
+</head>
+<body>
+<div class="art c-coral" data-out="design-outsourcing-a">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <!-- 頼む人 -->
+      <g transform="translate(300 450)"><circle r="44" fill="#f3d2bb"/><path d="M-44 -6 Q-40 -54 0 -54 Q40 -54 44 -6 Q18 -30 -44 -6Z" fill="#3a2a22"/><rect x="-52" y="50" width="104" height="190" rx="46" fill="#2b3a67"/><path d="M44 96 l90 -16" stroke="#f3d2bb" stroke-width="22" stroke-linecap="round"/></g>
+      <!-- 渡す紙（的の印） -->
+      <g transform="translate(450 420) rotate(-6)"><rect x="0" y="0" width="150" height="190" rx="10" fill="#fff"/><circle cx="75" cy="78" r="44" fill="none" stroke="#d6402f" stroke-width="10"/><circle cx="75" cy="78" r="22" fill="none" stroke="#d6402f" stroke-width="8"/><circle cx="75" cy="78" r="7" fill="#1d1d1f"/><rect x="24" y="142" width="102" height="10" rx="5" fill="#ffd2cc"/><rect x="24" y="162" width="70" height="10" rx="5" fill="#ffd2cc"/></g>
+      <!-- デザイナーと机 -->
+      <rect x="700" y="560" width="330" height="22" rx="8" fill="#fff"/>
+      <rect x="760" y="470" width="190" height="90" rx="10" fill="#1d1d1f"/><rect x="772" y="482" width="166" height="66" rx="6" fill="#ffb3a8"/>
+      <g transform="translate(980 470)"><circle r="40" fill="#f3d2bb"/><path d="M-40 -6 Q-36 -48 0 -48 Q36 -48 40 -6 Q16 -28 -40 -6Z" fill="#2d2d2d"/><rect x="-46" y="46" width="92" height="120" rx="40" fill="#fff"/></g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">デザインの外注は</p>
+    <p class="t2"><span class="box">目的</span><span>から伝える</span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+
+<div class="art c-split" data-out="design-outsourcing-b">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <g transform="translate(200 480)"><circle r="38" fill="#f3d2bb"/><rect x="-42" y="44" width="84" height="130" rx="38" fill="#fff"/></g>
+      <g transform="translate(330 440) rotate(18)"><rect x="0" y="0" width="110" height="90" rx="8" fill="#c3c8d2"/><path d="M0 30 h110" stroke="#aeb4bf" stroke-width="6"/></g>
+      <path d="M260 470 q60 -60 120 -40" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="6 10" stroke-linecap="round"/>
+      <g transform="translate(860 440)"><circle r="38" fill="#f3d2bb"/><rect x="-42" y="44" width="84" height="130" rx="38" fill="#fff"/></g>
+      <g transform="translate(1080 440)"><circle r="38" fill="#f3d2bb"/><rect x="-42" y="44" width="84" height="130" rx="38" fill="#ffe3cf"/></g>
+      <g transform="translate(910 430)"><rect x="0" y="0" width="120" height="150" rx="10" fill="#fff"/><rect x="18" y="24" width="84" height="10" rx="5" fill="#e8590c"/><rect x="18" y="48" width="64" height="10" rx="5" fill="#ffd7b8"/><rect x="18" y="72" width="76" height="10" rx="5" fill="#ffd7b8"/></g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">デザインの外注</p>
+    <p class="t2"><span class="box before">丸投げ</span><span>から</span><span class="box after">一緒につくる</span><span>へ</span></p>
+  </div>
+  <p class="cap" style="left:0;top:300px;width:640px"><span>任せきり</span></p>
+  <p class="cap" style="left:640px;top:300px;width:640px"><span>目的を共有する</span></p>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+
+<div class="art c-teal" data-out="design-outsourcing-c">
+  <svg class="ill" viewBox="0 0 1280 720" aria-hidden="true">
+    <g font-family="Noto Sans JP" font-weight="900" text-anchor="middle">
+      <g transform="translate(110 400)">
+        <rect x="0" y="0" width="180" height="180" rx="16" fill="#fff"/><text x="90" y="70" font-size="40" fill="#0d4048">1</text><text x="90" y="130" font-size="30" fill="#0d4048">決める</text>
+        <rect x="210" y="0" width="180" height="180" rx="16" fill="#fff"/><text x="300" y="70" font-size="40" fill="#0d4048">2</text><text x="300" y="130" font-size="30" fill="#0d4048">選ぶ</text>
+        <rect x="420" y="0" width="180" height="180" rx="16" fill="#fff"/><text x="510" y="70" font-size="40" fill="#0d4048">3</text><text x="510" y="130" font-size="30" fill="#0d4048">伝える</text>
+        <rect x="630" y="0" width="180" height="180" rx="16" fill="#fff"/><text x="720" y="70" font-size="40" fill="#0d4048">4</text><text x="720" y="130" font-size="30" fill="#0d4048">確かめる</text>
+        <rect x="840" y="-16" width="180" height="196" rx="16" fill="#ffd84d"/><text x="930" y="56" font-size="40" fill="#0d4048">5</text><text x="930" y="122" font-size="30" fill="#0d4048">一緒に</text>
+      </g>
+    </g>
+  </svg>
+  <div class="title">
+    <p class="t1">デザインを外注するときの</p>
+    <p class="t2"><span class="box">5つ</span><span>のステップ</span></p>
+  </div>
+  <p class="brand">中小企業のための集客・採用ノート</p>
+</div>
+</body>
+</html>

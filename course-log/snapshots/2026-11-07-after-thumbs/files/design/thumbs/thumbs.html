@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>サムネイルの元データ（画像に書き出すためのページ）</title>
+<!--
+  記事のサムネイル（1280×720）の元データ。サイトには載せない。
+  書き出し：node design/thumbs/render.mjs
+  → 各 .art の data-out の名前で design/images/thumbs/ に画像（webp）を保存する
+  雰囲気：YouTube や ICS MEDIA のような、色数の多い・文字の大きいサムネイル（11/07 試作）
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@700;900&family=Inter:wght@800;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #888; font-family: "Noto Sans JP", sans-serif; }
+.art { position: relative; width: 1280px; height: 720px; overflow: hidden; margin-bottom: 40px; }
+
+/* 共通の部品 */
+.headline { font-family: "Dela Gothic One", "Noto Sans JP", sans-serif; line-height: 1.18; letter-spacing: .01em; }
+/* 黒いふち（8方向の影）＋ずらした影 */
+.outline { text-shadow:
+  -6px -6px 0 #111, 0 -6px 0 #111, 6px -6px 0 #111, 6px 0 0 #111,
+  6px 6px 0 #111, 0 6px 0 #111, -6px 6px 0 #111, -6px 0 0 #111,
+  10px 12px 0 #111; }
+.outline-w { text-shadow:
+  -6px -6px 0 #fff, 0 -6px 0 #fff, 6px -6px 0 #fff, 6px 0 0 #fff,
+  6px 6px 0 #fff, 0 6px 0 #fff, -6px 6px 0 #fff, -6px 0 0 #fff; }
+.cat { position: absolute; top: 56px; left: 64px; padding: 10px 26px; border-radius: 999px; background: #111; color: #fff; font-weight: 900; font-size: 30px; letter-spacing: .06em; }
+.brand { position: absolute; right: 40px; bottom: 34px; padding: 8px 18px; border-radius: 10px; background: #fff; color: #111; font-weight: 900; font-size: 22px; letter-spacing: .04em; box-shadow: 4px 4px 0 #111; border: 3px solid #111; }
+
+/* ---------- 1. 問い合わせフォームまでの道筋（黄色） ---------- */
+.a1 { background: #ffd60a; }
+.a1::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, transparent 0 34px, rgba(255, 255, 255, .25) 34px 68px); }
+.a1 .headline { position: absolute; left: 64px; top: 170px; font-size: 118px; color: #111; }
+.a1 .headline .hl { color: #ff3b30; }
+.a1 .sub { position: absolute; left: 70px; bottom: 74px; font-weight: 900; font-size: 38px; color: #111; background: #fff; padding: 6px 18px; border: 4px solid #111; transform: rotate(-2deg); }
+.phone { position: absolute; right: 120px; top: 70px; width: 290px; height: 560px; border-radius: 44px; background: #111; padding: 18px; transform: rotate(8deg); box-shadow: 16px 16px 0 rgba(0, 0, 0, .25); }
+.phone .screen { position: relative; width: 100%; height: 100%; border-radius: 30px; background: #fff; overflow: hidden; padding: 30px 24px; }
+.step { position: relative; z-index: 1; display: block; margin-bottom: 70px; padding: 12px 0; border-radius: 14px; border: 4px solid #111; background: #f2f2f2; font-weight: 900; font-size: 26px; text-align: center; color: #111; }
+.step.form { background: #ff3b30; color: #fff; }
+.route { position: absolute; left: 50%; top: 90px; bottom: 120px; border-left: 8px dotted #111; transform: translateX(-4px); }
+.pin { position: absolute; right: 70px; top: 360px; width: 120px; height: 120px; border-radius: 50%; background: #2d5bff; border: 8px solid #111; color: #fff; font-family: "Dela Gothic One", sans-serif; font-size: 76px; line-height: 100px; text-align: center; box-shadow: 8px 8px 0 #111; transform: rotate(-10deg); }
+
+/* ---------- 2. 自社の強みを言葉にする（青） ---------- */
+.a2 { background: #2d5bff; }
+.a2::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 80% 30%, rgba(255, 255, 255, .22) 0 160px, transparent 161px), radial-gradient(circle at 92% 88%, rgba(255, 255, 255, .14) 0 120px, transparent 121px); }
+.a2 .cat { background: #fff; color: #111; }
+.a2 .headline { position: absolute; left: 64px; top: 150px; font-size: 96px; color: #fff; }
+.a2 .headline .hl { color: #ffe600; }
+.bubble { position: absolute; padding: 18px 30px; border-radius: 26px; background: #fff; border: 5px solid #111; font-weight: 900; font-size: 36px; color: #111; box-shadow: 8px 8px 0 #111; white-space: nowrap; }
+.bubble::after { content: ""; position: absolute; bottom: -26px; left: 46px; border: 14px solid transparent; border-top: 18px solid #111; }
+.b1 { right: 70px; top: 120px; transform: rotate(4deg); }
+.b2 { right: 150px; top: 280px; transform: rotate(-3deg); background: #ff5fa2; color: #fff; }
+.b3 { right: 60px; top: 440px; transform: rotate(3deg); background: #ffe600; }
+
+/* ---------- 3. アクセス解析で最初に見る3つの数字（オレンジ） ---------- */
+.a3 { background: linear-gradient(135deg, #ff7a18 0%, #ff4f6d 100%); }
+.a3::before { content: ""; position: absolute; inset: 0; background: radial-gradient(rgba(255, 255, 255, .22) 3px, transparent 3.5px) 0 0 / 34px 34px; }
+.a3 .big3 { position: absolute; right: 90px; top: 30px; font-family: "Inter", sans-serif; font-weight: 900; font-size: 620px; line-height: 1; color: #ffe600; text-shadow: -12px -12px 0 #111, 0 -12px 0 #111, 12px -12px 0 #111, 12px 0 0 #111, 12px 12px 0 #111, 0 12px 0 #111, -12px 12px 0 #111, -12px 0 0 #111, 24px 26px 0 #111; transform: rotate(6deg); }
+.a3 .headline { position: absolute; left: 64px; top: 136px; font-size: 90px; color: #fff; }
+.a3 .headline .hl { color: #ffe600; }
+.bars { position: absolute; left: 70px; bottom: 56px; display: flex; align-items: flex-end; gap: 12px; padding: 14px 20px; background: #fff; border: 5px solid #111; border-radius: 18px; box-shadow: 8px 8px 0 #111; }
+.bars span { display: block; width: 30px; border-radius: 6px 6px 0 0; border: 4px solid #111; }
+.bars span:nth-child(1) { height: 40px; background: #2d5bff; }
+.bars span:nth-child(2) { height: 66px; background: #19c37d; }
+.bars span:nth-child(3) { height: 92px; background: #ff3b30; }
+.bars b { margin-left: 10px; font-weight: 900; font-size: 30px; color: #111; align-self: center; }
+</style>
+</head>
+<body>
+
+<!-- 1. 2026.11.05 問い合わせフォームまでの道筋を見直す｜読む人が迷う場所の見つけ方 -->
+<div class="art a1" data-out="form-route">
+  <p class="cat">サイト改善</p>
+  <p class="headline outline-w">フォームまで<br><span class="hl">迷って</span>ない？</p>
+  <p class="sub">スマホでたどって確かめる</p>
+  <div class="phone"><div class="screen">
+    <span class="route"></span>
+    <span class="step">トップ</span>
+    <span class="step">サービス</span>
+    <span class="step">事例</span>
+    <span class="step form">フォーム</span>
+  </div></div>
+  <span class="pin">？</span>
+  <p class="brand">Web集客ノート</p>
+</div>
+
+<!-- 2. 2026.11.04 自社の強みを言葉にする｜お客様の「頼んだ理由」から見つける -->
+<div class="art a2" data-out="strength-words">
+  <p class="cat">情報発信</p>
+  <p class="headline outline">自社の強みは<br><span class="hl">お客様の言葉</span><br>にある</p>
+  <p class="bubble b1">対応が早い！</p>
+  <p class="bubble b2">説明がわかりやすい</p>
+  <p class="bubble b3">また頼みたい</p>
+  <p class="brand">Web集客ノート</p>
+</div>
+
+<!-- 3. 2026.11.02 Web担当者でなくても読める、アクセス解析で最初に見る3つの数字 -->
+<div class="art a3" data-out="first-3-numbers">
+  <p class="cat">学び・実践</p>
+  <p class="big3">3</p>
+  <p class="headline outline">最初に見る<br><span class="hl">数字</span>は<br>これだけ</p>
+  <div class="bars"><span></span><span></span><span></span><b>アクセス解析</b></div>
+  <p class="brand">Web集客ノート</p>
+</div>
+
+</body>
+</html>

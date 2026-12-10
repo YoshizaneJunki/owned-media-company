@@ -1,0 +1,42 @@
+#68 accompanying-support（8131）読み戻し OK
+  アイキャッチ：8138 → 8400（accompanying-support-mtg.webp。680px の版 8401・シェア用 8402）
+  図 bansou-diff：8132 → 8398（bansou-diff-1.webp。680px の版 8399）
+#30 inner-branding（8143）読み戻し OK
+  アイキャッチ：8150 → 8406（inner-branding-mtg.webp。680px の版 8407・シェア用 8408）
+  図 inner-diff：8144 → 8404（inner-diff-1.webp。680px の版 8405）
+#32 company-logo（8154）読み戻し OK
+  アイキャッチ：8161 → 8412（company-logo-mtg.webp。680px の版 8413・シェア用 8414）
+  図 logo-motif：8157 → 8410（logo-motif-1.webp。680px の版 8411）
+#9 catchcopy（8165）読み戻し OK
+  アイキャッチ：8172 → 8418（catchcopy-mtg.webp。680px の版 8419・シェア用 8420）
+  図 copy-types：8166 → 8416（copy-types-1.webp。680px の版 8417）
+#27 branding（8176）読み戻し OK
+  アイキャッチ：8183 → 8424（branding-mtg.webp。680px の版 8425・シェア用 8426）
+  図 brand-diff：8177 → 8422（brand-diff-1.webp。680px の版 8423）
+#48 design-outsourcing（8187）読み戻し OK
+  アイキャッチ：8194 → 8428（design-outsourcing-mtg.webp。680px の版 8429・シェア用 8430）
+#19 brand-story（8198）読み戻し OK
+  アイキャッチ：8205 → 8433（brand-story-mtg.webp。680px の版 8434・シェア用 8435）
+  図 story-arc：8199 → 8431（story-arc-1.webp。680px の版 8432）
+#35 design-management（8209）読み戻し OK
+  アイキャッチ：8216 → 8441（design-management-mtg.webp。680px の版 8442・シェア用 8443）
+  図 dm-cost：8210 → 8437（dm-cost-1.webp。680px の版 8438）
+  図 dm-steps：8214 → 8439（dm-steps-1.webp。680px の版 8440）
+#97 design-thinking（8221）読み戻し OK
+  アイキャッチ：8228 → 8449（design-thinking-mtg.webp。680px の版 8450・シェア用 8451）
+  図 dt-process：8222 → 8445（dt-process-1.webp。680px の版 8446）
+  図 dt-saiseed：8226 → 8447（dt-saiseed-1.webp。680px の版 8448）
+#6 management-philosophy（8232）読み戻し OK
+  アイキャッチ：8241 → 8455（management-philosophy-mtg.webp。680px の版 8456・シェア用 8457）
+  図 mp-diff：8233 → 8453（mp-diff-1.webp。680px の版 8454）
+#29 corporate-identity（8245）読み戻し OK
+  アイキャッチ：8252 → 8461（corporate-identity-mtg.webp。680px の版 8462・シェア用 8463）
+  図 ci-formula：8246 → 8459（ci-formula-1.webp。680px の版 8460）
+#44 btob-branding（8256）読み戻し OK
+  アイキャッチ：8265 → 8469（btob-branding-mtg.webp。680px の版 8470・シェア用 8471）
+  図 b2b-diff：8257 → 8465（b2b-diff-1.webp。680px の版 8466）
+  図 b2b-three：8261 → 8467（b2b-three-1.webp。680px の版 8468）
+#110 web-agency-selection（8269）読み戻し OK
+  アイキャッチ：8276 → 8477（web-agency-selection-mtg.webp。680px の版 8478・シェア用 8479）
+  図 ag-diff：8270 → 8473（ag-diff-1.webp。680px の版 8474）
+  図 ag-questions：8274 → 8475（ag-questions-1.webp。680px の版 8476）

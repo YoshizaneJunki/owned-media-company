@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>#14 選ばれる理由は、お客様の言葉の中にある 記事内の図（11/20）</title>
+<!--
+  記事 #14「選ばれる理由は、お客様の言葉の中にある｜強みの見つけ方」の本文に入れる図の元データ。サイトには載せない。
+  図の中の言葉は、記事の本文と表の言葉だけを使う（新しい事実を足さない）。
+  色：サイトの黒・灰色＋サムネイルの色を少しだけ。サムネイルが決まったら :root の --ac・--ac-dk・--ac-lt だけ変える
+     （A 青緑：#1b858c / #0d4d55 / #dcf0ef。B オレンジ：#ff8a3d / #c2410c / #ffe8d6。C 紺と水色：#4cc9ff / #0e1640 / #e0f5ff）
+  2Dキャラクター：3つのわけ＝1 鍵と問い（考えても見つからない）、7つの質問＝5 観察とメモ（そのまま書き取る）。1本に1〜2か所の決まり
+  書き出し：node design/thumbs/render.mjs design/figures/014-reasons-customers-choose.html design/images/figures --scale=1.36 --with-1x --lossless
+  幅 1000px、いちばん小さい文字 22px（#1・#28・#36 と同じ）
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root { --ac: #1b858c; --ac-dk: #0d4d55; --ac-lt: #dcf0ef; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #888; font-family: "Noto Sans JP", sans-serif; color: #1d1d1f; }
+p, h3 { word-break: auto-phrase; text-wrap: pretty; }
+.nw { white-space: nowrap; }
+.art { position: relative; width: 1000px; background: #f6f6f4; margin-bottom: 40px; padding: 48px; }
+.num { font-family: "Inter", sans-serif; font-weight: 800; }
+.root { margin-top: 26px; padding: 22px 28px; border-radius: 16px; background: #1d1d1f; color: #fff; text-align: center; font-weight: 900; font-size: 28px; line-height: 1.5; }
+.root mark { background: none; color: #7fd6d0; }
+
+/* ---------- 1. 自社の強みと選ばれる理由 ---------- */
+.diff { display: grid; grid-template-columns: 170px 1fr 1fr; gap: 12px; }
+.diff .h { padding: 16px 20px; border-radius: 14px; font-weight: 900; font-size: 30px; text-align: center; }
+.diff .h.main { background: var(--ac); color: #fff; }
+.diff .h.sub { background: #ececea; }
+.diff .lb { display: flex; align-items: center; font-weight: 900; font-size: 24px; color: #6b6b6b; }
+.diff .c { padding: 18px 22px; border-radius: 14px; background: #fff; border: 2px solid #e4e4e4; font-weight: 700; font-size: 25px; line-height: 1.5; }
+.diff .c.main { background: var(--ac-lt); border-color: var(--ac-lt); }
+
+/* ---------- 2. 自分たちでは見つからない3つのわけ（キャラクター 1） ---------- */
+.why { display: grid; grid-template-columns: 250px 1fr; gap: 26px; align-items: center; }
+.chara { width: 100%; height: auto; display: block; }
+.reasons { display: grid; gap: 14px; }
+.rs { display: grid; grid-template-columns: 52px 1fr; gap: 18px; align-items: center; background: #fff; border: 2px solid #e4e4e4; border-radius: 16px; padding: 16px 22px; }
+.rs .n { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: var(--ac); color: #fff; font-size: 26px; }
+.rs h3 { font-weight: 900; font-size: 28px; line-height: 1.35; }
+.rs p { margin-top: 4px; font-weight: 700; font-size: 22px; line-height: 1.5; color: #4a4a4a; }
+
+/* ---------- 3. お客様に聞く7つの質問（キャラクター 5） ---------- */
+.qlist { display: grid; gap: 10px; }
+.q { display: grid; grid-template-columns: 46px 1fr; gap: 16px; align-items: center; background: #fff; border: 2px solid #e4e4e4; border-radius: 14px; padding: 12px 20px; }
+.q .n { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: #1d1d1f; color: #fff; font-size: 24px; }
+.q p { font-weight: 700; font-size: 25px; line-height: 1.45; }
+.q.hl { background: var(--ac-lt); border-color: var(--ac); }
+.q.hl .n { background: var(--ac); }
+.q .tag { display: inline-block; margin-left: 10px; padding: 2px 12px; border-radius: 999px; background: var(--ac-dk); color: #fff; font-size: 22px; font-weight: 900; vertical-align: 2px; white-space: nowrap; }
+.qfoot { display: grid; grid-template-columns: 250px 1fr; gap: 22px; align-items: center; margin-top: 18px; }
+.qfoot .root { margin-top: 0; }
+
+/* ---------- 4. 一文にする5つのステップ ---------- */
+.steps { display: flex; flex-direction: column; gap: 14px; }
+.step { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 22px; background: #fff; border: 2px solid #e4e4e4; border-radius: 16px; padding: 18px 24px; }
+.step .n { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: #1d1d1f; color: #fff; font-size: 28px; }
+.step h3 { font-weight: 900; font-size: 30px; line-height: 1.35; }
+.step p { margin-top: 4px; font-weight: 700; font-size: 23px; line-height: 1.5; color: #4a4a4a; }
+.step.last { background: var(--ac-lt); border-color: var(--ac-lt); }
+.step.last .n { background: var(--ac-dk); }
+</style>
+</head>
+<body>
+
+<!-- 1. 自社の強みと選ばれる理由（本文「選ばれる理由とは？」の表と、その下の一文から） -->
+<div class="art" data-out="reasons-diff">
+  <div class="diff">
+    <span></span><p class="h sub">自社の強み</p><p class="h main">選ばれる理由</p>
+    <p class="lb">誰が決めるか</p><p class="c">自分たち</p><p class="c main">お客様</p>
+    <p class="lb">どこにあるか</p><p class="c">社内の技術・経験・こだわり</p><p class="c main">お客様が比べて、決めた理由</p>
+    <p class="lb">言葉の形</p><p class="c">「〇〇の技術がある」</p><p class="c main">「〇〇だから、ここに頼んだ」</p>
+  </div>
+  <p class="root">伝える言葉にするのは、<mark>この2つが重なるところ</mark></p>
+</div>
+
+<!-- 2. 自分たちでは見つからない3つのわけ（本文の見出しと、各項目の最初の一文から） -->
+<div class="art" data-out="reasons-why">
+  <div class="why">
+    <img class="chara" src="../images/characters/aman-1-key-question.png" alt="">
+    <div class="reasons">
+      <div class="rs"><span class="n num">1</span><div><h3>当たり前すぎて見えない</h3><p>毎日やっていることは、強みだと思えない</p></div></div>
+      <div class="rs"><span class="n num">2</span><div><h3>作り手の言葉で考えてしまう</h3><p>お客様は「安心できた」「楽になった」で選んでいる</p></div></div>
+      <div class="rs"><span class="n num">3</span><div><h3>どの会社でも言える言葉に落ち着く</h3><p>「品質」「丁寧」「地域密着」は、ほかの会社にも並んでいる</p></div></div>
+    </div>
+  </div>
+  <p class="root">選ばれる理由は、社内で考えるより<mark>お客様に聞いたほうが早く見つかる</mark></p>
+</div>
+
+<!-- 3. お客様に聞く7つの質問（本文の番号付きリストと、その下の一文から） -->
+<div class="art" data-out="reasons-questions">
+  <div class="qlist">
+      <div class="q"><span class="n num">1</span><p>何に困って、探し始めましたか</p></div>
+      <div class="q"><span class="n num">2</span><p>ほかに、どこと比べましたか</p></div>
+      <div class="q"><span class="n num">3</span><p>最後の決め手は何でしたか</p></div>
+      <div class="q hl"><span class="n num">4</span><p>決める前に、何が不安でしたか<span class="tag">特に役立つ</span></p></div>
+      <div class="q"><span class="n num">5</span><p>実際に頼んでみて、思っていたのと違ったことは</p></div>
+      <div class="q hl"><span class="n num">6</span><p>知り合いに紹介するとしたら、何と言いますか<span class="tag">特に役立つ</span></p></div>
+      <div class="q"><span class="n num">7</span><p>やめるとしたら、何が理由になりそうですか</p></div>
+  </div>
+  <div class="qfoot">
+    <img class="chara" src="../images/characters/aman-5-telescope-memo.png" alt="">
+    <p class="root">聞いた言葉は、<br><mark>言い換えずにそのまま書き取る</mark></p>
+  </div>
+</div>
+
+<!-- 4. 一文にする5つのステップ（本文の各ステップの見出しと、最初の一文から） -->
+<div class="art" data-out="reasons-steps">
+  <div class="steps">
+    <div class="step"><span class="n num">1</span><div><h3>最近のお客様を5人選ぶ</h3><p>長く続いている人と、紹介してくれた人を入れる</p></div></div>
+    <div class="step"><span class="n num">2</span><div><h3>7つの質問で聞き、言葉をそのまま書き取る</h3><p>1人30分ほど。言い換えない</p></div></div>
+    <div class="step"><span class="n num">3</span><div><h3>何度も出てくる言葉に印をつける</h3><p>決め手と不安は、分けて並べる</p></div></div>
+    <div class="step"><span class="n num">4</span><div><h3>「〜で困っている人が、〜だから選ぶ会社」の一文にする</h3><p>お客様が実際に使った言葉で</p></div></div>
+    <div class="step last"><span class="n num">5</span><div><h3>ホームページの最初の一文と、よくある質問から直す</h3><p>集めた不安には、よくある質問で先に答える</p></div></div>
+  </div>
+</div>
+
+</body>
+</html>

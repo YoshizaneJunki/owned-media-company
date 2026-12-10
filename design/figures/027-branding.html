@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>#27 ブランディングとは 記事内の図（11/24）</title>
+<!--
+  記事 #27「ブランディングとは？中小企業が選ばれる会社になるための本当の意味」の本文に入れる図の元データ。サイトには載せない。
+  図の中の言葉は、記事の本文と表の言葉だけを使う（新しい事実を足さない）。
+  色：サイトの黒・灰色＋サムネイル A の紺（#22327a・#121a45）と水色（#4cc9ff）を少しだけ（#42 と同じ組み合わせ）。
+  キャラクター：2 の図に 5 望遠鏡（節目を見る）
+  書き出し：node design/thumbs/render.mjs design/figures/027-branding.html design/images/figures --scale=1.36 --with-1x --lossless
+  幅 1000px、いちばん小さい文字 22px
+  12/11 結論の帯の言葉に●を足した（12/4 MTG「大事な言葉の上に●」。release/20261211-drafts-mtg/add_fig_dots.py）
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root { --ac: #22327a; --ac-dk: #121a45; --ac-lt: #e4e9f8; --hl: #4cc9ff; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #888; font-family: "Noto Sans JP", sans-serif; color: #1d1d1f; }
+p, h3, li { word-break: auto-phrase; text-wrap: pretty; }
+.nw { white-space: nowrap; }
+.art { position: relative; width: 1000px; background: #f6f6f4; margin-bottom: 40px; padding: 48px; }
+.num { font-family: "Inter", sans-serif; font-weight: 800; }
+.root { margin-top: 26px; padding: 22px 28px; border-radius: 16px; background: #1d1d1f; color: #fff; text-align: center; font-weight: 900; font-size: 28px; line-height: 1.5; }
+.root mark { background: none; color: var(--hl); }
+.chara { width: 100%; height: auto; display: block; }
+
+.diff { display: grid; grid-template-columns: 150px 1fr 1fr; gap: 12px; }
+.diff .h { padding: 16px 20px; border-radius: 14px; font-weight: 900; font-size: 29px; text-align: center; }
+.diff .h.sub { background: #ececea; }
+.diff .h.main { background: var(--ac); color: #fff; }
+.diff .lb { display: flex; align-items: center; font-weight: 900; font-size: 24px; color: #6b6b6b; }
+.diff .c { padding: 16px 20px; border-radius: 14px; background: #fff; border: 2px solid #e4e4e4; font-weight: 700; font-size: 24px; line-height: 1.45; }
+.diff .c.main { background: var(--ac-lt); border-color: var(--ac-lt); }
+
+.timing { display: grid; grid-template-columns: 1fr 220px; gap: 22px; align-items: center; }
+.tlist { list-style: none; display: grid; gap: 10px; }
+.tlist li { display: grid; grid-template-columns: 46px 1fr; gap: 16px; align-items: center; background: #fff; border: 2px solid #e4e4e4; border-radius: 14px; padding: 12px 20px; font-weight: 700; font-size: 25px; line-height: 1.4; }
+.tlist li .n { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: var(--ac); color: #fff; font-size: 24px; }
+
+.steps { display: grid; gap: 12px; }
+.sp { display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: center; background: #fff; border: 2px solid #e4e4e4; border-radius: 16px; padding: 14px 22px; }
+.sp .n { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: #1d1d1f; color: #fff; font-size: 28px; }
+.sp h3 { font-weight: 900; font-size: 28px; line-height: 1.35; }
+.sp p { margin-top: 2px; font-weight: 700; font-size: 22px; line-height: 1.5; color: #4a4a4a; }
+.sp.form { background: var(--ac-lt); border-color: var(--ac); }
+.sp.form .n { background: var(--ac); }
+.sp .tag { display: inline-block; margin-left: 10px; padding: 2px 12px; border-radius: 999px; background: var(--ac-dk); color: #fff; font-size: 22px; font-weight: 900; vertical-align: 3px; white-space: nowrap; }
+.six { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.six span { padding: 6px 10px; border-radius: 10px; background: #f3f3f1; font-weight: 700; font-size: 22px; text-align: center; }
+/* 12/4 MTG：大事な言葉の上に●（サムネイルと同じく1文字ずつ。図は本文の幅 680px に縮むので、サムネイルより少し大きく .24em。
+   帯は行の高さに余白があり、文字の上端が下がるので、上へ -.2em） */
+.dots i { position: relative; font-style: normal; }
+.dots i::before { content: ''; position: absolute; left: 50%; top: -.2em; width: .24em; height: .24em; transform: translateX(-50%); border-radius: 50%; background: currentColor; }
+</style>
+</head>
+<body>
+
+<div class="art" data-out="brand-diff">
+  <div class="diff">
+    <span></span><p class="h sub">マーケティング</p><p class="h main">ブランディング</p>
+    <p class="lb">目指すこと</p><p class="c">お客様を獲得する</p><p class="c main">関係する人をファンにし続ける</p>
+    <p class="lb">相手</p><p class="c">主にお客様</p><p class="c main">お客様、社員、取引先</p>
+    <p class="lb">時間の長さ</p><p class="c">短い期間で成果を見る</p><p class="c main">長く積み重ねる</p>
+    <p class="lb">伝えること</p><p class="c">お客様の得と、次の行動</p><p class="c main">会社の意味、価値、姿勢</p>
+  </div>
+  <p class="root">どちらも要る。ブランディングは、<mark>マーケティングの<span class="dots"><i>土</i><i>台</i></span></mark></p>
+</div>
+
+<div class="art" data-out="brand-timing">
+  <div class="timing">
+    <ul class="tlist">
+      <li><span class="n num">1</span>会社名を変えるとき</li>
+      <li><span class="n num">2</span>社長が代わるとき</li>
+      <li><span class="n num">3</span>周年を迎えるとき</li>
+      <li><span class="n num">4</span>会社が批判を受けたとき</li>
+      <li><span class="n num">5</span>新しい商品やサービスを始めるとき</li>
+      <li><span class="n num">6</span><span>広告やパンフレットの顔になる絵を<span class="nw">新しくするとき</span></span></li>
+      <li><span class="n num">7</span>店舗やホームページを新しくするとき</li>
+    </ul>
+    <img class="chara" src="../images/characters/aman-5-telescope-memo.png" alt="">
+  </div>
+  <p class="root">会社の節目は、<mark>「いま何を大切にしているか」</mark>を伝えるチャンス</p>
+</div>
+
+<div class="art" data-out="brand-steps">
+  <div class="steps">
+    <div class="sp"><span class="n num">1</span><div><h3>想いと価値を言葉にする</h3><p>頭の中にあるものを全部書き出す</p></div></div>
+    <div class="sp"><span class="n num">2</span><div><h3>誰に、何を、どう伝えるかを決める</h3>
+      <div class="six"><span>伝えたい相手</span><span>その人の気持ち</span><span>自社の価値</span><span>人柄</span><span>得られること</span><span>裏付け</span></div></div></div>
+    <div class="sp form"><span class="n num">3</span><div><h3>言葉と形にする<span class="tag">形はここから</span></h3><p>中心になる言葉と、顔になる絵</p></div></div>
+    <div class="sp"><span class="n num">4</span><div><h3>使いながら見直す</h3><p>会社の節目ごとに</p></div></div>
+  </div>
+</div>
+
+</body>
+</html>
